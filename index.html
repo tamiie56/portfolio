@@ -919,6 +919,42 @@
     @keyframes amBounce { 50% { transform: translateY(-3px) rotate(2deg); } }
     @media (max-width: 560px) { .am { --s: 54px; } .am-bub { font-size: .6rem; padding: .32rem .55rem; max-width: 150px; } }
     @media (prefers-reduced-motion: reduce) { .am-ghost svg, .am-stack svg, .am-strike svg, .am-strike .fl, .am-snake svg, .am-snake .tg, .ah .wn1, .ah .wn2, .am-bug .wl, .am-bug .wr, .am-stack .prop { animation: none; } }
+    /* About section: inline game showcase (plays the games one by one, in order) */
+    .arc-card { --c: #2f6bff; grid-column: 1 / -1; position: relative; overflow: hidden; margin-top: .25rem; padding: 1.05rem 1.2rem 1.2rem; border-radius: 18px; background: var(--card); border: 1px solid var(--border); outline: none; touch-action: pan-y; }
+    .arc-card:focus-visible { border-color: var(--c); }
+    .arc-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 15% 45%, var(--c), transparent 62%); opacity: .17; pointer-events: none; transition: opacity .4s; }
+    .arc-head { position: relative; display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: .64rem; letter-spacing: .12em; color: var(--gray); margin-bottom: .5rem; }
+    .arc-all { font: inherit; letter-spacing: inherit; color: var(--cyan); background: none; border: 0; cursor: pointer; padding: 0; }
+    .arc-all:hover { text-decoration: underline; }
+    .arc-body { position: relative; display: grid; grid-template-columns: 150px 1fr; gap: 1.1rem; align-items: center; min-height: 150px; }
+    .arc-body.in { animation: arcIn .45s cubic-bezier(.2,.9,.3,1) both; }
+    @keyframes arcIn { from { opacity: 0; transform: translateX(var(--dx, 26px)); } to { opacity: 1; transform: none; } }
+    .arc-art { position: relative; height: 142px; display: grid; place-items: center; }
+    .arc-ring { position: absolute; width: 130px; height: 130px; border-radius: 50%; background: radial-gradient(circle, var(--c) 0, transparent 68%); opacity: .3; animation: arcPulse 3s ease-in-out infinite; }
+    @keyframes arcPulse { 50% { transform: scale(1.12); opacity: .2; } }
+    .arc-mascot { position: relative; display: block; }
+    .arc-mascot svg { display: block; height: 120px; width: auto; overflow: visible; filter: drop-shadow(0 8px 10px rgba(0,0,0,.28)); }
+    .arc-dec { position: absolute; font-size: 1.05rem; opacity: .85; animation: arcFloat 4s ease-in-out infinite; }
+    @keyframes arcFloat { 50% { transform: translateY(-8px) rotate(8deg); } }
+    .arc-info h3 { font-family: var(--display); font-size: 1.3rem; font-weight: 800; color: var(--light); margin: 0 0 .3rem; }
+    .arc-info p { font-size: .8rem; line-height: 1.55; color: var(--gray); margin: 0 0 .75rem; max-width: 36ch; }
+    .arc-meta { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+    .arc-best { font-family: var(--mono); font-size: .62rem; letter-spacing: .1em; color: var(--gray); } .arc-best b { color: #d99a00; margin-left: .3rem; font-size: .84rem; }
+    .arc-play { font-family: var(--mono); font-size: .74rem; font-weight: 700; color: #fff; background: var(--c); border: 0; border-radius: 999px; padding: .55rem 1.15rem; cursor: pointer; box-shadow: 0 8px 20px -6px var(--c); transition: transform .2s; }
+    .arc-play:hover { transform: translateY(-2px); }
+    .arc-foot { position: relative; display: flex; align-items: center; justify-content: center; gap: .8rem; margin-top: .65rem; }
+    .arc-nav { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border); background: var(--card); color: var(--light); font-size: 1rem; line-height: 1; cursor: pointer; transition: all .2s; }
+    .arc-nav:hover { background: var(--c); border-color: var(--c); color: #fff; }
+    .arc-dots { display: flex; gap: .4rem; align-items: center; }
+    .arc-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); border: 0; padding: 0; cursor: pointer; transition: all .3s; }
+    .arc-dot.on { width: 22px; border-radius: 6px; background: var(--c); }
+    .arc-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; }
+    .arc-bar i { display: block; height: 100%; width: 0; background: var(--c); }
+    .arc-bar i.run { animation: arcBar 6s linear forwards; }
+    .arc-card.paused .arc-bar i { animation-play-state: paused; }
+    @keyframes arcBar { to { width: 100%; } }
+    @media (max-width: 560px) { .arc-card { padding: .9rem .9rem 1.1rem; } .arc-body { grid-template-columns: 96px 1fr; gap: .7rem; } .arc-art { height: 104px; } .arc-mascot svg { height: 88px; } .arc-ring { width: 92px; height: 92px; } .arc-info h3 { font-size: 1.1rem; } .arc-info p { font-size: .74rem; margin-bottom: .55rem; } }
+    @media (prefers-reduced-motion: reduce) { .arc-ring, .arc-dec, .arc-body.in { animation: none; } }
     /* Spot the Bug (DOM game) */
     .sb { position: relative; width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; align-items: center; padding: .9rem; background: radial-gradient(circle at 50% 30%, rgba(47,107,255,.16), transparent 60%), var(--bg2); --sbh: clamp(300px, calc(100vh - 340px), 430px); outline: none; }
     .sb-side { display: flex; flex-direction: column; gap: .8rem; min-width: 0; }
@@ -1441,7 +1477,7 @@
   <section class="hero" id="home">
     <div class="hero-grid">
       <div class="hero-content">
-        <p class="hero-greeting"><i class="live"></i> Dhaka, Bangladesh · <span id="dhakaTime">--:--</span> GMT+6 · <span id="dhakaStatus">online</span></p>
+        <p class="hero-greeting"><i class="live"></i> Dhaka, Bangladesh · <span id="dhakaTime">--:-- --</span> GMT+6 · <span id="dhakaStatus">online</span></p>
         <h1 class="hero-name">Tamim<br>Chad <em>Likhon</em></h1>
         <p class="hero-role">Software Engineer — Flutter · Android · iOS</p>
         <a href="https://regantoitsolution.com/" target="_blank" rel="noopener" class="hero-company"><i class="fas fa-briefcase"></i> Software Engineer @ Reganto IT Solution <i class="fas fa-arrow-up-right-from-square" style="font-size:0.65rem"></i></a>
@@ -1725,6 +1761,12 @@
           <div class="fact"><i class="fas fa-guitar"></i><div><b>Learning guitar</b><small>Still a beginner, slowly getting better.</small></div></div>
           <div class="fact"><i class="fas fa-cube"></i><div><b>Minecraft fan</b><small>Favourite game. Phasmophobia comes second.</small></div></div>
           <div class="fact"><i class="fas fa-mountain-sun"></i><div><b>Mountain camper</b><small>Happiest on a hill with a tent.</small></div></div>
+        </div>
+        <div class="arc-card reveal" id="arcCard" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Mini games">
+          <div class="arc-head"><span>// GAME HOUSE · <b id="arcCount">1/5</b></span><button class="arc-all" id="arcAll" type="button">all games ›</button></div>
+          <div class="arc-body" id="arcBody"></div>
+          <div class="arc-foot"><button class="arc-nav" id="arcPrev" type="button" aria-label="Previous game">‹</button><div class="arc-dots" id="arcDots"></div><button class="arc-nav" id="arcNext" type="button" aria-label="Next game">›</button></div>
+          <div class="arc-bar"><i id="arcBar"></i></div>
         </div>
       </div>
 
@@ -2164,9 +2206,11 @@
       function tick(){
         try{
           var d=new Date();
-          var t=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:'Asia/Dhaka'}).format(d);
+          /* 12-hour clock: "1:05 PM" in the hero line, "1:05" on the phone mockups (like a real phone) */
+          var t=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Dhaka'}).format(d).replace(/[\u202f\u00a0]/g,' ');
+          var short=t.replace(/\s?[AP]M$/i,'');
           var e=document.getElementById('dhakaTime'); if(e) e.textContent=t;
-          var p=document.getElementById('phTime'); if(p) p.textContent=t; [].forEach.call(document.querySelectorAll('.ph-clock'),function(x){x.textContent=t;});
+          var p=document.getElementById('phTime'); if(p) p.textContent=short; [].forEach.call(document.querySelectorAll('.ph-clock'),function(x){x.textContent=short;});
         }catch(err){}
       }
       tick(); setInterval(tick,30000);
@@ -4140,7 +4184,7 @@
       return {
         id: 'lobby', title: 'Game House', tag: 'Pick a game to play', stage: stage, focusEl: stage,
         hint: '<span class="gm-keys">Click a game · or press <kbd>1</kbd>–<kbd>5</kbd></span><span class="gm-keys"><kbd>Esc</kbd> close</span><span class="gm-tap">Tap a game to play</span>',
-        enter: build, leave: function () {}, fit: function () {},
+        list: LIST, enter: build, leave: function () {}, fit: function () {},
         key: function (e) { var n = +e.key; if (n >= 1 && n <= LIST.length) { e.preventDefault(); show(LIST[n - 1].id); } }
       };
     })();
@@ -4178,7 +4222,7 @@
     }
     function close() {
       if (!isOpen) return;
-      var was = lastId; isOpen = false; ov.hidden = true; if (cur) cur.leave(); cur = null; mascotsBack(was);
+      var was = lastId; isOpen = false; ov.hidden = true; if (cur) cur.leave(); cur = null; mascotsBack(was); if (window.arcRefresh) window.arcRefresh();
       document.documentElement.style.overflow = prevOverflow;
       document.removeEventListener('keydown', onKey, true); document.removeEventListener('keyup', onKeyUp, true); window.removeEventListener('resize', onResize);
     }
@@ -4383,6 +4427,39 @@
       ms.forEach(function (m) { if (m.id === id && m.mode !== 'home') { m.hover = false; m.el.classList.remove('hov'); mSay(m, 'Again? 😏', 5); } });
     }
     mBuild();
+
+
+    /* ════════ About section: games shown one by one ════════ */
+    var arc = $('arcCard');
+    if (arc) {
+      var aList = LOB.list, aI = 0, aBody = $('arcBody'), aBar = $('arcBar'), aHover = false, aVis = true, aTimer = 0, aDecor = { stack: ['🧱', '🌳', '⚡'], bug: ['🐞', '🔧', '💥'], ghost: ['🔦', '👻', '✨'], strike: ['☁️', '💥', '⭐'], snake: ['🐞', '☕', '🍃'] };
+      var aDots = $('arcDots'); aList.forEach(function (g, i) { var d = document.createElement('button'); d.type = 'button'; d.className = 'arc-dot'; d.setAttribute('aria-label', 'Show ' + g.title); d.addEventListener('click', function () { aGo(i, i > aI ? 1 : -1); }); aDots.appendChild(d); });
+      function aRender(dir) {
+        var g = aList[aI]; arc.style.setProperty('--c', MDEF[g.id].color);
+        var dec = aDecor[g.id].map(function (e, k) { return '<span class="arc-dec" style="left:' + [6, 88, 74][k] + '%;top:' + [8, 18, 76][k] + '%;animation-delay:' + (k * 0.9) + 's">' + e + '</span>'; }).join('');
+        aBody.innerHTML = '<div class="arc-art"><span class="arc-ring"></span><span class="arc-mascot am-' + g.id + '">' + msvg(g.id, 'ac') + '</span>' + dec + '</div>' +
+          '<div class="arc-info"><h3>' + g.title + '</h3><p>' + g.desc + '</p><div class="arc-meta"><button class="arc-play" type="button">▶ Play now</button><span class="arc-best">BEST<b>' + pad(load(g.key)) + '</b></span></div></div>';
+        aBody.querySelector('.arc-play').addEventListener('click', function () { open(g.id); });
+        $('arcCount').textContent = (aI + 1) + '/' + aList.length;
+        Array.prototype.forEach.call(aDots.children, function (d, i) { d.classList.toggle('on', i === aI); });
+        if (dir) { aBody.style.setProperty('--dx', (dir > 0 ? 26 : -26) + 'px'); aBody.classList.remove('in'); void aBody.offsetWidth; aBody.classList.add('in'); }
+        aBar.classList.remove('run'); void aBar.offsetWidth; aBar.classList.add('run');
+        clearTimeout(aTimer); if (!mReduce) aTimer = setTimeout(aTick, 6000);
+      }
+      function aGo(i, dir) { aI = (i + aList.length) % aList.length; aRender(dir || 1); }
+      function aTick() { if (aHover || !aVis || isOpen || document.hidden) { aTimer = setTimeout(aTick, 800); return; } aGo(aI + 1, 1); }
+      function aPause(on) { aHover = on; arc.classList.toggle('paused', on); }
+      $('arcPrev').addEventListener('click', function () { aGo(aI - 1, -1); }); $('arcNext').addEventListener('click', function () { aGo(aI + 1, 1); });
+      $('arcAll').addEventListener('click', function () { open('lobby'); });
+      arc.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') aPause(true); }); arc.addEventListener('pointerleave', function () { aPause(false); });
+      arc.addEventListener('focusin', function () { aPause(true); }); arc.addEventListener('focusout', function () { aPause(false); });
+      arc.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { aGo(aI + 1, 1); } else if (e.key === 'ArrowLeft') { aGo(aI - 1, -1); } });
+      var sx = null; arc.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') sx = e.clientX; });
+      arc.addEventListener('pointerup', function (e) { if (sx !== null) { var dx = e.clientX - sx; if (Math.abs(dx) > 50) aGo(aI + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); sx = null; } });
+      if (window.IntersectionObserver) new IntersectionObserver(function (en) { aVis = en[0].isIntersecting; }, { threshold: 0.2 }).observe(arc);
+      aRender(0);
+      window.arcRefresh = function () { var b = arc.querySelector('.arc-best b'); if (b) b.textContent = pad(load(aList[aI].key)); };
+    }
 
     window.TD = window.TD || {}; window.TD.game = open; window.Arcade = { open: open, close: close, games: games, mascots: ms, mstep: mStep, tour: tour, house: function () { return house; } };
   })();
