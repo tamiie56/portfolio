@@ -1186,6 +1186,55 @@
     .dr-card.full { position: fixed; inset: 0; z-index: 470; margin: 0; border-radius: 0; border: 0; display: flex; flex-direction: column; justify-content: center; padding: 16px max(16px, 3vw); background: #0a1a16; transform: none !important; }
     .dr-card.full .dr-head, .dr-card.full .dr-foot { color: #9fc9b8; } .dr-card.full .dr-head b, .dr-card.full .dr-foot kbd { color: #fff; } .dr-card.full .dr-expand { color: #7ee08c; }
     .dr-card.full .dr-stage { background: transparent; }
+
+    /* flying Dino Run mascot */
+    .dm-layer { position: fixed; inset: 0; z-index: 85; pointer-events: none; transition: opacity .25s; }
+    .dm-layer.off { opacity: 0; visibility: hidden; }
+    .dm { --c: #1fae9d; --s: 74px; position: fixed; left: 0; top: 0; width: var(--s); will-change: transform; pointer-events: none; }
+    .dm-btn { position: relative; display: block; width: var(--s); padding: 6px; margin: -6px; box-sizing: content-box; border: 0; background: none; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; outline: none; }
+    .dm-btn:focus-visible .dm-art { filter: drop-shadow(0 0 10px var(--c)); }
+    .dm-art { display: block; width: var(--s); transition: transform .35s cubic-bezier(.3,1.4,.5,1), filter .2s; filter: drop-shadow(0 8px 10px rgba(0,0,0,.35)); }
+    .dm-art svg { display: block; width: 100%; height: auto; overflow: visible; animation: dmBob 2.2s ease-in-out infinite; transform-origin: 50% 90%; }
+    @keyframes dmBob { 50% { transform: translateY(-3px) rotate(3deg); } 0%, 100% { transform: rotate(-3deg); } }
+    .dm:hover .dm-art, .dm.hov .dm-art { filter: drop-shadow(0 10px 14px rgba(0,0,0,.4)) drop-shadow(0 0 10px var(--c)); }
+    .dm .fl { transform-origin: 16px 68px; animation: dmFl .1s linear infinite alternate; } @keyframes dmFl { from { transform: scaleY(1); } to { transform: scaleY(.55); } }
+    .dm .lg { transform-origin: 36px 68px; animation: dmLeg .45s ease-in-out infinite alternate; } .dm .lg2 { transform-origin: 52px 68px; animation: dmLeg .45s ease-in-out infinite alternate-reverse; } @keyframes dmLeg { from { transform: rotate(14deg); } to { transform: rotate(-14deg); } }
+    .dm .tl { transform-origin: 22px 60px; animation: dmTail .8s ease-in-out infinite alternate; } @keyframes dmTail { from { transform: rotate(-6deg); } to { transform: rotate(10deg); } }
+    .dm.tap .dm-art svg { animation: dmTap .45s; } @keyframes dmTap { 30% { transform: scale(.82, 1.14); } 60% { transform: scale(1.14, .88); } 100% { transform: none; } }
+    .dm-name { position: absolute; left: 50%; top: calc(100% + 2px); transform: translateX(-50%); font-family: var(--mono); font-size: .58rem; font-weight: 700; color: #fff; background: #1fae9d; padding: .15rem .55rem; border-radius: 999px; white-space: nowrap; opacity: 0; transition: opacity .2s; pointer-events: none; }
+    .dm:hover .dm-name, .dm.hov .dm-name { opacity: 1; }
+    .dm-bub { position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%); min-width: max-content; font-family: var(--mono); font-size: .68rem; font-weight: 700; line-height: 1.3; color: #1b2233; background: #fff; border: 2px solid #1fae9d; border-radius: 14px; padding: .4rem .7rem; box-shadow: 0 6px 18px rgba(0,0,0,.28); pointer-events: none; white-space: nowrap; }
+    .dm-bub::after { content: ''; position: absolute; left: 50%; top: 100%; width: 9px; height: 9px; background: #fff; border-right: 2px solid #1fae9d; border-bottom: 2px solid #1fae9d; transform: translate(-50%, -5px) rotate(45deg); }
+    .dm-bub.pop { animation: dmPop .4s cubic-bezier(.3,1.5,.5,1); } @keyframes dmPop { from { opacity: 0; transform: translateX(-50%) scale(.6); } to { opacity: 1; transform: translateX(-50%) scale(1); } }
+    .dm.below .dm-bub { bottom: auto; top: calc(100% + 14px); } .dm.below .dm-bub::after { top: auto; bottom: 100%; transform: translate(-50%, 5px) rotate(225deg); }
+    .dm.el .dm-bub { left: 0; transform: none; } .dm.el .dm-bub::after { left: 22px; } .dm.er .dm-bub { left: auto; right: 0; transform: none; } .dm.er .dm-bub::after { left: auto; right: 22px; }
+    .dm.el .dm-bub.pop, .dm.er .dm-bub.pop { animation-name: dmPop2; } @keyframes dmPop2 { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: scale(1); } }
+    @media (max-width: 560px) { .dm { --s: 54px; } .dm-bub { font-size: .6rem; padding: .32rem .55rem; } }
+    @media (prefers-reduced-motion: reduce) { .dm-art svg, .dm .fl, .dm .lg, .dm .lg2, .dm .tl, .dm-bub.pop { animation: none; } }
+    /* Dino Run popup window */
+    .dp-overlay { position: fixed; inset: 0; z-index: 460; background: radial-gradient(circle at 50% 28%, rgba(31,174,157,.22), rgba(5,12,10,.84) 62%); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .dp-overlay[hidden] { display: none; }
+    .dp { position: relative; width: min(820px, 100%); max-height: calc(100vh - 20px); overflow-y: auto; padding: 1.05rem 1.1rem .9rem; border-radius: 26px; background: linear-gradient(180deg, var(--card), var(--card2)); box-shadow: 0 0 0 1px var(--border), 0 40px 90px rgba(0,0,0,.5), 0 0 70px rgba(31,174,157,.25); animation: dpIn .3s cubic-bezier(.2,.9,.3,1.15); }
+    .dp::before { content: ''; position: absolute; inset: 0; border-radius: 26px; padding: 1.5px; pointer-events: none; background: linear-gradient(135deg, rgba(92,224,204,.95), rgba(92,224,204,0) 34%, rgba(92,224,204,0) 66%, rgba(31,174,157,.75)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask-composite: exclude; }
+    @keyframes dpIn { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } }
+    .dp-top { display: flex; align-items: center; gap: .85rem; padding-right: 2.7rem; }
+    .dp-av { flex: none; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(145deg, rgba(31,174,157,.3), rgba(31,174,157,.06)); border: 1px solid var(--border); }
+    .dp-av svg { height: 44px; width: auto; overflow: visible; }
+    .dp-title { min-width: 0; flex: 1; } .dp-title h3 { font-family: var(--display); font-size: 1.2rem; font-weight: 800; color: var(--light); }
+    .dp-title p { font-family: var(--mono); font-size: .68rem; color: var(--gray); margin-top: .15rem; }
+    .dp-pills { display: flex; gap: .45rem; }
+    .dp-pills span { font-family: var(--mono); font-size: .6rem; letter-spacing: .1em; color: var(--gray); background: var(--bg2); border: 1px solid var(--border); border-radius: 999px; padding: .32rem .75rem; white-space: nowrap; }
+    .dp-pills b { margin-left: .4rem; font-size: .86rem; letter-spacing: .04em; color: var(--light); } .dp-pills .hi b { color: #f5b301; }
+    .dp-close { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg2); color: var(--light); font-size: 1.25rem; line-height: 1; cursor: pointer; transition: all .2s; z-index: 2; }
+    .dp-close:hover { background: #1fae9d; border-color: #1fae9d; color: #fff; transform: rotate(90deg); }
+    .dp-stage { margin-top: .85rem; display: flex; justify-content: center; border-radius: 16px; overflow: hidden; background: #8fd3ff; border: 1px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+    .dp-stage canvas { display: block; touch-action: manipulation; user-select: none; -webkit-user-select: none; outline: none; cursor: pointer; }
+    .dp-foot { display: flex; justify-content: space-between; align-items: center; gap: .4rem .9rem; flex-wrap: wrap; margin-top: .75rem; font-family: var(--mono); font-size: .64rem; color: var(--gray); }
+    .dp-foot kbd { font-family: var(--mono); font-size: .62rem; color: var(--light); background: var(--bg2); border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 6px; padding: .05rem .4rem; margin-right: .25rem; }
+    .dp-tap { display: none; } @media (hover: none), (pointer: coarse) { .dp-keys { display: none; } .dp-tap { display: inline; } }
+    .dp-credit { color: var(--gray); text-decoration: none; border-bottom: 1px dashed var(--border); } .dp-credit:hover { color: #1fae9d; border-color: #1fae9d; }
+    @media (max-width: 560px) { .dp { padding: .9rem .8rem .8rem; border-radius: 22px; } .dp-top { flex-wrap: wrap; } .dp-pills { width: 100%; } .dp-pills span { flex: 1; text-align: center; } .dp-title p { display: none; } .dp-title h3 { font-size: 1.05rem; } }
+    @media (prefers-reduced-motion: reduce) { .dp { animation: none; } }
 </style>
 </head>
 <body>
@@ -1809,6 +1858,21 @@
       <path d="M54 40 v5 M51.5 42.5 h5" stroke="#8bb8ff" stroke-width="1.3" stroke-linecap="round"/>
       <path d="M6 18 v4 M4 20 h4" stroke="#8bb8ff" stroke-width="1.1" stroke-linecap="round" opacity=".8"/>
     </svg>
+  </div>
+
+  <div class="dm-layer" id="dmLayer" aria-label="Dino Run mascot"></div>
+
+  <div class="dp-overlay" id="dpOverlay" hidden>
+    <div class="dp" role="dialog" aria-modal="true" aria-labelledby="dpTitle">
+      <button class="dp-close" id="dpClose" type="button" aria-label="Close game">&times;</button>
+      <div class="dp-top">
+        <span class="dp-av" id="dpAvatar"></span>
+        <div class="dp-title"><h3 id="dpTitle">Dino Run</h3><p>Jump the pigs, bats and rhinos · 5 hearts</p></div>
+        <div class="dp-pills"><span>SCORE<b id="dpScore">00000</b></span><span class="hi">BEST<b id="dpBest">00000</b></span></div>
+      </div>
+      <div class="dp-stage" id="dpStage"><canvas id="dpCanvas" tabindex="0" aria-label="Dino Run game. Press space, arrow up, or tap to jump."></canvas></div>
+      <div class="dp-foot"><span class="dp-keys"><kbd>Space</kbd><kbd>↑</kbd> or click = jump · <kbd>Esc</kbd> close</span><span class="dp-tap">Tap to jump</span><a class="dp-credit" href="https://github.com/ufrshubham/dino_run" target="_blank" rel="noopener">inspired by ufrshubham/dino_run (MIT) ↗</a></div>
+    </div>
   </div>
 
   <div class="cs-overlay" id="csOverlay" hidden>
@@ -2842,9 +2906,9 @@
   <script>
   /* ───────── Dino Run — a Flutter-Flame-style endless runner, inspired by github.com/ufrshubham/dino_run (MIT) ───────── */
   (function () {
-    var card = document.getElementById('dinoCard'), cv = document.getElementById('drCanvas');
-    if (!card || !cv || !cv.getContext) return;
-    var ctx = cv.getContext('2d'), stage = document.getElementById('drStage'), expandBtn = document.getElementById('drExpand');
+  function makeDino(cv, stage, opts) {
+    opts = opts || {};
+    var ctx = cv.getContext('2d');
     var DPR = Math.min(window.devicePixelRatio || 1, 2), MONO = 'ui-monospace,Menlo,Consolas,monospace', HI_KEY = 'tcc_dino_hi';
     var W = 720, H = 240, GY = 202, DX = 96, K = 1;
     var hi = 0; try { hi = +localStorage.getItem(HI_KEY) || 0; } catch (e) {}
@@ -2862,7 +2926,7 @@
 
     /* ── layout: logical size + crisp backing store ── */
     function layout() {
-      var mob = window.innerWidth < 560, full = card.classList.contains('full');
+      var mob = window.innerWidth < 560, full = !!(opts.isFull && opts.isFull());
       var nW = mob ? 360 : 720, nH = mob ? 220 : 240; if (nW !== W || nH !== H) { W = nW; H = nH; GY = H - 38; build(); }
       var avW = stage.clientWidth || 580, avH = full ? Math.max(200, window.innerHeight - 150) : 1e9, cw = Math.min(avW, avH * W / H), ch = cw * H / W;
       cv.style.width = Math.floor(cw) + 'px'; cv.style.height = Math.floor(ch) + 'px';
@@ -3055,7 +3119,9 @@
       var dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts;
       if (!onScreen || document.hidden) return;
       update(dt); draw();
+      if (opts.onHud) { var si = Math.floor(score); if (si !== lastS || hi !== lastB) { lastS = si; lastB = hi; opts.onHud(si, Math.max(hi, si)); } }
     }
+    var lastS = -1, lastB = -1;
     function startLoop() { if (running) return; running = true; last = performance.now(); raf = requestAnimationFrame(frame); }
 
     /* ── input ── */
@@ -3064,29 +3130,140 @@
     cv.addEventListener('keydown', function (e) {
       if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') { e.preventDefault(); if (!e.repeat) press(); }
       else if (e.key === 'Enter') { e.preventDefault(); if (!e.repeat) press(); }
-      else if (e.key === 'Escape' && card.classList.contains('full')) toggleFull(false);
+      else if (e.key === 'Escape' && opts.onEsc) opts.onEsc();
     });
     cv.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') release(); });
-    var holder = null;
-    function toggleFull(on) {
+    window.addEventListener('resize', layout);
+    if (window.ResizeObserver) new ResizeObserver(function () { layout(); }).observe(stage);
+    if (opts.watch && window.IntersectionObserver) new IntersectionObserver(function (en) { onScreen = en[0].isIntersecting; }, { threshold: 0.05 }).observe(opts.watch);
+    if (opts.startHidden) onScreen = false;
+    build(); layout(); startLoop();
+    return {
+      layout: layout, press: press,
+      focus: function () { try { cv.focus({ preventScroll: true }); } catch (_) {} },
+      setVisible: function (b) { onScreen = b; last = performance.now(); },
+      restart: function () { reset(); state = 'ready'; },
+      dbg: function () { return { state: state, score: score, hearts: hearts, speed: speed, enemies: enemies.map(function (e) { return { t: e.type, x: e.x, y: e.y }; }), dinoY: dino.y, W: W, H: H, inv: inv, hi: hi, api: { god: function () { inv = 999; }, hearts: function (n) { hearts = n; inv = 0; }, spawn: function (ty, x) { var n = enemies.length; spawn(); var e = enemies[enemies.length - 1]; if (ty && ty !== e.type) { enemies.pop(); var keep = Math.random; Math.random = function () { return ty === 'pig' ? 0.3 : ty === 'bat' ? 0.9 : 0.1; }; score = Math.max(score, ty === 'rhino' ? 200 : score); spawn(); Math.random = keep; e = enemies[enemies.length - 1]; } if (x !== undefined) e.x = x; return e.type; } } }; }
+    };
+  }
+
+  var $ = function (id) { return document.getElementById(id); };
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function pad5(n) { return ('00000' + Math.floor(n)).slice(-5); }
+
+  /* ── 1. the card inside the About section ── */
+  var card = $('dinoCard'), inline = null;
+  if (card && $('drCanvas')) {
+    inline = makeDino($('drCanvas'), $('drStage'), { isFull: function () { return card.classList.contains('full'); }, onEsc: function () { toggleFull(false); }, watch: card });
+    var holder = null, expandBtn = $('drExpand');
+    var toggleFull = function (on) {
       on = typeof on === 'boolean' ? on : !card.classList.contains('full');
       if (on === card.classList.contains('full')) return;
       if (on) {   /* a transformed ancestor would trap position:fixed, so the card moves to <body> while expanded */
         holder = document.createElement('div'); holder.style.cssText = 'grid-column:1/-1;height:' + card.offsetHeight + 'px'; card.parentNode.insertBefore(holder, card); document.body.appendChild(card);
       } else if (holder) { holder.parentNode.insertBefore(card, holder); holder.parentNode.removeChild(holder); holder = null; }
       card.classList.toggle('full', on); document.documentElement.style.overflow = on ? 'hidden' : ''; expandBtn.textContent = on ? '✕ close' : '⤢ expand';
-      setTimeout(function () { layout(); try { cv.focus({ preventScroll: true }); } catch (_) {} }, 30);
-    }
+      setTimeout(function () { inline.layout(); inline.focus(); }, 30);
+    };
     expandBtn.addEventListener('click', function () { toggleFull(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && card.classList.contains('full')) toggleFull(false); });
-    window.addEventListener('resize', layout);
-    if (window.ResizeObserver) new ResizeObserver(function () { layout(); }).observe(stage);
-    if (window.IntersectionObserver) new IntersectionObserver(function (en) { onScreen = en[0].isIntersecting; }, { threshold: 0.05 }).observe(card);
+  }
 
-    build(); layout(); startLoop();
-    window.TD = window.TD || {};
-    window.TD.dino = function () { card.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function () { try { cv.focus({ preventScroll: true }); } catch (_) {} }, 500); };
-    window.TD.dinoDbg = function () { return { state: state, score: score, hearts: hearts, speed: speed, enemies: enemies.map(function (e) { return { t: e.type, x: e.x, y: e.y }; }), dinoY: dino.y, W: W, H: H, inv: inv, hi: hi, api: { god: function () { inv = 999; }, hearts: function (n) { hearts = n; inv = 0; }, spawn: function (ty, x) { var n = enemies.length; spawn(); var e = enemies[enemies.length - 1]; if (ty && ty !== e.type) { enemies.pop(); var keep = Math.random; Math.random = function () { return ty === 'pig' ? 0.3 : ty === 'bat' ? 0.9 : 0.1; }; score = Math.max(score, ty === 'rhino' ? 200 : score); spawn(); Math.random = keep; e = enemies[enemies.length - 1]; } if (x !== undefined) e.x = x; return e.type; } } }; };
+  /* ── 2. the popup window ── */
+  var dpOv = $('dpOverlay'), pop = null, popOpen = false, mascotHide = function () {}, mascotBack = function () {};
+  function openPop() {
+    if (popOpen || !dpOv) return;
+    popOpen = true; dpOv.hidden = false; document.documentElement.style.overflow = 'hidden';
+    if (!pop) pop = makeDino($('dpCanvas'), $('dpStage'), { onEsc: closePop, onHud: function (s, b) { $('dpScore').textContent = pad5(s); $('dpBest').textContent = pad5(b); } });
+    pop.layout(); pop.restart(); pop.setVisible(true); pop.focus(); mascotHide();
+  }
+  function closePop() {
+    if (!popOpen) return;
+    popOpen = false; dpOv.hidden = true; document.documentElement.style.overflow = ''; if (pop) pop.setVisible(false); mascotBack();
+  }
+  if (dpOv) {
+    $('dpClose').addEventListener('click', closePop);
+    dpOv.addEventListener('click', function (e) { if (e.target === dpOv) closePop(); });
+    document.addEventListener('keydown', function (e) {
+      if (!popOpen) return;
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closePop(); return; }
+      if (e.target !== $('dpCanvas') && (e.key === ' ' || e.key === 'ArrowUp')) { e.preventDefault(); if (!e.repeat && pop) pop.press(); }
+    }, true);
+  }
+
+  /* ── 3. the flying Dino Run mascot (one mascot, roams the whole screen, says "Play me!") ── */
+  function dinoSvg(u) {
+    return '<svg viewBox="0 0 80 92" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs>' +
+      '<linearGradient id="dB' + u + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ce0cc"/><stop offset="1" stop-color="#1fae9d"/></linearGradient></defs>' +
+      '<g class="fl"><path d="M8 68q8 24 16 0z" fill="#ffb020"/><path d="M12 68q4 13 8 0z" fill="#fff3b0"/></g>' +
+      '<rect x="5" y="36" width="24" height="34" rx="9" fill="#6b7a99" stroke="#3c4763" stroke-width="2"/><rect x="10" y="40" width="14" height="6" rx="3" fill="#fff" opacity=".35"/><rect x="8" y="58" width="18" height="10" rx="3" fill="#ff8a3d"/>' +
+      '<path class="tl" d="M20 58C4 62 1 76 10 83c3-9 11-13 19-14z" fill="#1fae9d"/>' +
+      '<g class="lg"><rect x="31" y="68" width="10" height="16" rx="5" fill="#168f81"/><ellipse cx="36" cy="85.5" rx="8" ry="4" fill="#12776b"/></g>' +
+      '<g class="lg2"><rect x="47" y="68" width="10" height="16" rx="5" fill="#1fae9d"/><ellipse cx="53" cy="85.5" rx="8" ry="4" fill="#12776b"/></g>' +
+      '<ellipse cx="43" cy="54" rx="22" ry="21" fill="url(#dB' + u + ')"/><ellipse cx="47" cy="58" rx="14" ry="13" fill="#fff3d6"/>' +
+      '<g fill="#ff8a3d"><path d="M25 40l3-10 4 9z"/><path d="M33 35l3-10 4 9z"/><path d="M41 33l3-10 4 9z"/></g>' +
+      '<rect x="34" y="14" width="41" height="35" rx="15" fill="url(#dB' + u + ')"/><rect x="58" y="27" width="21" height="18" rx="8" fill="#1fae9d"/>' +
+      '<rect x="38" y="13" width="27" height="10" rx="5" fill="#ff8a3d" stroke="#a84a10" stroke-width="1.6"/><circle cx="46" cy="18" r="3.4" fill="#bfe9ff"/><circle cx="57" cy="18" r="3.4" fill="#bfe9ff"/>' +
+      '<circle cx="55" cy="32" r="6.6" fill="#fff"/><circle cx="57" cy="33" r="3.4" fill="#0b2a3a"/><circle cx="58.2" cy="31.6" r="1.1" fill="#fff"/>' +
+      '<path d="M61 42q5 4 11 0" stroke="#0d5f55" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="52" cy="41" rx="3.6" ry="2.4" fill="#ff789a" opacity=".55"/><circle cx="75.5" cy="34" r="1.5" fill="#0d5f55"/>' +
+      '<rect x="45" y="57" width="14" height="6" rx="3" fill="#168f81"/></svg>';
+  }
+  var layer = $('dmLayer');
+  if (layer) {
+    var LINES = ['Play me! 🎮', 'Dino Run time! 🦖', 'Jump the pigs! 🐷', 'Play me! 🎮', 'Dodge the bats! 🦇', 'Click me, I dare you!'];
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var VW = 0, VH = 0, S = 74, TOP = 84, SP = 95, T = 0, LAST = 0, ready = false;
+    var el = document.createElement('div'); el.className = 'dm';
+    el.innerHTML = '<div class="dm-bub"></div><button class="dm-btn" type="button" aria-label="Play Dino Run"><span class="dm-art">' + dinoSvg('m') + '</span><span class="dm-name">Dino Run</span></button>';
+    layer.appendChild(el);
+    var bub = el.querySelector('.dm-bub'), art = el.querySelector('.dm-art'), btn = el.querySelector('.dm-btn');
+    var M = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, wait: 0.6, ph: rand(0, 6), face: 1, li: 0, sayT: 0, hover: false, sc: 0 };
+    var bounds = function () { VW = window.innerWidth; VH = window.innerHeight; var m = VW < 560; S = m ? 54 : 74; TOP = m ? 64 : 84; SP = m ? 62 : 95; };
+    var pick = function () {
+      var tries = 0, x, y; do { x = rand(10, VW - S - 10); y = rand(TOP, VH - S - 14); tries++; } while (tries < 12 && Math.hypot(x - M.x, y - M.y) < Math.min(VW, VH) * 0.3);
+      M.tx = x; M.ty = y;
+    };
+    var say = function (t, hold) { bub.textContent = t; bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop'); M.sayT = hold || rand(2.6, 3.6); };
+    var place = function () {
+      var by = reduce ? 0 : Math.sin(T * 2.2 + M.ph) * 5;
+      el.style.transform = 'translate3d(' + M.x.toFixed(1) + 'px,' + (M.y + by).toFixed(1) + 'px,0) scale(' + M.sc.toFixed(3) + ')';
+      el.classList.toggle('below', M.y < 70); el.classList.toggle('el', M.x < 70); el.classList.toggle('er', M.x > VW - S - 70);
+    };
+    var step = function (dt) {
+      T += dt; M.sc = Math.min(1, M.sc + dt * 2.2);
+      M.sayT -= dt; if (M.sayT <= 0 && !M.hover) { M.li = (M.li + 1) % LINES.length; say(LINES[M.li]); }
+      if (!reduce) {
+        if (M.hover) { M.vx *= 0.88; M.vy *= 0.88; }
+        else if (M.wait > 0) { M.wait -= dt; M.vx *= 0.95; M.vy *= 0.95; }
+        else {
+          var dx = M.tx - M.x, dy = M.ty - M.y, d = Math.hypot(dx, dy);
+          if (d < 22) { M.wait = rand(0.8, 2.2); pick(); } else { var k = Math.min(1, dt * 2.2); M.vx += (dx / d * SP - M.vx) * k; M.vy += (dy / d * SP - M.vy) * k; }
+        }
+        M.x = clamp(M.x + M.vx * dt, 6, VW - S - 6); M.y = clamp(M.y + M.vy * dt, TOP - 10, VH - S - 10);
+        if (Math.abs(M.vx) > 9) { var f = M.vx > 0 ? 1 : -1; if (f !== M.face) { M.face = f; art.style.transform = 'scaleX(' + f + ')'; } }
+      }
+      place();
+    };
+    var loop = function (ts) { requestAnimationFrame(loop); var dt = Math.min(0.05, (ts - LAST) / 1000 || 0); LAST = ts; if (popOpen || (card && card.classList.contains('full'))) return; step(dt); };
+    bounds(); M.x = VW - S - 90; M.y = VH - S - 110; pick(); say(LINES[0], 2.4); place();
+    if (reduce) { M.x = VW - S - 14; M.y = VH - S - 14; M.sc = 1; place(); }
+    btn.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { M.hover = true; M.vx = M.vy = 0; M.wait = 0; el.classList.add('hov'); say('Click me! 🎮', 99); } });
+    btn.addEventListener('pointerleave', function () { if (M.hover) { M.hover = false; el.classList.remove('hov'); M.sayT = 0.4; } });
+    btn.addEventListener('click', function () { el.classList.remove('tap'); void el.offsetWidth; el.classList.add('tap'); openPop(); });
+    window.addEventListener('resize', function () { bounds(); M.x = clamp(M.x, 6, VW - S - 6); M.y = clamp(M.y, TOP - 10, VH - S - 10); pick(); place(); });
+    document.addEventListener('visibilitychange', function () { LAST = performance.now(); });
+    mascotHide = function () { layer.classList.add('off'); };
+    mascotBack = function () { layer.classList.remove('off'); M.hover = false; el.classList.remove('hov'); say('Again? 😏', 5); };
+    LAST = performance.now(); requestAnimationFrame(loop);
+    if (dpOv) { var av = $('dpAvatar'); if (av) av.innerHTML = dinoSvg('p'); }
+    window.dinoMascot = { el: el, state: M };
+  }
+
+  window.TD = window.TD || {};
+  window.TD.dino = openPop; window.TD.dinoClose = closePop;
+  window.TD.dinoDbg = function () { return inline ? inline.dbg() : null; };
+  window.TD.dinoPopDbg = function () { return pop ? pop.dbg() : null; };
   })();
   </script>
 </body>
