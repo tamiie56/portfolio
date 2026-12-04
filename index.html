@@ -1239,7 +1239,183 @@
     .dp-credit { color: var(--gray); text-decoration: none; border-bottom: 1px dashed var(--border); } .dp-credit:hover { color: #1fae9d; border-color: #1fae9d; }
     @media (max-width: 560px) { .dp { padding: .9rem .8rem .8rem; border-radius: 22px; } .dp-top { flex-wrap: wrap; } .dp-pills { width: 100%; } .dp-pills span { flex: 1; text-align: center; } .dp-title p { display: none; } .dp-title h3 { font-size: 1.05rem; } }
     @media (prefers-reduced-motion: reduce) { .dp { animation: none; } }
-</style>
+
+    /* ═══════════════════════════════════════════════
+       CRYSTAL WATER GLASS — clear aqua glass over a moving ocean
+       (overrides the older glass layer; sits last on purpose)
+       ═══════════════════════════════════════════════ */
+    :root {
+      --bg:#03111e; --bg2:#051a2a; --card:#0a2438; --card2:#0e2f48; --border:rgba(160,230,255,.2);
+      --blue:#0284c7; --cyan:#67e8f9; --cyan2:#a5f3fc;
+      --grad:linear-gradient(135deg,#67e8f9 0%,#22d3ee 38%,#0ea5e9 72%,#0369a1 100%);
+      --white:#f0fbff; --gray:#a3c6d8; --light:#d4eefa;
+      --glass-bg:linear-gradient(135deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.05) 38%,rgba(120,220,255,.08) 100%);
+      --glass-bg-2:linear-gradient(135deg,rgba(255,255,255,.26) 0%,rgba(255,255,255,.08) 40%,rgba(120,220,255,.13) 100%);
+      --tint:rgba(4,32,52,.28); --tint-2:rgba(4,34,56,.5);
+      --glass-border:rgba(190,240,255,.34);
+      --edge:rgba(255,255,255,.5) rgba(190,240,255,.16) rgba(190,240,255,.14) rgba(255,255,255,.34);
+      --glass-hi:inset 0 1px 0 rgba(255,255,255,.6), inset 1px 0 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(255,255,255,.1);
+      --glass-shadow:0 18px 44px rgba(0,24,48,.42);
+      --glass-blur:blur(20px) saturate(190%) brightness(1.06);
+      --glass-glow:0 18px 48px rgba(34,211,238,.34);
+    }
+    html.light {
+      --bg:#e4f6fd; --bg2:#d3eefa; --card:#ffffff; --card2:#f0faff; --border:rgba(3,105,161,.18);
+      --blue:#0369a1; --cyan:#0369a1; --cyan2:#0284c7;
+      --grad:linear-gradient(135deg,#22d3ee 0%,#0ea5e9 55%,#0369a1 100%);
+      --white:#062538; --gray:#3a5a70; --light:#0f3a54;
+      --glass-bg:linear-gradient(135deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.34) 42%,rgba(186,235,252,.42) 100%);
+      --glass-bg-2:linear-gradient(135deg,rgba(255,255,255,.88) 0%,rgba(255,255,255,.5) 45%,rgba(200,242,255,.56) 100%);
+      --tint:rgba(255,255,255,.22); --tint-2:rgba(235,250,255,.55);
+      --glass-border:rgba(255,255,255,.95);
+      --edge:#fff rgba(255,255,255,.6) rgba(255,255,255,.55) #fff;
+      --glass-hi:inset 0 1px 0 #fff, inset 1px 0 0 rgba(255,255,255,.8), inset 0 -1px 0 rgba(255,255,255,.5);
+      --glass-shadow:0 16px 40px rgba(3,105,161,.2);
+      --glass-glow:0 18px 46px rgba(14,165,233,.32);
+    }
+    html { scrollbar-color: rgba(103,232,249,.5) transparent; }
+    ::selection { background:#0891b2; color:#fff; }
+    body { background: linear-gradient(165deg,#021524 0%,#03304c 42%,#055a7a 100%) fixed; }
+    html.light body { background: linear-gradient(165deg,#f0fcff 0%,#d4f1fb 45%,#b6e6f7 100%) fixed; }
+
+    /* moving water: colour blobs, light shafts, rising bubbles */
+    body::before {
+      inset: -14%; will-change: transform; animation: wDrift 26s ease-in-out infinite alternate;
+      background:
+        radial-gradient(40vw 40vw at 12% 8%, rgba(34,211,238,.5), transparent 70%),
+        radial-gradient(38vw 38vw at 90% 18%, rgba(45,212,191,.38), transparent 70%),
+        radial-gradient(48vw 48vw at 70% 88%, rgba(14,165,233,.5), transparent 70%),
+        radial-gradient(34vw 34vw at 6% 78%, rgba(56,189,248,.34), transparent 70%),
+        radial-gradient(30vw 30vw at 50% 48%, rgba(103,232,249,.18), transparent 70%);
+    }
+    html.light body::before {
+      background:
+        radial-gradient(40vw 40vw at 12% 8%, rgba(34,211,238,.38), transparent 70%),
+        radial-gradient(38vw 38vw at 90% 18%, rgba(45,212,191,.28), transparent 70%),
+        radial-gradient(48vw 48vw at 70% 88%, rgba(56,189,248,.4), transparent 70%),
+        radial-gradient(34vw 34vw at 6% 78%, rgba(125,211,252,.34), transparent 70%);
+    }
+    @keyframes wDrift {
+      0% { transform: translate3d(0,0,0) scale(1); }
+      50% { transform: translate3d(2.5%,-2%,0) scale(1.06); }
+      100% { transform: translate3d(-2.5%,2.5%,0) scale(1.02); }
+    }
+    html::before {
+      content: ""; position: fixed; inset: -20% -10% 30% -10%; z-index: -1; pointer-events: none; transform-origin: 50% 0;
+      background: repeating-linear-gradient(104deg, transparent 0 7%, rgba(255,255,255,.07) 9%, transparent 12% 17%, rgba(165,243,252,.06) 19%, transparent 23%);
+      -webkit-mask-image: linear-gradient(180deg,#000,transparent 85%); mask-image: linear-gradient(180deg,#000,transparent 85%);
+      animation: wSway 18s ease-in-out infinite alternate;
+    }
+    html.light::before { opacity: .8; }
+    @keyframes wSway { from { transform: rotate(-2deg) translateX(-2%); } to { transform: rotate(2deg) translateX(2%); } }
+    body::after {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .85; will-change: transform;
+      background:
+        radial-gradient(circle at 32% 30%, rgba(255,255,255,.75) 0 10%, rgba(255,255,255,.08) 11% 60%, rgba(140,225,255,.45) 66%, transparent 70%) 8% 72% / 22px 22px no-repeat,
+        radial-gradient(circle at 32% 30%, rgba(255,255,255,.75) 0 10%, rgba(255,255,255,.08) 11% 60%, rgba(140,225,255,.45) 66%, transparent 70%) 14% 40% / 12px 12px no-repeat,
+        radial-gradient(circle at 32% 30%, rgba(255,255,255,.75) 0 10%, rgba(255,255,255,.08) 11% 60%, rgba(140,225,255,.45) 66%, transparent 70%) 88% 62% / 34px 34px no-repeat,
+        radial-gradient(circle at 32% 30%, rgba(255,255,255,.75) 0 10%, rgba(255,255,255,.08) 11% 60%, rgba(140,225,255,.45) 66%, transparent 70%) 93% 22% / 14px 14px no-repeat,
+        radial-gradient(circle at 32% 30%, rgba(255,255,255,.75) 0 10%, rgba(255,255,255,.08) 11% 60%, rgba(140,225,255,.45) 66%, transparent 70%) 52% 86% / 44px 44px no-repeat,
+        radial-gradient(circle at 32% 30%, rgba(255,255,255,.75) 0 10%, rgba(255,255,255,.08) 11% 60%, rgba(140,225,255,.45) 66%, transparent 70%) 40% 14% / 16px 16px no-repeat;
+      animation: wRise 14s ease-in-out infinite alternate;
+    }
+    @keyframes wRise { from { transform: translateY(16px); } to { transform: translateY(-24px); } }
+
+    /* clear glass panels: transparent body + bright refracted edge + soft tint for legibility */
+    .skill-card, .project-card, .tl-content, .contact-link, .social-item, .form-card, .gh, .fact,
+    .brand-banner, .para, .stat, .dr-card, footer {
+      background: var(--glass-bg), var(--tint);
+      -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border); border-color: var(--edge);
+      box-shadow: var(--glass-hi), var(--glass-shadow);
+    }
+    nav, .cmd, .mc-panel, .cs, .mobile-drawer {
+      background: var(--glass-bg-2), var(--tint-2);
+      -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--glass-border); border-color: var(--edge);
+      box-shadow: var(--glass-hi), var(--glass-shadow);
+    }
+    html.light .mobile-drawer { background: var(--glass-bg-2), var(--tint-2); border-color: var(--edge); box-shadow: var(--glass-hi), var(--glass-shadow); }
+    .brand-banner, footer { border-radius: 0; }
+    footer { border-width: 1px 0 0; }
+    .interest, .tech-tag, .dev-cap, .hero-company, .btn-outline, .cmd-btn, .theme-toggle, .mobile-theme-toggle,
+    .nav-socials a, .drawer-socials a, .mc-lk, .dm-close, .mc-x, .cs-close, .cs-nav button {
+      background: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: var(--glass-hi);
+    }
+    .btn-outline:hover, .cmd-btn:hover, .theme-toggle:hover, .nav-socials a:hover, .hero-company:hover {
+      background: var(--glass-bg-2); border-color: var(--cyan); color: var(--cyan);
+      box-shadow: var(--glass-hi), 0 8px 24px rgba(34,211,238,.28);
+    }
+
+    /* hover: water-lit glass */
+    .skill-card:hover, html.light .skill-card:hover {
+      background: linear-gradient(135deg, rgba(14,165,233,.85), rgba(8,145,178,.72));
+      border-color: rgba(255,255,255,.65); box-shadow: var(--glass-hi), var(--glass-glow);
+    }
+    .project-card:hover { background: var(--glass-bg-2), var(--tint); border-color: rgba(255,255,255,.7); box-shadow: var(--glass-hi), var(--glass-glow); }
+    .tl-content:hover, .contact-link:hover, .social-item:hover, .fact:hover {
+      background: var(--glass-bg-2), var(--tint); border-color: rgba(255,255,255,.6); color: var(--white);
+      box-shadow: var(--glass-hi), var(--glass-glow);
+    }
+
+    /* glossy aqua buttons */
+    .btn-primary, .form-submit {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 60%, #0369a1 100%); color: #fff;
+      border: 1px solid rgba(255,255,255,.55);
+      box-shadow: 0 10px 28px rgba(14,165,233,.42), inset 0 1px 0 rgba(255,255,255,.65), inset 0 -8px 14px rgba(3,60,100,.25);
+    }
+    .btn-primary:hover, .form-submit:hover { box-shadow: 0 14px 36px rgba(34,211,238,.55), inset 0 1px 0 rgba(255,255,255,.7), inset 0 -8px 14px rgba(3,60,100,.25); }
+    .hero-name em { background: linear-gradient(135deg, rgba(34,211,238,.92), rgba(2,132,199,.95)); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 12px 30px rgba(14,165,233,.35); }
+    .marquee {
+      background: linear-gradient(90deg, rgba(6,182,212,.9), rgba(2,132,199,.92), rgba(14,116,144,.92));
+      border-color: rgba(255,255,255,.4); box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 10px 30px rgba(2,132,199,.35);
+    }
+
+    /* icon tiles, fields, focus */
+    .skill-icon-wrap, .contact-link-icon, .social-icon-box, .form-header-icon, .project-icon {
+      background: rgba(103,232,249,.16); border: 1px solid var(--glass-border); box-shadow: var(--glass-hi);
+    }
+    html.light .skill-icon-wrap, html.light .contact-link-icon, html.light .social-icon-box, html.light .form-header-icon { background: rgba(2,132,199,.12); }
+    .form-input, .form-textarea, .mc-form input { background: rgba(255,255,255,.07); border: 1px solid var(--glass-border); box-shadow: inset 0 1px 3px rgba(0,30,60,.18); }
+    html.light .form-input, html.light .form-textarea, html.light .mc-form input { background: rgba(255,255,255,.65); }
+    .form-input:focus, .form-textarea:focus, .mc-form input:focus { border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(34,211,238,.22); }
+    .mc-head { background: rgba(255,255,255,.06); }
+    .mc-bot { background: var(--glass-bg), var(--tint); }
+    .cmd-overlay, .cs-overlay, .drawer-overlay { background: rgba(2,20,36,.42); }
+    html.light .cmd-overlay, html.light .cs-overlay, html.light .drawer-overlay { background: rgba(210,240,252,.45); }
+
+    /* flutter doctor terminal: deep-water glass (still dark for code legibility) */
+    .doctor { background: rgba(2,16,28,.8); border-color: rgba(190,240,255,.28); box-shadow: var(--glass-hi), var(--glass-shadow); }
+    .doc-bar { background: rgba(6,28,46,.75); }
+    .doc-body .p, .doc-body .ok { color: #67e8f9; }
+
+    /* phone wallpapers → ocean */
+    .ph-screen.ios-wp {
+      background:
+        radial-gradient(rgba(255,255,255,.09) 1px, transparent 1.3px) 0 0 / 15px 15px,
+        radial-gradient(85% 50% at 50% 108%, rgba(34,211,238,.9) 0%, rgba(34,211,238,0) 72%),
+        radial-gradient(60% 34% at 92% 4%, rgba(165,243,252,.4) 0%, rgba(165,243,252,0) 72%),
+        linear-gradient(180deg, #031c33 0%, #04456b 52%, #067aa3 100%);
+    }
+    .ph-screen.and-wp {
+      background:
+        radial-gradient(rgba(255,255,255,.12) 1px, transparent 1.3px) 0 0 / 15px 15px,
+        radial-gradient(70% 38% at 12% 6%, rgba(207,250,254,.5) 0%, rgba(207,250,254,0) 70%),
+        radial-gradient(80% 45% at 100% 100%, rgba(3,40,70,.5) 0%, rgba(3,40,70,0) 70%),
+        linear-gradient(165deg, #67e8f9 0%, #0ea5e9 46%, #0369a1 100%);
+    }
+    .and-search i, .and-ic { color: #0284c7; }
+
+    /* browsers without backdrop-filter get a solid panel again (this block is last, so repeat it) */
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .skill-card, .project-card, .tl-content, .contact-link, .social-item, .form-card, .gh, .fact, .brand-banner, .cmd, .mc-panel, .mobile-drawer, .cs, .para, nav, .stat, footer, .dr-card { background: var(--card); }
+    }
+    @media (max-width: 768px) {
+      :root { --glass-blur: blur(14px) saturate(170%); }
+      body::after { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { body::before, body::after, html::before { animation: none; } }
+  </style>
 </head>
 <body>
 
