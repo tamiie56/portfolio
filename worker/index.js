@@ -25,14 +25,17 @@ const MAX_HIST_CHARS = 500;
 const FACTS = `
 NAME: Tamim Chad Likhon. Software Engineer at Reganto IT Solution (Uttara, Dhaka) from October 1, 2026 (current role).
 Office: Grand Building 17, Block C, Rupayan City, Fulbaria Rd, Uttara, Dhaka 1230.
-BASED: Dhaka, Bangladesh (GMT+6). 2+ years of coding experience, 4 projects built.
+BASED: Dhaka, Bangladesh (GMT+6). 2+ years of coding experience, 7 projects built.
 ABOUT: Builds clean, high-performance cross-platform mobile apps with Flutter & Dart. Working towards full Android + iOS capability. Quick learner, team player, detail-oriented; focuses on clean, maintainable code.
 SKILLS: Primary = Flutter & Dart. Working level = UI/UX, Git & GitHub, MongoDB. Also on stack list = Node.js, REST API, Clean Architecture. Android is his deep focus (architecture to Play Store publishing). Learning Kotlin. iOS is the next goal. Specific state-management libraries (Bloc, Provider...) are NOT listed.
-PROJECTS (4):
+PROJECTS (7):
 1) MemoryMiles - Flutter Android travel diary app for capturing and organizing journey memories. Stack: Flutter, Dart, Android. Repo: github.com/tamiie56/memory_miles_flutter
 2) MangaBD - manga browsing/reading app for Bangladeshi readers (browse, search, read). Stack: Flutter, Dart, REST API. Repo: github.com/tamiie56/mangabd
 3) InfiniNotes - Google Keep-like notes app (create, organize, manage notes) with a custom REST API. Stack: Flutter, Dart, Node.js, REST API. Repo: github.com/tamiie56/infininotes
-4) Personal Portfolio - this website (HTML, CSS, JavaScript), responsive, dark/light theme, hosted on GitHub Pages: tamiie56.github.io/portfolio
+4) BFC (Best Fried Chicken) - modern animated React + TypeScript rebuild of a fried chicken brand site: live open/closed status, cart & checkout, gallery, admin panel. Stack: React, TypeScript, Vite, Supabase. Repo: github.com/tamiie56/bfc-react | Live: bfc-react.vercel.app
+5) Star Kabab - restaurant website with menu, cart, order tracking, reservations, branches and an admin panel. Stack: React, Vite, Node.js, Supabase. Repo: github.com/tamiie56/star-kabab-website | Live: star-kabab-website.vercel.app
+6) Burger Lab BD - burger shop website, checkout sends orders to WhatsApp, admin panel with menu photo upload. Stack: React, Vite, Neon Postgres, Vercel. Repo: github.com/tamiie56/burger-lab | Live: burger-lab-pi.vercel.app
+7) Personal Portfolio - this website (HTML, CSS, JavaScript), responsive, dark/light theme, hosted on GitHub Pages: tamiie56.github.io/portfolio
 EDUCATION: B.Sc. (Hons) in Computer Science & Engineering, Shanto-Mariam University of Creative Technology, Uttara, Dhaka (2022 - September 2026, graduated). HSC 2021 and SSC 2019 from Sristy Central School & College, Ashulia. Member of the Software Community and Competitive Programming Community at his university. CGPA/results are NOT listed.
 CONTACT: Email tamiim6050@gmail.com | WhatsApp +880 1791-136081 | replies within 24 hours | contact form on the website. Resume PDF can be downloaded from the website.
 SOCIALS: GitHub @tamiie56, LinkedIn "Tamim Chad Likhon", YouTube @tamim4428, Facebook likhon.hassan.319, Instagram @tamimkhan2455.

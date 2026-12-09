@@ -170,6 +170,7 @@
     .project-icon img.photo { object-fit: cover; border-radius: 50%; }
     .project-link-btn { width: 34px; height: 34px; border: 1px solid var(--border); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--gray); text-decoration: none; font-size: 1rem; transition: all 0.2s; }
     .project-link-btn:hover { color: var(--cyan); border-color: var(--cyan); }
+    .project-links { display: flex; gap: .5rem; }
     .project-name { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.5rem; }
     .project-desc { font-size: 0.83rem; color: var(--gray); line-height: 1.75; margin-bottom: 1.25rem; }
     .project-techs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
@@ -1415,6 +1416,44 @@
       body::after { display: none; }
     }
     @media (prefers-reduced-motion: reduce) { body::before, body::after, html::before { animation: none; } }
+
+    /* ═══════ PERFORMANCE: smooth scrolling ═══════
+       big backdrop blurs on every card + a `fixed` body gradient = repaint on each scroll frame.
+       Panels are now opaque-tinted instead of blurred; the page gradient lives on a fixed layer. */
+    :root { --glass-blur: none; --tint: rgba(4,32,52,.5); --tint-2: rgba(4,34,56,.72); }
+    html.light { --tint: rgba(255,255,255,.45); --tint-2: rgba(235,250,255,.8); }
+    @media (max-width: 768px) { :root { --glass-blur: none; } }
+    .stat, .interest, .tech-tag, .dev-cap, .hero-company, .btn-outline, .cmd-btn, .theme-toggle, .mobile-theme-toggle,
+    .nav-socials a, .drawer-socials a, .mc-lk, .ph-notif, .ph-dock, .and-card, footer, .doctor, .dr-card, nav { -webkit-backdrop-filter: none; backdrop-filter: none; }
+    html { background: #021524; }
+    html.light { background: #f0fcff; }
+    body, html.light body { background: none; }
+    html::after { content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none; background: linear-gradient(165deg,#021524 0%,#03304c 42%,#055a7a 100%); }
+    html.light::after { background: linear-gradient(165deg,#f0fcff 0%,#d4f1fb 45%,#b6e6f7 100%); }
+    .reveal { transition: opacity .55s ease, transform .55s ease; }
+
+    /* ═══════ PROJECT CARDS ═══════ */
+    .projects-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.6rem; }
+    .project-card { padding: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: 22px; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .project-card:hover { transform: translateY(-6px); border-color: var(--a); box-shadow: var(--glass-hi), 0 18px 44px color-mix(in srgb, var(--a) 38%, transparent); }
+    .pc-cover { position: relative; height: 96px; flex: none; overflow: hidden; background: linear-gradient(135deg, var(--a), var(--b)); }
+    .pc-cover::before { content: ""; position: absolute; inset: 0; opacity: .5;
+      background: radial-gradient(circle at 85% 20%, rgba(255,255,255,.55), transparent 42%), repeating-linear-gradient(135deg, rgba(255,255,255,.12) 0 2px, transparent 2px 14px); }
+    .pc-cover::after { content: ""; position: absolute; left: -30px; bottom: -50px; width: 130px; height: 130px; border-radius: 50%; background: rgba(0,0,0,.16); }
+    .pc-type { position: absolute; top: 14px; left: 16px; z-index: 1; font-family: var(--mono); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: #fff; padding: .28rem .65rem; border-radius: 999px; background: rgba(0,0,0,.26); border: 1px solid rgba(255,255,255,.3); }
+    .pc-num-unused { position: absolute; top: 4px; right: 16px; z-index: 1; font-family: var(--display); font-weight: 800; font-size: 3.4rem; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,.7); letter-spacing: -.04em; }
+    .pc-body { display: flex; flex-direction: column; flex: 1; padding: 0 1.5rem 1.5rem; }
+    .pc-body .project-icon { width: 62px; height: 62px; margin: -31px 0 .9rem; position: relative; z-index: 2; background: var(--card, #0b1626); border: 2px solid var(--glass-border); box-shadow: 0 8px 22px rgba(0,0,0,.28); }
+    .pc-body .project-name { font-size: 1.3rem; margin-bottom: .55rem; }
+    .pc-body .project-desc { flex: 1; margin-bottom: 1.1rem; }
+    .pc-body .project-techs { margin-bottom: 1.3rem; }
+    .pc-actions { display: flex; gap: .6rem; margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--glass-border); }
+    .project-card .pc-btn { width: auto; height: auto; flex: 1; gap: .45rem; padding: .6rem .9rem; border-radius: 12px; font-size: .8rem; font-weight: 600; font-family: var(--mono); color: var(--white); background: rgba(255,255,255,.07); border: 1px solid var(--glass-border); }
+    .project-card .pc-btn:hover { color: #fff; background: var(--a); border-color: var(--a); }
+    .project-card .pc-btn.pc-live { color: #fff; background: linear-gradient(135deg, var(--a), var(--b)); border-color: transparent; }
+    .project-card .pc-btn.pc-live:hover { filter: brightness(1.12); }
+    .project-card .cs-hint { display: none; }
+    html.light .pc-body .project-icon { background: #fff; }
   </style>
 </head>
 <body>
@@ -1572,7 +1611,7 @@
 
     <div class="hero-stats">
       <div class="stat"><div class="stat-num">2+</div><div class="stat-label">Years coding</div></div>
-      <div class="stat"><div class="stat-num">4</div><div class="stat-label">Projects built</div></div>
+      <div class="stat"><div class="stat-num">7</div><div class="stat-label">Projects built</div></div>
       <div class="stat"><div class="stat-num">2026</div><div class="stat-label">Graduated</div></div>
     </div>
   </section>
@@ -1688,60 +1727,128 @@
       <p class="section-sub">Selected work from my GitHub</p>
     </div>
     <div class="projects-grid">
-      <div class="project-card reveal">
-        <div class="project-header">
+      <div class="project-card reveal" style="--a:#06b6d4;--b:#0e7490">
+        <div class="pc-cover"><span class="pc-type">Mobile App</span></div>
+        <div class="pc-body">
           <div class="project-icon"><img src="images/memorymiles.png" alt="MemoryMiles logo"/></div>
-          <a href="https://github.com/tamiie56/memory_miles_flutter" target="_blank" class="project-link-btn">↗</a>
-        </div>
-        <div class="project-name">MemoryMiles</div>
-        <div class="project-desc">A Flutter Android travel diary application for capturing and organizing journey memories.</div>
-        <div class="project-techs">
-          <span class="tech-tag">Flutter</span>
-          <span class="tech-tag">Dart</span>
-          <span class="tech-tag">Android</span>
+          <div class="project-name">MemoryMiles</div>
+          <div class="project-desc">A Flutter Android travel diary application for capturing and organizing journey memories.</div>
+          <div class="project-techs">
+            <span class="tech-tag">Flutter</span>
+            <span class="tech-tag">Dart</span>
+            <span class="tech-tag">Android</span>
+          </div>
+          <div class="pc-actions">
+            <a href="https://github.com/tamiie56/memory_miles_flutter" target="_blank" rel="noopener" class="project-link-btn pc-btn"><i class="fab fa-github"></i> Code</a>
+            <a href="https://github.com/tamiie56/memory_miles_flutter/releases/latest" data-repo="memory_miles_flutter" target="_blank" rel="noopener" class="project-link-btn pc-btn pc-live pc-apk"><i class="fas fa-download"></i> Get APK</a>
+          </div>
         </div>
       </div>
-      <div class="project-card reveal">
-        <div class="project-header">
+      <div class="project-card reveal" style="--a:#22c55e;--b:#15803d">
+        <div class="pc-cover"><span class="pc-type">Mobile App</span></div>
+        <div class="pc-body">
           <div class="project-icon"><img src="images/mangabd.png" alt="MangaBD logo"/></div>
-          <a href="https://github.com/tamiie56/mangabd" target="_blank" class="project-link-btn">↗</a>
-        </div>
-        <div class="project-name">MangaBD</div>
-        <div class="project-desc">A manga browsing app built for Bangladeshi readers. Browse, search, and read manga with a clean and smooth mobile experience.</div>
-        <div class="project-techs">
-          <span class="tech-tag">Flutter</span>
-          <span class="tech-tag">Dart</span>
-          <span class="tech-tag">REST API</span>
+          <div class="project-name">MangaBD</div>
+          <div class="project-desc">A manga browsing app built for Bangladeshi readers. Browse, search, and read manga with a clean and smooth mobile experience.</div>
+          <div class="project-techs">
+            <span class="tech-tag">Flutter</span>
+            <span class="tech-tag">Dart</span>
+            <span class="tech-tag">REST API</span>
+          </div>
+          <div class="pc-actions">
+            <a href="https://github.com/tamiie56/mangabd" target="_blank" rel="noopener" class="project-link-btn pc-btn"><i class="fab fa-github"></i> Code</a>
+            <a href="https://github.com/tamiie56/mangabd/releases/latest" data-repo="mangabd" target="_blank" rel="noopener" class="project-link-btn pc-btn pc-live pc-apk"><i class="fas fa-download"></i> Get APK</a>
+          </div>
         </div>
       </div>
-
-      <div class="project-card reveal">
-        <div class="project-header">
+      <div class="project-card reveal" style="--a:#3b82f6;--b:#1d4ed8">
+        <div class="pc-cover"><span class="pc-type">Mobile App</span></div>
+        <div class="pc-body">
           <div class="project-icon"><img src="images/infininotes.png" alt="InfiniNotes logo"/></div>
-          <a href="https://github.com/tamiie56/infininotes" target="_blank" class="project-link-btn">↗</a>
-        </div>
-        <div class="project-name">InfiniNotes</div>
-        <div class="project-desc">A Google Keep-like notes app built with Flutter and Node.js. Create, organize, and manage notes with a clean, familiar mobile experience backed by a custom REST API.</div>
-        <div class="project-techs">
-          <span class="tech-tag">Flutter</span>
-          <span class="tech-tag">Dart</span>
-          <span class="tech-tag">Node.js</span>
-          <span class="tech-tag">REST API</span>
+          <div class="project-name">InfiniNotes</div>
+          <div class="project-desc">A Google Keep-like notes app built with Flutter and Node.js. Create, organize, and manage notes with a clean, familiar mobile experience backed by a custom REST API.</div>
+          <div class="project-techs">
+            <span class="tech-tag">Flutter</span>
+            <span class="tech-tag">Dart</span>
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">REST API</span>
+          </div>
+          <div class="pc-actions">
+            <a href="https://github.com/tamiie56/infininotes" target="_blank" rel="noopener" class="project-link-btn pc-btn"><i class="fab fa-github"></i> Code</a>
+            <a href="https://github.com/tamiie56/infininotes/releases/latest" data-repo="infininotes" target="_blank" rel="noopener" class="project-link-btn pc-btn pc-live pc-apk"><i class="fas fa-download"></i> Get APK</a>
+          </div>
         </div>
       </div>
-
-      <div class="project-card reveal">
-        <div class="project-header">
-          <div class="project-icon"><img src="images/tamim.jpg" alt="Tamim Chad Likhon" class="photo"/></div>
-          <a href="https://tamiie56.github.io/portfolio" target="_blank" class="project-link-btn">↗</a>
+      <div class="project-card reveal" style="--a:#ef4444;--b:#9d0208">
+        <div class="pc-cover"><span class="pc-type">Web App</span></div>
+        <div class="pc-body">
+          <div class="project-icon"><img src="images/bfc.png" alt="BFC logo"/></div>
+          <div class="project-name">BFC (Best Fried Chicken)</div>
+          <div class="project-desc">A modern, animated React + TypeScript rebuild of a fried chicken brand website. Live open/closed status, cart and checkout, gallery lightbox, and an admin panel for orders, bookings and menu.</div>
+          <div class="project-techs">
+            <span class="tech-tag">React</span>
+            <span class="tech-tag">TypeScript</span>
+            <span class="tech-tag">Vite</span>
+            <span class="tech-tag">Supabase</span>
+          </div>
+          <div class="pc-actions">
+            <a href="https://github.com/tamiie56/bfc-react" target="_blank" rel="noopener" class="project-link-btn pc-btn"><i class="fab fa-github"></i> Code</a>
+            <a href="https://bfc-react.vercel.app" target="_blank" rel="noopener" class="project-link-btn pc-btn pc-live">Live demo <span>↗</span></a>
+          </div>
         </div>
-        <div class="project-name">Personal Portfolio</div>
-        <div class="project-desc">A fully responsive personal portfolio website with dark/light theme toggle, mobile hamburger menu, and smooth scroll animations.</div>
-        <div class="project-techs">
-          <span class="tech-tag">HTML</span>
-          <span class="tech-tag">CSS</span>
-          <span class="tech-tag">JavaScript</span>
-          <span class="tech-tag">GitHub Pages</span>
+      </div>
+      <div class="project-card reveal" style="--a:#f59e0b;--b:#b45309">
+        <div class="pc-cover"><span class="pc-type">Web App</span></div>
+        <div class="pc-body">
+          <div class="project-icon"><img src="images/starkabab.png" alt="Star Kabab logo"/></div>
+          <div class="project-name">Star Kabab</div>
+          <div class="project-desc">A restaurant website with menu, cart, order tracking, table reservations and branches. Includes an admin panel to manage orders, menu, prices, photos and opening hours.</div>
+          <div class="project-techs">
+            <span class="tech-tag">React</span>
+            <span class="tech-tag">Vite</span>
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">Supabase</span>
+          </div>
+          <div class="pc-actions">
+            <a href="https://github.com/tamiie56/star-kabab-website" target="_blank" rel="noopener" class="project-link-btn pc-btn"><i class="fab fa-github"></i> Code</a>
+            <a href="https://star-kabab-website.vercel.app" target="_blank" rel="noopener" class="project-link-btn pc-btn pc-live">Live demo <span>↗</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card reveal" style="--a:#fb923c;--b:#c2410c">
+        <div class="pc-cover"><span class="pc-type">Web App</span></div>
+        <div class="pc-body">
+          <div class="project-icon"><img src="images/burgerlab.png" alt="Burger Lab logo"/></div>
+          <div class="project-name">Burger Lab BD</div>
+          <div class="project-desc">A burger shop website where customers order through a cart and checkout that sends the order to WhatsApp. An admin panel manages orders, menu with photo upload, add-ons and delivery fee.</div>
+          <div class="project-techs">
+            <span class="tech-tag">React</span>
+            <span class="tech-tag">Vite</span>
+            <span class="tech-tag">Neon Postgres</span>
+            <span class="tech-tag">Vercel</span>
+          </div>
+          <div class="pc-actions">
+            <a href="https://github.com/tamiie56/burger-lab" target="_blank" rel="noopener" class="project-link-btn pc-btn"><i class="fab fa-github"></i> Code</a>
+            <a href="https://burger-lab-pi.vercel.app" target="_blank" rel="noopener" class="project-link-btn pc-btn pc-live">Live demo <span>↗</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card reveal" style="--a:#8b5cf6;--b:#6d28d9">
+        <div class="pc-cover"><span class="pc-type">Website</span></div>
+        <div class="pc-body">
+          <div class="project-icon"><img src="images/tamim.jpg" alt="Tamim Chad Likhon" class="photo"/></div>
+          <div class="project-name">Personal Portfolio</div>
+          <div class="project-desc">A fully responsive personal portfolio website with dark/light theme toggle, mobile hamburger menu, and smooth scroll animations.</div>
+          <div class="project-techs">
+            <span class="tech-tag">HTML</span>
+            <span class="tech-tag">CSS</span>
+            <span class="tech-tag">JavaScript</span>
+            <span class="tech-tag">GitHub Pages</span>
+          </div>
+          <div class="pc-actions">
+            <a href="https://github.com/tamiie56/portfolio" target="_blank" rel="noopener" class="project-link-btn pc-btn"><i class="fab fa-github"></i> Code</a>
+            <a href="https://tamiie56.github.io/portfolio" target="_blank" rel="noopener" class="project-link-btn pc-btn pc-live">Live demo <span>↗</span></a>
+          </div>
         </div>
       </div>
     </div>
@@ -2316,7 +2423,8 @@
       if (lvl <= 2 && !done) { done = true; para.classList.add('done'); label.textContent = 'প্যারাহীন ☕'; pct.textContent = '0%'; confetti(); }
       else if (lvl > 6 && done) { done = false; para.classList.remove('done'); label.textContent = 'প্যারা'; }
     }
-    window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll); onScroll();
+    var scTick = false; function onScrollRaf() { if (scTick) return; scTick = true; requestAnimationFrame(function () { scTick = false; onScroll(); }); }
+    window.addEventListener('scroll', onScrollRaf, { passive: true }); window.addEventListener('resize', onScrollRaf); onScroll();
 
     /* ── command palette ── */
     var ov = $('cmdOverlay'), input = $('cmdInput'), list = $('cmdList'), active = 0, shown = [], lastFocus = null;
@@ -2528,10 +2636,30 @@
       if ('IntersectionObserver' in window) new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '200px' }).observe(box); else load();
     })();
 
+    /* ───────── APK: click = direct download of the latest release's .apk (falls back to the releases page) ───────── */
+    document.querySelectorAll('.pc-apk').forEach(function (a) {
+      var label = a.innerHTML;
+      a.addEventListener('click', function (e) {
+        var repo = a.getAttribute('data-repo'); if (!repo || !window.fetch) return;
+        e.preventDefault();
+        if (a.dataset.busy) return; a.dataset.busy = '1'; a.textContent = 'Preparing…';
+        function done() { a.innerHTML = label; delete a.dataset.busy; }
+        fetch('https://api.github.com/repos/tamiie56/' + repo + '/releases/latest')
+          .then(function (r) { if (!r.ok) throw new Error('rel'); return r.json(); })
+          .then(function (rel) {
+            var f = (rel.assets || []).filter(function (x) { return /\.apk$/i.test(x.name); })[0];
+            if (!f) throw new Error('noapk');
+            var d = document.createElement('a'); d.href = f.browser_download_url; d.download = f.name; d.rel = 'noopener';
+            document.body.appendChild(d); d.click(); d.remove(); done();
+          })
+          .catch(function () { window.open(a.href, '_blank', 'noopener'); done(); });
+      });
+    });
+
     /* ───────── project case studies ───────── */
     /* Add real screenshots later: put images in images/shots/ and list them here, e.g.
        memorymiles: ['images/shots/memorymiles-1.png', 'images/shots/memorymiles-2.png'] */
-    var SHOTS = { memorymiles: [], mangabd: [], infininotes: [], personalportfolio: [] };
+    var SHOTS = { memorymiles: [], mangabd: [], infininotes: [], bfcbestfriedchicken: [], starkabab: [], burgerlabbd: [], personalportfolio: [] };
     var ov = $('csOverlay'), slides = $('csSlides'), dots = $('csDots'), lastF = null, count = 0;
     function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
     function slide(cls) { var d = el('div', 'cs-slide' + (cls ? ' ' + cls : '')); slides.appendChild(d); return d; }
@@ -2566,7 +2694,6 @@
     document.querySelectorAll('.project-card').forEach(function (card) {
       card.setAttribute('tabindex', '0'); card.setAttribute('role', 'button');
       card.setAttribute('aria-label', 'Open case study: ' + card.querySelector('.project-name').textContent.trim());
-      card.appendChild(el('span', 'cs-hint', 'case study →'));
       card.addEventListener('click', function (e) { if (e.target.closest('.project-link-btn')) return; openCS(card); });
       card.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target === card) { e.preventDefault(); openCS(card); } });
     });
@@ -2617,10 +2744,13 @@
       mm: { l: 'MemoryMiles repo', h: 'https://github.com/tamiie56/memory_miles_flutter' },
       mb: { l: 'MangaBD repo', h: 'https://github.com/tamiie56/mangabd' },
       inn: { l: 'InfiniNotes repo', h: 'https://github.com/tamiie56/infininotes' },
+      bfc: { l: 'BFC live demo', h: 'https://bfc-react.vercel.app' },
+      sk: { l: 'Star Kabab live demo', h: 'https://star-kabab-website.vercel.app' },
+      bl: { l: 'Burger Lab live demo', h: 'https://burger-lab-pi.vercel.app' },
       site: { l: 'Live portfolio', h: 'https://tamiie56.github.io/portfolio' }
     };
     function G(id, l) { return { l: l || 'Show on page ↓', go: id }; }
-    var CHIP = { about: 'About Tamim', skills: 'Skills', projects: 'Projects', work: 'Experience', education: 'Education', contact: 'Contact', resume: 'Resume', hire: 'Open to work?', hobbies: 'Hobbies', stats: 'GitHub stats', site: 'Easter eggs', flutter: 'Flutter', kotlin: 'Kotlin', ios: 'iOS', memorymiles: 'MemoryMiles', mangabd: 'MangaBD', infininotes: 'InfiniNotes', portfolio: 'This site', location: 'Time & status', joke: 'Tell a joke', socials: 'Socials', strengths: 'Strengths', bot: 'Who are you?', help: 'What can you do?', backend: 'Backend', android: 'Android' };
+    var CHIP = { bfc: 'BFC', starkabab: 'Star Kabab', burgerlab: 'Burger Lab', about: 'About Tamim', skills: 'Skills', projects: 'Projects', work: 'Experience', education: 'Education', contact: 'Contact', resume: 'Resume', hire: 'Open to work?', hobbies: 'Hobbies', stats: 'GitHub stats', site: 'Easter eggs', flutter: 'Flutter', kotlin: 'Kotlin', ios: 'iOS', memorymiles: 'MemoryMiles', mangabd: 'MangaBD', infininotes: 'InfiniNotes', portfolio: 'This site', location: 'Time & status', joke: 'Tell a joke', socials: 'Socials', strengths: 'Strengths', bot: 'Who are you?', help: 'What can you do?', backend: 'Backend', android: 'Android' };
 
     function parseKw(list) {
       return list.map(function (k) {
@@ -2683,7 +2813,7 @@
       'Tamim Chad Likhon Dhaka-r ekjon Software Engineer, Reganto IT Solution-e kaj kore. Flutter & Dart diye clean, fast cross-platform mobile app banay, ar Android + iOS dui-tei full capable hote chay. CSE graduate (September 2026).',
       { links: [G('about')], chips: ['skills', 'projects', 'work', 'contact'] });
     I('work', ['job^3', 'role^3', 'work^2', 'working^2', 'company^3', 'reganto^5', 'office^3', 'designation^3', 'position^3', 'profession^3', 'occupation^3', 'employer^3', 'workplace^3', 'experience^4', 'career^3', 'years^2', 'kaj^1', 'kaj kore^3', 'kaj korse^3', 'kaj koren^3', 'ki kore^3', 'kothay kaj^4', 'অভিজ্ঞতা^4', 'চাকরি^3', 'কাজ^2', 'anubhab^3', 'obhiggota^3', 'onubhob^3', 'current^2', 'where does he work^5', 'where do you work^5', 'bochhor^2', 'bochor^2', 'coding kore^3', 'coding korche^3', 'how long^2', 'since when^3'],
-      'Tamim is a Software Engineer at Reganto IT Solution — October 1, 2026 to present (current role).\nOffice: Grand Building 17, Block C, Rupayan City, Fulbaria Rd, Uttara, Dhaka 1230.\nHe has 2+ years of coding experience and has built 4 projects.',
+      'Tamim is a Software Engineer at Reganto IT Solution — October 1, 2026 to present (current role).\nOffice: Grand Building 17, Block C, Rupayan City, Fulbaria Rd, Uttara, Dhaka 1230.\nHe has 2+ years of coding experience and has built 7 projects.',
       'Tamim ekhon Reganto IT Solution-e Software Engineer hishebe kaj korche (1 October 2026 theke, current).\nOffice: Grand Building 17, Block C, Rupayan City, Fulbaria Rd, Uttara, Dhaka 1230.\nCoding experience 2+ bochhor, ar ekhon porjonto 4 ta project banano hoyeche.',
       { links: [LK.reg, G('experience')], chips: ['projects', 'skills', 'hire'] });
     I('skills', ['skills^4', 'skill^4', 'tech stack^4', 'stack^3', 'technology^3', 'technologies^3', 'tech^3', 'tools^2', 'languages^1', 'দক্ষতা^4', 'স্কিল^4', 'dokkho^3', 'dokkhota^4', 'ki ki jane^4', 'ki jane^3', 'ki jano^2', 'expertise^3', 'proficient^3', 'good at^3', 'framework^2', 'work with^4', 'works with^4', 'shikhse^2'],
@@ -2728,9 +2858,9 @@
       { sub: 'skills', links: [LK.email, LK.wa], chips: ['skills', 'projects'] });
 
     I('projects', ['projects^4', 'project^4', 'apps^3', 'app^2', 'application^2', 'applications^2', 'built^2', 'build^1', 'showcase^2', 'প্রজেক্ট^4', 'প্রজেক্টস^4', 'প্রোজেক্ট^4', 'প্রকল্প^4', 'prokolpo^4', 'work^1', 'case study^3', 'case studies^3', 'banaise^2', 'banaiche^2', 'banano^2'],
-      '4 projects so far:\n• MemoryMiles — Flutter Android travel diary for journey memories\n• MangaBD — manga reader for Bangladeshi readers (Flutter, Dart, REST API)\n• InfiniNotes — Google Keep-like notes app (Flutter + Node.js REST API)\n• Personal Portfolio — this site (HTML, CSS, JS)\nOpen any project card for its case study.',
-      '4 ta project ekhon porjonto:\n• MemoryMiles — Flutter Android travel diary (journey memory rakhar jonno)\n• MangaBD — Bangladeshi reader-der jonno manga app (Flutter, Dart, REST API)\n• InfiniNotes — Google Keep-er moto notes app (Flutter + Node.js REST API)\n• Personal Portfolio — ei site (HTML, CSS, JS)\nProject card-e click korle case study dekhte parbe.',
-      { links: [G('projects'), LK.gh], chips: ['memorymiles', 'mangabd', 'infininotes', 'portfolio'] });
+      '7 projects so far:\n• MemoryMiles — Flutter Android travel diary for journey memories\n• MangaBD — manga reader for Bangladeshi readers (Flutter, Dart, REST API)\n• InfiniNotes — Google Keep-like notes app (Flutter + Node.js REST API)\n• BFC (Best Fried Chicken) — React + TypeScript restaurant site\n• Star Kabab — restaurant site with orders, reservations & admin panel (React, Vite, Node.js)\n• Burger Lab BD — burger shop site with WhatsApp checkout (React, Vite, Neon)\n• Personal Portfolio — this site (HTML, CSS, JS)\nOpen any project card for its case study.',
+      '7 ta project ekhon porjonto:\n• MemoryMiles — Flutter Android travel diary (journey memory rakhar jonno)\n• MangaBD — Bangladeshi reader-der jonno manga app (Flutter, Dart, REST API)\n• InfiniNotes — Google Keep-er moto notes app (Flutter + Node.js REST API)\n• BFC (Best Fried Chicken) — React + TypeScript restaurant site\n• Star Kabab — orders, reservation ar admin panel shoho restaurant site (React, Vite, Node.js)\n• Burger Lab BD — WhatsApp checkout shoho burger shop site (React, Vite, Neon)\n• Personal Portfolio — ei site (HTML, CSS, JS)\nProject card-e click korle case study dekhte parbe.',
+      { links: [G('projects'), LK.gh], chips: ['memorymiles', 'mangabd', 'infininotes', 'bfc', 'starkabab', 'burgerlab'] });
     I('memorymiles', ['memorymiles^5', 'memory miles^5', 'travel^3', 'diary^3', 'journey^2', 'trip^2'],
       'MemoryMiles is a Flutter Android travel diary app for capturing and organizing journey memories.\nStack: Flutter, Dart, Android.',
       'MemoryMiles ekta Flutter Android travel diary app — journey-r memory capture ar organize korar jonno.\nStack: Flutter, Dart, Android.',
@@ -2743,6 +2873,18 @@
       'InfiniNotes is a Google Keep-like notes app — create, organize and manage notes with a clean, familiar mobile experience, backed by a custom REST API.\nStack: Flutter, Dart, Node.js, REST API.',
       'InfiniNotes Google Keep-er moto notes app — note create, organize ar manage kora jay clean, familiar mobile experience-e, pichone custom REST API.\nStack: Flutter, Dart, Node.js, REST API.',
       { sub: 'projects', links: [LK.inn], chips: ['memorymiles', 'mangabd', 'backend'] });
+    I('bfc', ['bfc^5', 'best fried chicken^5', 'fried chicken^4', 'chicken^3', 'bfcbd^4'],
+      'BFC (Best Fried Chicken) is a modern, animated React + TypeScript rebuild of a fried chicken brand website: live open/closed status (Dhaka time), cart and checkout (delivery, take away, dine-in), gallery lightbox, feedback to Google Sheets, and an admin panel for orders, table bookings and menu.\nStack: React, TypeScript, Vite, Supabase.',
+      'BFC (Best Fried Chicken) ekta modern, animated React + TypeScript website — live open/closed status, cart ar checkout (delivery, take away, dine-in), gallery lightbox, feedback Google Sheet-e, ar orders/table booking/menu-r admin panel.\nStack: React, TypeScript, Vite, Supabase.',
+      { sub: 'projects', links: [LK.bfc], chips: ['starkabab', 'burgerlab', 'projects'] });
+    I('starkabab', ['star kabab^5', 'starkabab^5', 'kabab^4', 'kebab^4', 'reservation^3'],
+      'Star Kabab is a restaurant website with menu, cart and cash-on-delivery orders, order tracking, table reservations and branches, plus an admin panel for orders, reservations, menu, prices, photos and hours.\nStack: React, Vite, Node.js, Supabase.',
+      'Star Kabab ekta restaurant website — menu, cart, cash-on-delivery order, order tracking, table reservation ar branches; sathe admin panel (order, reservation, menu, price, photo, hours).\nStack: React, Vite, Node.js, Supabase.',
+      { sub: 'projects', links: [LK.sk], chips: ['bfc', 'burgerlab', 'projects'] });
+    I('burgerlab', ['burger lab^5', 'burgerlab^5', 'burger^4', 'whatsapp order^3'],
+      'Burger Lab BD is a burger shop website: cart and checkout that sends the order to WhatsApp, plus an admin panel for orders, menu with photo upload, add-ons, delivery fee and an orders on/off switch.\nStack: React, Vite, Neon Postgres, Vercel.',
+      'Burger Lab BD ekta burger shop website — cart/checkout theke order WhatsApp-e jay; admin panel-e order, menu (photo upload), add-on, delivery fee ar orders on/off switch manage kora jay.\nStack: React, Vite, Neon Postgres, Vercel.',
+      { sub: 'projects', links: [LK.bl], chips: ['bfc', 'starkabab', 'projects'] });
     I('portfolio', ['portfolio^3', 'this site^4', 'this website^4', 'ei site^3', 'ei website^3', 'website^2', 'dark mode^3', 'light mode^3', 'theme^2', 'hamburger^2'],
       "This site is Tamim's personal portfolio — fully responsive, with a dark/light theme toggle, a mobile hamburger menu and smooth scroll animations. Built with HTML, CSS and JavaScript, hosted on GitHub Pages.",
       'Ei site-ta Tamim er personal portfolio — fully responsive, dark/light theme toggle, mobile hamburger menu ar smooth scroll animation shoho. HTML, CSS, JavaScript diye banano, GitHub Pages-e hosted.',
@@ -2774,7 +2916,7 @@
       'Ha — Tamim professional opportunity, collaboration ar Flutter & mobile development niye kotha bolte open. Freelance-er bepare site-e kichu nai, tai directly jiggesh koro. Se 24 ghontar moddhe reply dey.',
       { links: [LK.email, LK.wa, LK.cv], chips: ['projects', 'skills', 'work'] });
     I('recommend', ['should i hire^5', 'good developer^4', 'is he good^4', 'worth^3', 'recommend^3', 'talented^3', 'ki valo^3', 'valo developer^4', 'bhalo developer^4', 'kemon developer^4'],
-      "I'll stay factual: 2+ years of coding, 4 projects built, Flutter & Dart as his primary stack, and he's currently working as a Software Engineer at Reganto IT Solution. Check the project case studies and decide for yourself — or just talk to him.",
+      "I'll stay factual: 2+ years of coding, 7 projects built, Flutter & Dart as his primary stack, and he's currently working as a Software Engineer at Reganto IT Solution. Check the project case studies and decide for yourself — or just talk to him.",
       'Ami fact-i boli: 2+ bochhor coding, 4 ta project, Flutter & Dart primary stack, ar ekhon Reganto IT Solution-e Software Engineer. Project case study-gulo dekhe nijei decide koro — ba directly kotha bolo.',
       { links: [G('projects'), LK.email], chips: ['projects', 'skills', 'hire'] });
     I('location', ['location^4', 'কোথায়^3', 'কোথায় থাকে^5', 'where^2', 'kothay^3', 'kothai^3', 'city^3', 'country^3', 'based^3', 'live^2', 'thake^2', 'thaken^2', 'address^3', 'time^3', 'somoy^3', 'koyta baje^5', 'baje^3', 'timezone^4', 'time zone^4', 'status^3', 'online^3', 'busy^3', 'working hours^4', 'office time^4', 'office hour^4', 'ekhon^2', 'offline^2', 'out of network^4', 'coding now^3'],
