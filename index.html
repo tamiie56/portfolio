@@ -562,42 +562,124 @@
     .and-clock { margin-top: 24px; }
     .and-card { margin-top: 14px; }
 
-    /* ── in-phone app screens: tapping an app opens it inside the phone (no new tab) ── */
+    /* ── in-phone apps: tapping an app opens a realistic mobile app/page INSIDE the phone (no new tab) ── */
     .ph-screen { overflow: hidden; }
-    .ph-screen > .ph-app { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; background: #0a1230; color: #ffffff; border-radius: inherit; opacity: 0; visibility: hidden; transform: scale(.14); transform-origin: var(--ox,50%) var(--oy,50%); transition: transform .4s cubic-bezier(.2,.85,.25,1), opacity .22s ease, visibility 0s linear .4s; }
+    .ph-screen > .ph-app { position: absolute; inset: 0; z-index: 6; display: block; background: var(--bg,#fff); color: var(--fg,#111); border-radius: inherit; opacity: 0; visibility: hidden; transform: scale(.14); transform-origin: var(--ox,50%) var(--oy,50%); transition: transform .4s cubic-bezier(.2,.85,.25,1), opacity .22s ease, visibility 0s linear .4s; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; text-align: left; overflow: hidden; }
     .ph-screen > .ph-app.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-    .pa-head { flex: none; padding: 14px 14px 12px; background: linear-gradient(160deg, var(--a), var(--b)); }
-    .pa-st { display: flex; justify-content: space-between; font-size: .72rem; font-weight: 600; padding: 0 6px; }
-    .pa-nav { display: flex; align-items: center; gap: .5rem; margin-top: 16px; }
-    .pa-back { width: 26px; height: 26px; border-radius: 50%; border: 0; background: rgba(255,255,255,.22); color: #fff; font-size: .7rem; cursor: pointer; display: flex; align-items: center; justify-content: center; flex: none; }
-    .pa-back:hover { background: rgba(255,255,255,.34); }
-    .pa-title { font-size: .8rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .pa-body { flex: 1; overflow-y: auto; padding: 14px 14px 26px; scrollbar-width: none; }
-    .pa-body::-webkit-scrollbar { display: none; }
-    .pa-hero { display: flex; align-items: center; gap: .7rem; }
-    .pa-ic { width: 54px; height: 54px; border-radius: 15px; overflow: hidden; flex: none; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(0,0,0,.4); }
-    .pa-ic img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .pa-ic i { font-size: 1.55rem; color: #fff; }
-    .pa-name { font-size: .92rem; font-weight: 700; line-height: 1.2; }
-    .pa-sub { font-size: .62rem; color: rgba(255,255,255,.72); margin-top: 2px; }
-    .pa-d { margin: 12px 0 0; font-size: .68rem; line-height: 1.55; color: rgba(255,255,255,.86); }
-    .pa-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
-    .pa-chips span { font-size: .58rem; font-weight: 600; padding: .22rem .55rem; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.16); }
-    .pa-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; }
-    .pa-stats div { padding: .5rem .3rem; border-radius: 12px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.12); text-align: center; }
-    .pa-stats b { display: block; font-size: .8rem; }
-    .pa-stats small { display: block; font-size: .52rem; color: rgba(255,255,255,.65); margin-top: 1px; }
-    .pa-note { margin-top: 10px; font-size: .6rem; color: rgba(255,255,255,.6); }
-    .pa-sec { margin: 14px 0 6px; font-size: .6rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.6); }
-    .pa-row { display: flex; justify-content: space-between; gap: .5rem; padding: .48rem .65rem; margin-bottom: 5px; border-radius: 10px; background: rgba(255,255,255,.08); font-size: .64rem; }
-    .pa-row span { color: rgba(255,255,255,.6); white-space: nowrap; }
-    .pa-btn { display: flex; align-items: center; justify-content: center; gap: .4rem; width: 100%; margin-top: 8px; padding: .6rem .8rem; border: 0; border-radius: 12px; background: linear-gradient(160deg, var(--a), var(--b)); color: #fff; font-size: .7rem; font-weight: 600; line-height: 1; font-family: inherit; text-decoration: none; cursor: pointer; }
-    .pa-btn.ghost { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); }
-    .pa-btn:hover { filter: brightness(1.12); }
-    .pa-btn.first { margin-top: 14px; }
-    .pa-home { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 120px; height: 18px; border: 0; background: transparent; cursor: pointer; }
-    .pa-home::after { content: ""; position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); width: 88px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.75); }
-    .android .pa-home::after { width: 78px; }
+    .ph-app * { box-sizing: border-box; }
+    .ph-app a { color: inherit; text-decoration: none; }
+    .ph-app h4, .ph-app p { margin: 0; }
+    .ph-app .pa-st { position: absolute; top: 0; left: 0; right: 0; z-index: 4; height: 34px; padding: 14px 20px 0; display: flex; justify-content: space-between; font-size: .72rem; font-weight: 600; pointer-events: none; }
+    .ph-app .pa-view { position: absolute; inset: 0; padding-top: 34px; display: flex; flex-direction: column; }
+    .ph-app .pa-scroll { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+    .ph-app .pa-scroll::-webkit-scrollbar { display: none; }
+    .ph-app .pa-home { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 120px; height: 18px; border: 0; background: transparent; cursor: pointer; z-index: 7; }
+    .ph-app .pa-home::after { content: ""; position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); width: 88px; height: 4px; border-radius: 4px; background: var(--fg,#111); opacity: .75; }
+    .android .ph-app .pa-home::after { width: 78px; }
+    .ph-app .pa-splash { position: absolute; inset: 0; z-index: 8; display: flex; align-items: center; justify-content: center; background: var(--brand,#2f6bff); transition: opacity .3s ease, visibility 0s linear .3s; }
+    .ph-app .pa-splash i { font-size: 3rem; color: #fff; }
+    .ph-app .pa-splash img { width: 64px; height: 64px; border-radius: 16px; object-fit: cover; }
+    .ph-app.ready .pa-splash { opacity: 0; visibility: hidden; }
+    .ph-app .pa-btnrow { display: flex; gap: 6px; }
+    .ph-app .pa-bar { flex: none; display: flex; justify-content: space-around; align-items: center; padding: 9px 4px 20px; border-top: 1px solid var(--line); background: var(--bg); font-size: .9rem; color: var(--mut); }
+    .ph-app .pa-bar .on { color: var(--fg); }
+    .ph-app .pa-top { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 12px 8px; }
+    .ph-app .pa-top .r { display: flex; gap: 12px; font-size: .85rem; }
+
+    /* YouTube */
+    .app-yt { --bg:#0f0f0f; --fg:#fff; --mut:#aaa; --line:#272727; --brand:#ff0000; }
+    .yt-logo { display: flex; align-items: center; gap: 4px; font-size: .8rem; letter-spacing: -.04em; } .yt-logo i { color: #ff0000; font-size: 1.2rem; }
+    .yt-banner { height: 62px; margin: 0 10px; border-radius: 10px; background: linear-gradient(120deg,#ff0000,#7a0a2e 55%,#2f6bff); }
+    .yt-ch { display: flex; gap: 10px; align-items: center; padding: 12px 12px 6px; }
+    .yt-av { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex: none; }
+    .yt-ch h4 { font-size: .95rem; } .yt-ch p { font-size: .6rem; color: var(--mut); margin-top: 2px; }
+    .yt-desc { padding: 0 12px; font-size: .62rem; color: #ccc; line-height: 1.5; }
+    .yt-sub { display: block; margin: 10px 12px 4px; padding: .5rem; border-radius: 999px; background: #fff; color: #0f0f0f !important; text-align: center; font-size: .7rem; font-weight: 600; }
+    .yt-tabs { display: flex; gap: 16px; padding: 10px 12px 0; border-bottom: 1px solid var(--line); font-size: .68rem; font-weight: 500; color: var(--mut); }
+    .yt-tabs span { padding-bottom: 7px; } .yt-tabs .on { color: #fff; border-bottom: 2px solid #fff; }
+    .yt-card { display: flex; gap: 9px; margin: 12px; align-items: center; }
+    .yt-th { width: 96px; height: 54px; border-radius: 8px; background: linear-gradient(135deg,#1c1c1c,#3a3a3a); display: flex; align-items: center; justify-content: center; flex: none; font-size: 1rem; }
+    .yt-card b { display: block; font-size: .66rem; line-height: 1.3; } .yt-card small { font-size: .56rem; color: var(--mut); }
+
+    /* Facebook */
+    .app-fb { --bg:#ffffff; --fg:#050505; --mut:#65676b; --line:#e4e6eb; --brand:#1877f2; }
+    .fb-logo { font-size: 1.15rem; font-weight: 800; color: #1877f2; letter-spacing: -.05em; }
+    .fb-ic { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: #e4e6eb; align-items: center; justify-content: center; font-size: .7rem; }
+    .fb-cover { height: 70px; background: linear-gradient(120deg,#1877f2,#5b9dff 60%,#a9c9ff); }
+    .fb-pro { padding: 0 12px; margin-top: -30px; }
+    .fb-av { width: 68px; height: 68px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; background: #fff; }
+    .fb-pro h4 { font-size: 1rem; margin-top: 4px; } .fb-pro p { font-size: .62rem; color: var(--mut); margin-top: 2px; }
+    .fb-btn { flex: 1; text-align: center; padding: .5rem .3rem; border-radius: 7px; font-size: .66rem; font-weight: 600; background: #e4e6eb; color: #050505 !important; }
+    .fb-btn.p { background: #1877f2; color: #fff !important; }
+    .fb-intro { margin: 12px 12px 0; padding-top: 10px; border-top: 6px solid #f0f2f5; margin-left: 0; margin-right: 0; padding-left: 12px; padding-right: 12px; }
+    .fb-intro h5 { margin: 0 0 6px; font-size: .78rem; } .fb-intro div { font-size: .64rem; padding: 4px 0; display: flex; gap: 8px; align-items: center; } .fb-intro i { width: 14px; color: #8a8d91; text-align: center; }
+    .app-fb .pa-bar i { font-size: .95rem; }
+
+    /* GitHub */
+    .app-gh, .app-repo { --bg:#0d1117; --fg:#e6edf3; --mut:#8d96a0; --line:#30363d; --brand:#0d1117; }
+    .gh-av { width: 62px; height: 62px; border-radius: 50%; object-fit: cover; border: 1px solid #30363d; }
+    .gh-pro { padding: 4px 14px 10px; } .gh-pro h4 { font-size: .98rem; margin-top: 8px; } .gh-pro .u { font-size: .72rem; color: var(--mut); }
+    .gh-pro .bio { font-size: .64rem; line-height: 1.5; margin-top: 8px; color: #c9d1d9; }
+    .gh-btn { display: block; text-align: center; margin-top: 10px; padding: .42rem; border-radius: 6px; border: 1px solid #363b42; background: #21262d; font-size: .66rem; font-weight: 600; color: #e6edf3 !important; }
+    .gh-btn.g { background: #238636; border-color: #2ea043; color: #fff !important; }
+    .gh-fol { font-size: .62rem; color: var(--mut); margin-top: 9px; } .gh-fol b { color: #e6edf3; }
+    .ghm-h { padding: 6px 14px; font-size: .64rem; font-weight: 600; border-top: 1px solid var(--line); background: #161b22; color: var(--mut); }
+    .gh-repo { display: block; padding: 10px 14px; border-top: 1px solid var(--line); }
+    .gh-repo b { font-size: .7rem; color: #58a6ff; } .gh-repo p { font-size: .6rem; color: #c9d1d9; margin-top: 3px; line-height: 1.4; } .gh-repo small { display: block; margin-top: 5px; font-size: .56rem; color: var(--mut); }
+    .gh-repo small i { margin-right: 3px; } .gh-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3b82f6; margin-right: 4px; }
+    .gh-nav { display: flex; align-items: center; justify-content: space-between; padding: 6px 12px 8px; font-size: .95rem; }
+    .gh-tabs { display: flex; gap: 14px; padding: 0 14px; border-bottom: 1px solid var(--line); font-size: .64rem; color: var(--mut); } .gh-tabs span { padding: 8px 0; } .gh-tabs .on { color: #e6edf3; border-bottom: 2px solid #f78166; }
+    .gh-lang { display: flex; height: 6px; border-radius: 3px; overflow: hidden; margin: 8px 0 4px; background: #30363d; }
+    .gh-topics { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; } .gh-topics span { font-size: .56rem; padding: .18rem .5rem; border-radius: 999px; background: #388bfd26; color: #58a6ff; }
+    .ghm-stat { display: flex; gap: 14px; font-size: .62rem; color: var(--mut); margin-top: 9px; } .ghm-stat b { color: #e6edf3; }
+
+    /* LinkedIn */
+    .app-li { --bg:#f3f2ef; --fg:#191919; --mut:#666; --line:#e0dfdc; --brand:#0a66c2; }
+    .app-li .pa-top { background: #fff; gap: 8px; } .li-sq { width: 22px; height: 22px; border-radius: 3px; background: #0a66c2; color: #fff; display: flex; align-items: center; justify-content: center; font-size: .75rem; flex: none; }
+    .li-search { flex: 1; background: #edf3f8; border-radius: 4px; padding: .32rem .5rem; font-size: .62rem; color: #666; }
+    .li-card { background: #fff; margin-bottom: 6px; padding-bottom: 10px; }
+    .li-banner { height: 52px; background: linear-gradient(120deg,#0a66c2,#378fe9 60%,#70b5f9); }
+    .li-av { width: 62px; height: 62px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; margin: -31px 0 0 12px; background: #fff; }
+    .li-card h4 { font-size: .95rem; margin: 5px 12px 0; } .li-card p { margin: 2px 12px 0; font-size: .64rem; line-height: 1.4; } .li-card .m { color: var(--mut); font-size: .6rem; }
+    .li-b { flex: 1; text-align: center; padding: .42rem .3rem; border-radius: 999px; font-size: .66rem; font-weight: 600; border: 1px solid #0a66c2; color: #0a66c2 !important; } .li-b.p { background: #0a66c2; color: #fff !important; }
+    .li-sec { background: #fff; padding: 10px 12px; margin-bottom: 6px; } .li-sec h5 { margin: 0 0 8px; font-size: .78rem; }
+    .li-it { display: flex; gap: 9px; margin-bottom: 8px; } .li-lg { width: 34px; height: 34px; border-radius: 4px; background: #2f6bff; color: #fff; display: flex; align-items: center; justify-content: center; flex: none; font-size: .8rem; }
+    .li-it b { display: block; font-size: .68rem; } .li-it small { display: block; font-size: .58rem; color: var(--mut); margin-top: 1px; line-height: 1.35; }
+    .app-li .pa-bar { background: #fff; font-size: .9rem; }
+
+    /* Instagram */
+    .app-ig { --bg:#ffffff; --fg:#000; --mut:#737373; --line:#dbdbdb; --brand:#d62976; }
+    .ig-un { font-size: .95rem; font-weight: 700; }
+    .ig-head { display: flex; align-items: center; gap: 16px; padding: 6px 14px; }
+    .ig-ring { width: 68px; height: 68px; border-radius: 50%; padding: 3px; background: linear-gradient(45deg,#feda75,#fa7e1e 30%,#d62976 60%,#962fbf 85%,#4f5bd5); flex: none; }
+    .ig-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid #fff; display: block; }
+    .ig-bio { padding: 4px 14px 0; font-size: .64rem; line-height: 1.45; } .ig-bio b { display: block; font-size: .68rem; }
+    .ig-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; margin-top: 10px; } .ig-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+    .ig-tabs { display: flex; justify-content: space-around; border-top: 1px solid var(--line); margin-top: 10px; padding: 8px 0; font-size: .8rem; }
+    .ig-b { flex: 1; text-align: center; padding: .42rem .3rem; border-radius: 8px; font-size: .64rem; font-weight: 600; background: #efefef; color: #000 !important; } .ig-b.p { background: #0095f6; color: #fff !important; }
+
+    /* WhatsApp */
+    .app-wa { --bg:#efeae2; --fg:#111b21; --mut:#667781; --line:#d1d7db; --brand:#25d366; }
+    .wa-top { flex: none; display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #008069; color: #fff; }
+    .wa-top img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; } .wa-top b { display: block; font-size: .74rem; } .wa-top small { font-size: .56rem; opacity: .85; }
+    .wa-top .r { margin-left: auto; display: flex; gap: 12px; font-size: .8rem; }
+    .wa-chat { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; padding: 10px; display: flex; flex-direction: column; gap: 6px; background: #efeae2 radial-gradient(rgba(0,0,0,.05) 1px, transparent 1.4px) 0 0 / 14px 14px; }
+    .wa-day { align-self: center; font-size: .54rem; background: #fff; padding: .18rem .55rem; border-radius: 6px; color: var(--mut); }
+    .wa-m { max-width: 82%; padding: .4rem .55rem .25rem; border-radius: 8px; font-size: .64rem; line-height: 1.4; background: #fff; align-self: flex-start; box-shadow: 0 1px 1px rgba(0,0,0,.12); } .wa-m.me { background: #d9fdd3; align-self: flex-end; }
+    .wa-m time { display: block; text-align: right; font-size: .5rem; color: var(--mut); margin-top: 1px; }
+    .wa-in { flex: none; display: flex; gap: 6px; padding: 7px 8px 20px; background: #efeae2; }
+    .wa-in input { flex: 1; min-width: 0; border: 0; outline: 0; border-radius: 999px; padding: .5rem .8rem; font-size: .66rem; background: #fff; color: #111b21; font-family: inherit; }
+    .wa-in button { width: 32px; height: 32px; border-radius: 50%; border: 0; background: #008069; color: #fff; cursor: pointer; font-size: .75rem; flex: none; }
+
+    /* Reganto website (mobile web) */
+    .app-rg { --bg:#ffffff; --fg:#0b1220; --mut:#5b6785; --line:#e5e9f5; --brand:#2f6bff; }
+    .rg-url { flex: none; display: flex; align-items: center; gap: 6px; margin: 4px 10px 6px; padding: .35rem .6rem; border-radius: 999px; background: #eef1f8; font-size: .6rem; color: #3a4560; } .rg-url i { font-size: .55rem; color: #16a34a; }
+    .rg-nav { flex: none; display: flex; justify-content: space-between; align-items: center; padding: 6px 14px 8px; border-bottom: 1px solid var(--line); } .rg-nav b { font-size: .78rem; } .rg-nav b span { color: #2f6bff; }
+    .rg-hero { padding: 22px 14px; background: linear-gradient(160deg,#0a1230,#1b3fb8); color: #fff; } .rg-hero h4 { font-size: 1.15rem; line-height: 1.2; } .rg-hero p { font-size: .66rem; margin-top: 8px; color: #cfd9ff; line-height: 1.5; }
+    .rg-btn { display: inline-block; margin-top: 12px; padding: .5rem .9rem; border-radius: 999px; background: #fff; color: #0a1230 !important; font-size: .66rem; font-weight: 700; }
+    .rg-sec { padding: 14px; } .rg-sec h5 { margin: 0 0 8px; font-size: .78rem; }
+    .rg-card { display: flex; gap: 9px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; } .rg-card i { width: 30px; height: 30px; border-radius: 9px; background: #2f6bff; color: #fff; display: flex; align-items: center; justify-content: center; flex: none; font-size: .8rem; }
+    .rg-card b { display: block; font-size: .68rem; } .rg-card small { font-size: .58rem; color: var(--mut); line-height: 1.35; display: block; }
     @media (prefers-reduced-motion: reduce) { .ph-screen > .ph-app { transition: opacity .15s, visibility 0s; transform: none; } }
     .and-card em { margin-left: auto; align-self: flex-start; font-style: normal; font-size: .58rem; color: rgba(255,255,255,.75); }
     .and-ic { width: 36px; height: 36px; border-radius: 12px; background: #ffffff; color: #2f6bff; display: flex; align-items: center; justify-content: center; font-size: .95rem; flex: none; }
@@ -3628,96 +3710,134 @@
   </script>
 
   <script>
-  /* ───────── in-phone apps: tap an app icon -> it opens inside the same phone, not a new tab ───────── */
+  /* ───────── in-phone apps: tap an app icon -> a realistic mobile app/page opens INSIDE the same phone ───────── */
   (function () {
     var U = 'tamiie56', GH = 'https://github.com/' + U, reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var APPS = {
-      mm: { n: 'MemoryMiles', sub: 'Mobile App · Flutter', a: '#06b6d4', b: '#0e7490', img: 'images/memorymiles.png', d: 'A Flutter Android travel diary application for capturing and organizing journey memories.', t: ['Flutter', 'Dart', 'Android'], repo: 'memory_miles_flutter' },
-      mb: { n: 'MangaBD', sub: 'Mobile App · Flutter', a: '#22c55e', b: '#15803d', img: 'images/mangabd.png', d: 'A manga browsing app built for Bangladeshi readers. Browse, search, and read manga with a clean and smooth mobile experience.', t: ['Flutter', 'Dart', 'REST API'], repo: 'mangabd' },
-      'in': { n: 'InfiniNotes', sub: 'Mobile App · Flutter + Node.js', a: '#3b82f6', b: '#1d4ed8', img: 'images/infininotes.png', d: 'A Google Keep-like notes app built with Flutter and Node.js. Create, organize, and manage notes with a custom REST API.', t: ['Flutter', 'Dart', 'Node.js', 'REST API'], repo: 'infininotes' },
-      pf: { n: 'Portfolio', sub: 'Web · HTML, CSS, JS', a: '#2f6bff', b: '#1d4ed8', img: 'images/tamim.jpg', d: 'This very website: responsive, with dark/light theme, mobile menu and smooth scroll animations.', t: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages'], repo: 'portfolio', noapk: 1 },
-      gh: { n: 'GitHub', sub: '@' + U, a: '#30363d', b: '#0b1220', ic: 'fab fa-github', icbg: '#0b1220', gh: 1, url: GH, cta: 'Open on GitHub' },
-      li: { n: 'LinkedIn', sub: 'Tamim Chad Likhon', a: '#0a66c2', b: '#084a8c', ic: 'fab fa-linkedin-in', icbg: '#0a66c2', d: 'Software Engineer at Reganto IT Solution. Flutter and mobile app developer from Dhaka, Bangladesh.', url: 'https://www.linkedin.com/in/tamim-chad-likhon-206709389/', cta: 'Open LinkedIn' },
-      yt: { n: 'YouTube', sub: '@tamim4428', a: '#ff0000', b: '#9d0208', ic: 'fab fa-youtube', icbg: '#ff0000', d: 'My content creation channel. Come say hi and watch what I make.', url: 'https://youtube.com/@tamim4428', cta: 'Open YouTube' },
-      fb: { n: 'Facebook', sub: 'likhon.hassan.319', a: '#1877f2', b: '#0e4aa8', ic: 'fab fa-facebook-f', icbg: '#1877f2', d: 'Find me on Facebook for personal updates and to get in touch.', url: 'https://www.facebook.com/likhon.hassan.319/', cta: 'Open Facebook' },
-      ig: { n: 'Instagram', sub: '@tamimkhan2455', a: '#d62976', b: '#4f5bd5', ic: 'fab fa-instagram', icbg: 'linear-gradient(45deg,#feda75,#fa7e1e 30%,#d62976 60%,#962fbf 85%,#4f5bd5)', d: 'Photos and moments, follow along on Instagram.', url: 'https://www.instagram.com/tamimkhan2455/', cta: 'Open Instagram' },
-      wa: { n: 'WhatsApp', sub: '+880 1791-136081', a: '#25d366', b: '#128c4a', ic: 'fab fa-whatsapp', icbg: '#25d366', d: 'The fastest way to reach me. Send a message and I will get back to you.', url: 'https://wa.me/8801791136081', cta: 'Chat on WhatsApp' },
-      rg: { n: 'Reganto IT Solution', sub: 'Software Engineer · since Oct 2026', a: '#2f6bff', b: '#1b3fb8', ic: 'fas fa-briefcase', icbg: '#2f6bff', d: 'I work here as a Software Engineer, building Flutter apps. Office: Grand Building 17, Block C, Rupayan City, Uttara, Dhaka.', t: ['Flutter', 'Mobile', 'Uttara, Dhaka'], url: 'https://regantoitsolution.com/', cta: 'Visit website' }
+    var L = { yt: 'https://youtube.com/@tamim4428', fb: 'https://www.facebook.com/likhon.hassan.319/', li: 'https://www.linkedin.com/in/tamim-chad-likhon-206709389/', ig: 'https://www.instagram.com/tamimkhan2455/', wa: 'https://wa.me/8801791136081', rg: 'https://regantoitsolution.com/' };
+    var REPOS = {
+      mm: { repo: 'memory_miles_flutter', d: 'A Flutter Android travel diary application for capturing and organizing journey memories.', t: ['flutter', 'dart', 'android'] },
+      mb: { repo: 'mangabd', d: 'A manga browsing app built for Bangladeshi readers. Browse, search, and read manga with a clean and smooth mobile experience.', t: ['flutter', 'dart', 'rest-api'] },
+      'in': { repo: 'infininotes', d: 'A Google Keep-like notes app built with Flutter and Node.js. Create, organize, and manage notes with a custom REST API.', t: ['flutter', 'dart', 'nodejs', 'rest-api'] },
+      pf: { repo: 'portfolio', d: 'A fully responsive personal portfolio website with dark/light theme toggle, mobile hamburger menu, and smooth scroll animations.', t: ['html', 'css', 'javascript', 'github-pages'], noapk: 1 }
     };
-    function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
-    function ago(iso) { var d = Math.floor((Date.now() - new Date(iso)) / 864e5); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d < 30 ? d + ' days ago' : d < 365 ? Math.floor(d / 30) + ' mo ago' : Math.floor(d / 365) + ' yr ago'; }
-    function ext(href, icon, label, ghost) { var a = el('a', 'pa-btn' + (ghost ? ' ghost' : '')); a.href = href; a.target = '_blank'; a.rel = 'noopener'; var i = el('i', icon); a.appendChild(i); a.appendChild(document.createTextNode(label)); return a; }
-    function stat(v, l) { var d = el('div'); d.appendChild(el('b', null, v)); d.appendChild(el('small', null, l)); return d; }
+    var ST = '<div class="pa-st"><span class="ph-clock"></span><span class="ph-icons"><i class="fas fa-wifi"></i><i class="fas fa-signal"></i><i class="fas fa-battery-full"></i></span></div>';
+    function ico(c) { return '<i class="' + c + '"></i>'; }
+    function bar(list, on) { return '<div class="pa-bar">' + list.map(function (c, i) { return '<i class="' + c + (i === on ? ' on' : '') + '"></i>'; }).join('') + '</div>'; }
+    function a(href, cls, txt) { return '<a class="' + cls + '" href="' + href + '" target="_blank" rel="noopener">' + txt + '</a>'; }
+
+    var V = {
+      yt: { brand: '#ff0000', logo: 'fab fa-youtube', html: function () {
+        return '<div class="pa-top"><span class="yt-logo">' + ico('fab fa-youtube') + '<b>YouTube</b></span><span class="r">' + ico('fas fa-tower-broadcast') + ico('far fa-bell') + ico('fas fa-magnifying-glass') + '</span></div>' +
+          '<div class="pa-scroll"><div class="yt-banner"></div><div class="yt-ch"><img class="yt-av" src="images/tamim.jpg" alt=""><div><h4>tamim4428</h4><p>@tamim4428 · Content creator</p></div></div>' +
+          '<p class="yt-desc">My content creation channel. Come say hi and watch what I make.</p>' + a(L.yt, 'yt-sub', 'Subscribe') +
+          '<div class="yt-tabs"><span class="on">Home</span><span>Videos</span><span>Shorts</span><span>About</span></div>' +
+          a(L.yt, 'yt-card', '<span class="yt-th">' + ico('fas fa-play') + '</span><span><b>Watch the latest videos</b><small>youtube.com/@tamim4428</small></span>') + '</div>' +
+          bar(['fas fa-house', 'fas fa-bolt', 'far fa-square-plus', 'fas fa-layer-group', 'far fa-circle-user'], 0); } },
+      fb: { brand: '#1877f2', logo: 'fab fa-facebook-f', html: function () {
+        return '<div class="pa-top"><span class="fb-logo">facebook</span><span class="r">' + '<span class="fb-ic">' + ico('fas fa-magnifying-glass') + '</span><span class="fb-ic">' + ico('fab fa-facebook-messenger') + '</span></span></div>' +
+          '<div class="pa-scroll"><div class="fb-cover"></div><div class="fb-pro"><img class="fb-av" src="images/tamim.jpg" alt=""><h4>Tamim Chad Likhon</h4><p>Software Engineer · Flutter Developer</p>' +
+          '<div class="pa-btnrow" style="margin-top:10px">' + a(L.fb, 'fb-btn p', '+ Add friend') + a(L.fb, 'fb-btn', 'Message') + '</div></div>' +
+          '<div class="fb-intro" style="margin-top:12px"><h5>Intro</h5><div>' + ico('fas fa-briefcase') + '<span>Software Engineer at Reganto IT Solution</span></div><div>' + ico('fas fa-graduation-cap') + '<span>Studied CSE at Shanto-Mariam University</span></div><div>' + ico('fas fa-location-dot') + '<span>Dhaka, Bangladesh</span></div></div></div>' +
+          bar(['fas fa-house', 'fas fa-user-group', 'fas fa-circle-play', 'fas fa-shop', 'far fa-bell', 'fas fa-bars'], 5); } },
+      li: { brand: '#0a66c2', logo: 'fab fa-linkedin-in', html: function () {
+        return '<div class="pa-top"><span class="li-sq">' + ico('fab fa-linkedin-in') + '</span><span class="li-search">Search</span>' + ico('far fa-comment-dots') + '</div>' +
+          '<div class="pa-scroll"><div class="li-card"><div class="li-banner"></div><img class="li-av" src="images/tamim.jpg" alt=""><h4>Tamim Chad Likhon</h4><p>Software Engineer at Reganto IT Solution · Flutter Developer</p><p class="m">Dhaka, Bangladesh</p>' +
+          '<div class="pa-btnrow" style="margin:10px 12px 0">' + a(L.li, 'li-b p', 'Connect') + a(L.li, 'li-b', 'Message') + '</div></div>' +
+          '<div class="li-sec"><h5>Experience</h5><div class="li-it"><span class="li-lg">' + ico('fas fa-briefcase') + '</span><span><b>Software Engineer</b><small>Reganto IT Solution · Full-time<br>Oct 2026 - Present · Uttara, Dhaka</small></span></div></div>' +
+          '<div class="li-sec"><h5>Education</h5><div class="li-it"><span class="li-lg" style="background:#6b7a99">' + ico('fas fa-graduation-cap') + '</span><span><b>Shanto-Mariam University of Creative Technology</b><small>B.Sc. (Hons) in Computer Science &amp; Engineering<br>2022 - Sep 2026</small></span></div></div></div>' +
+          bar(['fas fa-house', 'fas fa-user-group', 'fas fa-square-plus', 'far fa-bell', 'fas fa-briefcase'], 0); } },
+      ig: { brand: '#d62976', logo: 'fab fa-instagram', html: function () {
+        var im = ['photo1.jpg', 'photo2.jpg', 'photo3.jpg', 'photo4.jpg', 'profile.jpg', 'images/tamim.jpg'].map(function (s) { return '<img src="' + s + '" alt="">'; }).join('');
+        return '<div class="pa-top"><span class="ig-un">tamimkhan2455 ' + ico('fas fa-chevron-down') + '</span><span class="r">' + ico('far fa-square-plus') + ico('fas fa-bars') + '</span></div>' +
+          '<div class="pa-scroll"><div class="ig-head"><span class="ig-ring"><img src="images/tamim.jpg" alt=""></span><div class="ig-bio" style="padding:0"><b>Tamim</b>Software Engineer · Flutter Dev<br>Dhaka, Bangladesh</div></div>' +
+          '<div class="pa-btnrow" style="padding:10px 14px 0">' + a(L.ig, 'ig-b p', 'Follow') + a(L.ig, 'ig-b', 'Message') + '</div>' +
+          '<div class="ig-tabs">' + ico('fas fa-table-cells') + ico('fas fa-film') + ico('far fa-user') + '</div><div class="ig-grid" style="margin-top:0">' + im + '</div></div>' +
+          bar(['fas fa-house', 'fas fa-magnifying-glass', 'far fa-square-plus', 'fas fa-film', 'far fa-circle-user'], 4); } },
+      wa: { brand: '#25d366', logo: 'fab fa-whatsapp', html: function () {
+        return '<div class="wa-top"><span data-close style="cursor:pointer">' + ico('fas fa-arrow-left') + '</span><img src="images/tamim.jpg" alt=""><span><b>Tamim</b><small>Message me anytime</small></span><span class="r">' + ico('fas fa-video') + ico('fas fa-phone') + '</span></div>' +
+          '<div class="wa-chat" id="waChat"><span class="wa-day">Today</span><div class="wa-m">Assalamu alaikum 👋<time>now</time></div><div class="wa-m">I am Tamim, a Flutter developer from Dhaka. Send me a message and I will reply soon.<time>now</time></div></div>' +
+          '<form class="wa-in" id="waForm"><input id="waInp" type="text" placeholder="Message" autocomplete="off"><button type="submit" aria-label="Send">' + ico('fas fa-paper-plane') + '</button></form>'; } },
+      rg: { brand: '#2f6bff', logo: 'fas fa-briefcase', html: function () {
+        return '<div class="rg-url">' + ico('fas fa-lock') + '<span>regantoitsolution.com</span></div><div class="rg-nav"><b>Reganto<span> IT</span></b>' + ico('fas fa-bars') + '</div>' +
+          '<div class="pa-scroll"><div class="rg-hero"><h4>Reganto IT Solution</h4><p>Software company in Uttara, Dhaka. Our team builds mobile apps and web products.</p>' + a(L.rg, 'rg-btn', 'Visit website') + '</div>' +
+          '<div class="rg-sec"><h5>Our team</h5><div class="rg-card">' + ico('fas fa-code') + '<span><b>Tamim Chad Likhon</b><small>Software Engineer · Flutter · since Oct 2026</small></span></div><div class="rg-card">' + ico('fas fa-location-dot') + '<span><b>Office</b><small>Grand Building 17, Block C, Rupayan City, Fulbaria Rd, Uttara, Dhaka 1230</small></span></div></div></div>'; } }
+    };
+
+    function ago(iso) { var d = Math.floor((Date.now() - new Date(iso)) / 864e5); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d < 30 ? d + 'd ago' : d < 365 ? Math.floor(d / 30) + ' mo ago' : Math.floor(d / 365) + ' yr ago'; }
     var cache = {};
     function getJSON(u) { return cache[u] || (cache[u] = fetch(u).then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); })); }
+    function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : s; return d.innerHTML; }
 
-    function hero(c) {
-      var h = el('div', 'pa-hero'), ic = el('div', 'pa-ic');
-      if (c.img) { var im = el('img'); im.src = c.img; im.alt = ''; ic.appendChild(im); } else { ic.style.background = c.icbg; ic.appendChild(el('i', c.ic)); }
-      var t = el('div'); t.appendChild(el('div', 'pa-name', c.n)); t.appendChild(el('div', 'pa-sub', c.sub));
-      h.appendChild(ic); h.appendChild(t); return h;
-    }
-    function chips(list) { var w = el('div', 'pa-chips'); list.forEach(function (x) { w.appendChild(el('span', null, x)); }); return w; }
+    /* GitHub profile (mobile) */
+    V.gh = { brand: '#0d1117', logo: 'fab fa-github', html: function () {
+      return '<div class="gh-nav">' + ico('fas fa-bars') + ico('fab fa-github') + '<span>' + ico('far fa-bell') + '</span></div><div class="pa-scroll"><div class="gh-pro"><img class="gh-av" src="images/tamim.jpg" alt=""><h4 id="ghN">Tamim Chad Likhon</h4><div class="u">' + U + '</div><p class="bio" id="ghB">Flutter developer. Building mobile apps.</p>' +
+        a(GH, 'gh-btn', 'Follow') + '<div class="gh-fol" id="ghF">' + ico('fas fa-user-group') + ' <b>…</b> followers · <b>…</b> following</div></div><div class="ghm-h">Repositories</div><div id="ghR"><div class="gh-repo"><p>Loading…</p></div></div></div>' + bar(['fas fa-house', 'fas fa-circle-dot', 'fas fa-code-pull-request', 'far fa-user'], 3);
+    }, after: function (ov) {
+      Promise.all([getJSON('https://api.github.com/users/' + U), getJSON('https://api.github.com/users/' + U + '/repos?per_page=100&sort=pushed')]).then(function (d) {
+        var u = d[0], q = function (s) { return ov.querySelector(s); };
+        if (u.name) q('#ghN').textContent = u.name; if (u.bio) q('#ghB').textContent = u.bio;
+        q('#ghF').innerHTML = ico('fas fa-user-group') + ' <b>' + esc(u.followers) + '</b> followers · <b>' + esc(u.following) + '</b> following';
+        q('#ghR').innerHTML = d[1].slice().sort(function (x, y) { return new Date(y.pushed_at) - new Date(x.pushed_at); }).slice(0, 8).map(function (r) {
+          return a(r.html_url, 'gh-repo', '<b>' + esc(r.name) + '</b>' + (r.description ? '<p>' + esc(r.description) + '</p>' : '') + '<small>' + (r.language ? '<span class="gh-dot"></span>' + esc(r.language) + ' · ' : '') + ico('far fa-star') + ' ' + esc(r.stargazers_count) + ' · updated ' + esc(ago(r.pushed_at)) + '</small>');
+        }).join('');
+      }).catch(function () { var r = ov.querySelector('#ghR'); if (r) r.innerHTML = a(GH, 'gh-repo', '<b>Open ' + U + ' on GitHub</b><small>Live stats are unavailable right now</small>'); });
+    } };
 
-    function build(key, body) {
-      var c = APPS[key]; body.appendChild(hero(c));
-      if (c.gh) {
-        var box = el('div'); body.appendChild(box); box.appendChild(el('p', 'pa-note', 'Loading live stats…'));
-        Promise.all([getJSON('https://api.github.com/users/' + U), getJSON('https://api.github.com/users/' + U + '/repos?per_page=100&sort=pushed')]).then(function (d) {
-          box.innerHTML = '';
-          if (d[0].bio) box.appendChild(el('p', 'pa-d', d[0].bio));
-          var s = el('div', 'pa-stats'); s.appendChild(stat(d[0].public_repos, 'repos')); s.appendChild(stat(d[0].followers, 'followers')); s.appendChild(stat(d[0].following, 'following')); box.appendChild(s);
-          box.appendChild(el('div', 'pa-sec', 'Recently updated'));
-          d[1].slice().sort(function (x, y) { return new Date(y.pushed_at) - new Date(x.pushed_at); }).slice(0, 5).forEach(function (r) {
-            var row = el('div', 'pa-row', r.name); row.appendChild(el('span', null, r.language || ago(r.pushed_at))); box.appendChild(row);
-          });
-        }).catch(function () { box.innerHTML = ''; box.appendChild(el('p', 'pa-note', 'Live stats are unavailable right now.')); });
-      } else {
-        body.appendChild(el('p', 'pa-d', c.d));
-        if (c.t) body.appendChild(chips(c.t));
-      }
-      if (c.repo) {
-        var rs = el('div'); body.appendChild(rs);
-        getJSON('https://api.github.com/repos/' + U + '/' + c.repo).then(function (r) {
-          var s = el('div', 'pa-stats'); s.appendChild(stat(r.stargazers_count, 'stars')); s.appendChild(stat(r.forks_count, 'forks')); s.appendChild(stat(ago(r.pushed_at), 'updated')); rs.appendChild(s);
+    /* GitHub repo page (mobile) for the app icons */
+    function repoView(k) {
+      var c = REPOS[k];
+      return { brand: '#0d1117', logo: 'fab fa-github', html: function () {
+        return '<div class="gh-nav"><span data-close style="cursor:pointer">' + ico('fas fa-chevron-left') + '</span><b style="font-size:.7rem">' + esc(c.repo) + '</b>' + ico('fas fa-ellipsis') + '</div>' +
+          '<div class="pa-scroll"><div class="gh-pro" style="padding-top:0"><div class="u" style="font-size:.64rem">' + ico('fab fa-github') + ' ' + U + ' / <b style="color:#e6edf3">' + esc(c.repo) + '</b></div><p class="bio">' + esc(c.d) + '</p>' +
+          '<div class="gh-topics">' + c.t.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div><div class="ghm-stat" id="rS"></div><div class="gh-lang" id="rL"></div><div class="gh-fol" id="rLg"></div>' +
+          (c.noapk ? '' : '<a class="gh-btn g" href="#" id="rApk">' + ico('fas fa-download') + ' Download APK</a>') + a(GH + '/' + c.repo, 'gh-btn', ico('fab fa-github') + ' View on GitHub') + '</div></div>' + bar(['fas fa-code', 'fas fa-circle-dot', 'fas fa-code-pull-request', 'fas fa-play'], 0);
+      }, after: function (ov) {
+        var ap = ov.querySelector('#rApk'); if (ap) ap.addEventListener('click', function (e) { e.preventDefault(); var x = document.querySelector('.pc-apk[data-repo="' + c.repo + '"]'); if (x) x.click(); });
+        var base = 'https://api.github.com/repos/' + U + '/' + c.repo;
+        getJSON(base).then(function (r) { ov.querySelector('#rS').innerHTML = ico('far fa-star') + ' <b>' + esc(r.stargazers_count) + '</b> stars · ' + ico('fas fa-code-fork') + ' <b>' + esc(r.forks_count) + '</b> forks · ' + esc(ago(r.pushed_at)); }).catch(function () {});
+        getJSON(base + '/languages').then(function (l) {
+          var COL = ['#3b82f6', '#06b6d4', '#f59e0b', '#a855f7', '#6b7a99'], ks = Object.keys(l), tot = ks.reduce(function (s, x) { return s + l[x]; }, 0); if (!tot) return;
+          ov.querySelector('#rL').innerHTML = ks.map(function (x, i) { return '<i style="width:' + (l[x] / tot * 100) + '%;background:' + COL[i % 5] + '"></i>'; }).join('');
+          ov.querySelector('#rLg').innerHTML = ks.slice(0, 4).map(function (x, i) { return '<span style="margin-right:8px"><span class="gh-dot" style="background:' + COL[i % 5] + '"></span>' + esc(x) + ' ' + Math.round(l[x] / tot * 100) + '%</span>'; }).join('');
         }).catch(function () {});
-        if (!c.noapk) {
-          var ap = el('button', 'pa-btn first'); ap.type = 'button'; ap.appendChild(el('i', 'fas fa-download')); ap.appendChild(document.createTextNode('Get APK'));
-          ap.addEventListener('click', function () { var a = document.querySelector('.pc-apk[data-repo="' + c.repo + '"]'); if (a) a.click(); });
-          body.appendChild(ap);
-        }
-        body.appendChild(ext(GH + '/' + c.repo, 'fab fa-github', 'View code on GitHub', !c.noapk));
-      } else {
-        var b = ext(c.url, c.ic, c.cta); b.classList.add('first'); body.appendChild(b);
-      }
+      } };
     }
+    V.wa.after = function (ov) {
+      var f = ov.querySelector('#waForm'), inp = ov.querySelector('#waInp'), ch = ov.querySelector('#waChat');
+      f.addEventListener('submit', function (e) {
+        e.preventDefault(); var t = inp.value.trim(); if (!t) return;
+        var m = document.createElement('div'); m.className = 'wa-m me'; m.textContent = t; var tm = document.createElement('time'); tm.textContent = 'now ✓'; m.appendChild(tm); ch.appendChild(m); ch.scrollTop = ch.scrollHeight; inp.value = '';
+        window.open(L.wa + '?text=' + encodeURIComponent(t), '_blank', 'noopener');
+      });
+    };
 
+    function el(tag, cls) { var n = document.createElement(tag); if (cls) n.className = cls; return n; }
     var openApp = null;
-    function close() {
-      if (!openApp) return; var o = openApp; openApp = null; o.el.classList.remove('on');
-      if (o.from && o.from.focus) try { o.from.focus({ preventScroll: true }); } catch (e) {}
-    }
+    function close() { if (!openApp) return; var o = openApp; openApp = null; o.el.classList.remove('on', 'ready'); if (o.from && o.from.focus) try { o.from.focus({ preventScroll: true }); } catch (e) {} }
     function open(screen, key, from) {
       if (openApp) close();
-      var c = APPS[key], ov = screen.querySelector('.ph-app'), sr = screen.getBoundingClientRect(), fr = from.getBoundingClientRect();
-      if (!ov) {
-        ov = el('div', 'ph-app'); ov.setAttribute('role', 'dialog');
-        ov.innerHTML = '<div class="pa-head"><div class="pa-st"><span class="ph-clock"></span><span class="ph-icons"><i class="fas fa-wifi"></i><i class="fas fa-signal"></i><i class="fas fa-battery-full"></i></span></div><div class="pa-nav"><button type="button" class="pa-back" aria-label="Back to home screen"><i class="fas fa-chevron-left"></i></button><span class="pa-title"></span></div></div><div class="pa-body"></div><button type="button" class="pa-home" aria-label="Go to home screen"></button>';
-        ov.querySelector('.pa-back').addEventListener('click', close); ov.querySelector('.pa-home').addEventListener('click', close);
-        screen.appendChild(ov);
+      var v = REPOS[key] ? repoView(key) : V[key]; if (!v) return;
+      var ov = screen.querySelector('.ph-app'), sr = screen.getBoundingClientRect(), fr = from.getBoundingClientRect();
+      if (!ov) { ov = el('div', 'ph-app'); ov.setAttribute('role', 'dialog'); screen.appendChild(ov);
+        ov.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) close(); });
       }
-      var clk = screen.querySelector('.ph-clock, #phTime'); ov.querySelector('.ph-clock').textContent = clk ? clk.textContent : '';
-      ov.style.setProperty('--a', c.a); ov.style.setProperty('--b', c.b);
+      var clk = screen.querySelector('#phTime, .and-status .ph-clock'), ct = clk ? clk.textContent : '';
+      ov.className = 'ph-app app-' + (REPOS[key] ? 'repo' : key);
+      ov.setAttribute('aria-label', key); ov.style.setProperty('--brand', v.brand);
+      ov.innerHTML = ST + '<div class="pa-view">' + v.html() + '</div><button type="button" class="pa-home" aria-label="Go to home screen"></button><div class="pa-splash"><i class="' + v.logo + '"></i></div>';
+      ov.querySelector('.pa-home').addEventListener('click', close);
+      ov.querySelector('.ph-clock').textContent = ct;
       ov.style.setProperty('--ox', (fr.left + fr.width / 2 - sr.left) + 'px'); ov.style.setProperty('--oy', (fr.top + fr.height / 2 - sr.top) + 'px');
-      ov.setAttribute('aria-label', c.n); ov.querySelector('.pa-title').textContent = c.n;
-      var body = ov.querySelector('.pa-body'); body.innerHTML = ''; body.scrollTop = 0; build(key, body);
-      void ov.offsetWidth; ov.classList.add('on'); openApp = { el: ov, from: from };
-      setTimeout(function () { var b = ov.querySelector('.pa-back'); if (b && openApp && openApp.el === ov) try { b.focus({ preventScroll: true }); } catch (e) {} }, reduce ? 0 : 360);
+      if (v.after) v.after(ov);
+      void ov.offsetWidth; ov.classList.add('on'); var me = { el: ov, from: from }; openApp = me;
+      setTimeout(function () { if (openApp === me) ov.classList.add('ready'); }, reduce ? 80 : 900);
     }
+    /* icons never navigate: stash the real link, drop href/target so a new tab can never open from the home screen */
+    document.querySelectorAll('.phone [data-app]').forEach(function (n) { n.setAttribute('data-url', n.getAttribute('href')); n.setAttribute('href', '#'); n.removeAttribute('target'); n.setAttribute('role', 'button'); });
     document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('.phone [data-app]'); if (!a || !APPS[a.getAttribute('data-app')]) return;
-      e.preventDefault(); open(a.closest('.ph-screen'), a.getAttribute('data-app'), a);
-    });
+      var t = e.target.closest && e.target.closest('.phone [data-app]'); if (!t) return;
+      e.preventDefault(); e.stopPropagation(); open(t.closest('.ph-screen'), t.getAttribute('data-app'), t);
+    }, true);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && openApp) close(); });
   })();
   </script>
