@@ -561,6 +561,44 @@
     .ph-screen .ph-apps { gap: 14px 4px; margin-top: 18px; }
     .and-clock { margin-top: 24px; }
     .and-card { margin-top: 14px; }
+
+    /* ── in-phone app screens: tapping an app opens it inside the phone (no new tab) ── */
+    .ph-screen { overflow: hidden; }
+    .ph-screen > .ph-app { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; background: #0a1230; color: #ffffff; border-radius: inherit; opacity: 0; visibility: hidden; transform: scale(.14); transform-origin: var(--ox,50%) var(--oy,50%); transition: transform .4s cubic-bezier(.2,.85,.25,1), opacity .22s ease, visibility 0s linear .4s; }
+    .ph-screen > .ph-app.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+    .pa-head { flex: none; padding: 14px 14px 12px; background: linear-gradient(160deg, var(--a), var(--b)); }
+    .pa-st { display: flex; justify-content: space-between; font-size: .72rem; font-weight: 600; padding: 0 6px; }
+    .pa-nav { display: flex; align-items: center; gap: .5rem; margin-top: 16px; }
+    .pa-back { width: 26px; height: 26px; border-radius: 50%; border: 0; background: rgba(255,255,255,.22); color: #fff; font-size: .7rem; cursor: pointer; display: flex; align-items: center; justify-content: center; flex: none; }
+    .pa-back:hover { background: rgba(255,255,255,.34); }
+    .pa-title { font-size: .8rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pa-body { flex: 1; overflow-y: auto; padding: 14px 14px 26px; scrollbar-width: none; }
+    .pa-body::-webkit-scrollbar { display: none; }
+    .pa-hero { display: flex; align-items: center; gap: .7rem; }
+    .pa-ic { width: 54px; height: 54px; border-radius: 15px; overflow: hidden; flex: none; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(0,0,0,.4); }
+    .pa-ic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pa-ic i { font-size: 1.55rem; color: #fff; }
+    .pa-name { font-size: .92rem; font-weight: 700; line-height: 1.2; }
+    .pa-sub { font-size: .62rem; color: rgba(255,255,255,.72); margin-top: 2px; }
+    .pa-d { margin: 12px 0 0; font-size: .68rem; line-height: 1.55; color: rgba(255,255,255,.86); }
+    .pa-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+    .pa-chips span { font-size: .58rem; font-weight: 600; padding: .22rem .55rem; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.16); }
+    .pa-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; }
+    .pa-stats div { padding: .5rem .3rem; border-radius: 12px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.12); text-align: center; }
+    .pa-stats b { display: block; font-size: .8rem; }
+    .pa-stats small { display: block; font-size: .52rem; color: rgba(255,255,255,.65); margin-top: 1px; }
+    .pa-note { margin-top: 10px; font-size: .6rem; color: rgba(255,255,255,.6); }
+    .pa-sec { margin: 14px 0 6px; font-size: .6rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+    .pa-row { display: flex; justify-content: space-between; gap: .5rem; padding: .48rem .65rem; margin-bottom: 5px; border-radius: 10px; background: rgba(255,255,255,.08); font-size: .64rem; }
+    .pa-row span { color: rgba(255,255,255,.6); white-space: nowrap; }
+    .pa-btn { display: flex; align-items: center; justify-content: center; gap: .4rem; width: 100%; margin-top: 8px; padding: .6rem .8rem; border: 0; border-radius: 12px; background: linear-gradient(160deg, var(--a), var(--b)); color: #fff; font-size: .7rem; font-weight: 600; line-height: 1; font-family: inherit; text-decoration: none; cursor: pointer; }
+    .pa-btn.ghost { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); }
+    .pa-btn:hover { filter: brightness(1.12); }
+    .pa-btn.first { margin-top: 14px; }
+    .pa-home { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 120px; height: 18px; border: 0; background: transparent; cursor: pointer; }
+    .pa-home::after { content: ""; position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); width: 88px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.75); }
+    .android .pa-home::after { width: 78px; }
+    @media (prefers-reduced-motion: reduce) { .ph-screen > .ph-app { transition: opacity .15s, visibility 0s; transform: none; } }
     .and-card em { margin-left: auto; align-self: flex-start; font-style: normal; font-size: .58rem; color: rgba(255,255,255,.75); }
     .and-ic { width: 36px; height: 36px; border-radius: 12px; background: #ffffff; color: #2f6bff; display: flex; align-items: center; justify-content: center; font-size: .95rem; flex: none; }
     .and-apps { margin-top: 16px; }
@@ -1545,24 +1583,24 @@
             <div class="ph-island"></div>
             <div class="ph-screen ios-wp">
               <div class="ph-status"><span id="phTime">9:41</span><span class="ph-icons"><i class="fas fa-signal"></i><i class="fas fa-wifi"></i><i class="fas fa-battery-full"></i></span></div>
-              <a class="ph-notif" href="https://regantoitsolution.com/" target="_blank" rel="noopener">
+              <a class="ph-notif" href="https://regantoitsolution.com/" data-app="rg" target="_blank" rel="noopener">
                 <span class="n-ic"><i class="fas fa-briefcase"></i></span>
                 <span><b>Reganto IT Solution</b><small>Software Engineer · since Oct 2026</small></span>
                 <em>now</em>
               </a>
               <div class="ph-apps">
-                <a class="app" href="https://github.com/tamiie56/memory_miles_flutter" target="_blank" rel="noopener"><span class="app-ic"><img src="images/memorymiles.png" alt=""/></span><span class="app-name">MemoryMiles</span></a>
-                <a class="app" href="https://github.com/tamiie56/mangabd" target="_blank" rel="noopener"><span class="app-ic"><img src="images/mangabd.png" alt=""/></span><span class="app-name">MangaBD</span></a>
-                <a class="app" href="https://github.com/tamiie56/infininotes" target="_blank" rel="noopener"><span class="app-ic"><img src="images/infininotes.png" alt=""/></span><span class="app-name">InfiniNotes</span></a>
-                <a class="app" href="https://github.com/tamiie56/portfolio" target="_blank" rel="noopener"><span class="app-ic"><img src="images/tamim.jpg" alt="" class="face"/></span><span class="app-name">Portfolio</span></a>
-                <a class="app" href="https://github.com/tamiie56" target="_blank" rel="noopener" title="GitHub"><span class="app-ic glyph" style="background:#0b1220"><i class="fab fa-github"></i></span><span class="app-name">GitHub</span></a>
-                <a class="app" href="https://www.linkedin.com/in/tamim-chad-likhon-206709389/" target="_blank" rel="noopener" title="LinkedIn"><span class="app-ic glyph" style="background:#0a66c2"><i class="fab fa-linkedin-in"></i></span><span class="app-name">LinkedIn</span></a>
-                <a class="app" href="https://youtube.com/@tamim4428" target="_blank" rel="noopener" title="YouTube"><span class="app-ic glyph" style="background:#ff0000"><i class="fab fa-youtube"></i></span><span class="app-name">YouTube</span></a>
-                <a class="app" href="https://www.facebook.com/likhon.hassan.319/" target="_blank" rel="noopener" title="Facebook"><span class="app-ic glyph" style="background:#1877f2"><i class="fab fa-facebook-f"></i></span><span class="app-name">Facebook</span></a>
-                <a class="app" href="https://www.instagram.com/tamimkhan2455/" target="_blank" rel="noopener" title="Instagram"><span class="app-ic glyph" style="background:linear-gradient(45deg,#feda75,#fa7e1e 30%,#d62976 60%,#962fbf 85%,#4f5bd5)"><i class="fab fa-instagram"></i></span><span class="app-name">Instagram</span></a>
+                <a class="app" href="https://github.com/tamiie56/memory_miles_flutter" data-app="mm" target="_blank" rel="noopener"><span class="app-ic"><img src="images/memorymiles.png" alt=""/></span><span class="app-name">MemoryMiles</span></a>
+                <a class="app" href="https://github.com/tamiie56/mangabd" data-app="mb" target="_blank" rel="noopener"><span class="app-ic"><img src="images/mangabd.png" alt=""/></span><span class="app-name">MangaBD</span></a>
+                <a class="app" href="https://github.com/tamiie56/infininotes" data-app="in" target="_blank" rel="noopener"><span class="app-ic"><img src="images/infininotes.png" alt=""/></span><span class="app-name">InfiniNotes</span></a>
+                <a class="app" href="https://github.com/tamiie56/portfolio" data-app="pf" target="_blank" rel="noopener"><span class="app-ic"><img src="images/tamim.jpg" alt="" class="face"/></span><span class="app-name">Portfolio</span></a>
+                <a class="app" href="https://github.com/tamiie56" data-app="gh" target="_blank" rel="noopener" title="GitHub"><span class="app-ic glyph" style="background:#0b1220"><i class="fab fa-github"></i></span><span class="app-name">GitHub</span></a>
+                <a class="app" href="https://www.linkedin.com/in/tamim-chad-likhon-206709389/" data-app="li" target="_blank" rel="noopener" title="LinkedIn"><span class="app-ic glyph" style="background:#0a66c2"><i class="fab fa-linkedin-in"></i></span><span class="app-name">LinkedIn</span></a>
+                <a class="app" href="https://youtube.com/@tamim4428" data-app="yt" target="_blank" rel="noopener" title="YouTube"><span class="app-ic glyph" style="background:#ff0000"><i class="fab fa-youtube"></i></span><span class="app-name">YouTube</span></a>
+                <a class="app" href="https://www.facebook.com/likhon.hassan.319/" data-app="fb" target="_blank" rel="noopener" title="Facebook"><span class="app-ic glyph" style="background:#1877f2"><i class="fab fa-facebook-f"></i></span><span class="app-name">Facebook</span></a>
+                <a class="app" href="https://www.instagram.com/tamimkhan2455/" data-app="ig" target="_blank" rel="noopener" title="Instagram"><span class="app-ic glyph" style="background:linear-gradient(45deg,#feda75,#fa7e1e 30%,#d62976 60%,#962fbf 85%,#4f5bd5)"><i class="fab fa-instagram"></i></span><span class="app-name">Instagram</span></a>
               </div>
               <div class="ph-dock">
-                <a href="https://wa.me/8801791136081" target="_blank" rel="noopener" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://wa.me/8801791136081" data-app="wa" target="_blank" rel="noopener" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                 <a href="mailto:tamiim6050@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
                 <a href="#contact" title="Contact"><i class="fas fa-comment-dots"></i></a>
                 <a href="Tamim_Resume.pdf" download="Tamim_Resume" title="Resume"><i class="fas fa-file-arrow-down"></i></a>
@@ -1579,22 +1617,22 @@
             <div class="ph-screen and-wp">
               <div class="and-status"><span class="ph-clock">9:41</span><span class="ph-icons"><i class="fas fa-wifi"></i><i class="fas fa-signal"></i><i class="fas fa-battery-three-quarters"></i></span></div>
               <div class="and-clock"><b class="ph-clock">9:41</b><small>Dhaka · GMT+6 · Flutter Dev</small></div>
-              <a class="and-card" href="https://regantoitsolution.com/" target="_blank" rel="noopener">
+              <a class="and-card" href="https://regantoitsolution.com/" data-app="rg" target="_blank" rel="noopener">
                 <span class="and-ic"><i class="fas fa-briefcase"></i></span>
                 <span><b>Reganto IT Solution</b><small>Software Engineer · since Oct 2026</small></span>
                 <em>now</em>
               </a>
               <div class="and-apps">
-                <a class="app" href="https://github.com/tamiie56/memory_miles_flutter" target="_blank" rel="noopener"><span class="app-ic"><img src="images/memorymiles.png" alt=""/></span><span class="app-name">Miles</span></a>
-                <a class="app" href="https://github.com/tamiie56/mangabd" target="_blank" rel="noopener"><span class="app-ic"><img src="images/mangabd.png" alt=""/></span><span class="app-name">MangaBD</span></a>
-                <a class="app" href="https://github.com/tamiie56/infininotes" target="_blank" rel="noopener"><span class="app-ic"><img src="images/infininotes.png" alt=""/></span><span class="app-name">Notes</span></a>
-                <a class="app" href="https://github.com/tamiie56/portfolio" target="_blank" rel="noopener"><span class="app-ic"><img src="images/tamim.jpg" alt=""/></span><span class="app-name">Portfolio</span></a>
-                <a class="app" href="https://github.com/tamiie56" target="_blank" rel="noopener" title="GitHub"><span class="app-ic glyph" style="background:#0b1220"><i class="fab fa-github"></i></span><span class="app-name">GitHub</span></a>
-                <a class="app" href="https://www.linkedin.com/in/tamim-chad-likhon-206709389/" target="_blank" rel="noopener" title="LinkedIn"><span class="app-ic glyph" style="background:#0a66c2"><i class="fab fa-linkedin-in"></i></span><span class="app-name">LinkedIn</span></a>
-                <a class="app" href="https://youtube.com/@tamim4428" target="_blank" rel="noopener" title="YouTube"><span class="app-ic glyph" style="background:#ff0000"><i class="fab fa-youtube"></i></span><span class="app-name">YouTube</span></a>
-                <a class="app" href="https://www.facebook.com/likhon.hassan.319/" target="_blank" rel="noopener" title="Facebook"><span class="app-ic glyph" style="background:#1877f2"><i class="fab fa-facebook-f"></i></span><span class="app-name">Facebook</span></a>
-                <a class="app" href="https://www.instagram.com/tamimkhan2455/" target="_blank" rel="noopener" title="Instagram"><span class="app-ic glyph" style="background:linear-gradient(45deg,#feda75,#fa7e1e 30%,#d62976 60%,#962fbf 85%,#4f5bd5)"><i class="fab fa-instagram"></i></span><span class="app-name">Instagram</span></a>
-                <a class="app" href="https://wa.me/8801791136081" target="_blank" rel="noopener" title="WhatsApp"><span class="app-ic glyph" style="background:#25d366"><i class="fab fa-whatsapp"></i></span><span class="app-name">WhatsApp</span></a>
+                <a class="app" href="https://github.com/tamiie56/memory_miles_flutter" data-app="mm" target="_blank" rel="noopener"><span class="app-ic"><img src="images/memorymiles.png" alt=""/></span><span class="app-name">Miles</span></a>
+                <a class="app" href="https://github.com/tamiie56/mangabd" data-app="mb" target="_blank" rel="noopener"><span class="app-ic"><img src="images/mangabd.png" alt=""/></span><span class="app-name">MangaBD</span></a>
+                <a class="app" href="https://github.com/tamiie56/infininotes" data-app="in" target="_blank" rel="noopener"><span class="app-ic"><img src="images/infininotes.png" alt=""/></span><span class="app-name">Notes</span></a>
+                <a class="app" href="https://github.com/tamiie56/portfolio" data-app="pf" target="_blank" rel="noopener"><span class="app-ic"><img src="images/tamim.jpg" alt=""/></span><span class="app-name">Portfolio</span></a>
+                <a class="app" href="https://github.com/tamiie56" data-app="gh" target="_blank" rel="noopener" title="GitHub"><span class="app-ic glyph" style="background:#0b1220"><i class="fab fa-github"></i></span><span class="app-name">GitHub</span></a>
+                <a class="app" href="https://www.linkedin.com/in/tamim-chad-likhon-206709389/" data-app="li" target="_blank" rel="noopener" title="LinkedIn"><span class="app-ic glyph" style="background:#0a66c2"><i class="fab fa-linkedin-in"></i></span><span class="app-name">LinkedIn</span></a>
+                <a class="app" href="https://youtube.com/@tamim4428" data-app="yt" target="_blank" rel="noopener" title="YouTube"><span class="app-ic glyph" style="background:#ff0000"><i class="fab fa-youtube"></i></span><span class="app-name">YouTube</span></a>
+                <a class="app" href="https://www.facebook.com/likhon.hassan.319/" data-app="fb" target="_blank" rel="noopener" title="Facebook"><span class="app-ic glyph" style="background:#1877f2"><i class="fab fa-facebook-f"></i></span><span class="app-name">Facebook</span></a>
+                <a class="app" href="https://www.instagram.com/tamimkhan2455/" data-app="ig" target="_blank" rel="noopener" title="Instagram"><span class="app-ic glyph" style="background:linear-gradient(45deg,#feda75,#fa7e1e 30%,#d62976 60%,#962fbf 85%,#4f5bd5)"><i class="fab fa-instagram"></i></span><span class="app-name">Instagram</span></a>
+                <a class="app" href="https://wa.me/8801791136081" data-app="wa" target="_blank" rel="noopener" title="WhatsApp"><span class="app-ic glyph" style="background:#25d366"><i class="fab fa-whatsapp"></i></span><span class="app-name">WhatsApp</span></a>
                 <a class="app" href="mailto:tamiim6050@gmail.com" title="Email"><span class="app-ic glyph" style="background:#ea4335"><i class="fas fa-envelope"></i></span><span class="app-name">Email</span></a>
                 <a class="app" href="#contact" title="Contact"><span class="app-ic glyph" style="background:#2f6bff"><i class="fas fa-comment-dots"></i></span><span class="app-name">Contact</span></a>
               </div>
@@ -3586,6 +3624,101 @@
   window.TD.dino = openPop; window.TD.dinoClose = closePop;
   window.TD.dinoDbg = function () { return inline ? inline.dbg() : null; };
   window.TD.dinoPopDbg = function () { return pop ? pop.dbg() : null; };
+  })();
+  </script>
+
+  <script>
+  /* ───────── in-phone apps: tap an app icon -> it opens inside the same phone, not a new tab ───────── */
+  (function () {
+    var U = 'tamiie56', GH = 'https://github.com/' + U, reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var APPS = {
+      mm: { n: 'MemoryMiles', sub: 'Mobile App · Flutter', a: '#06b6d4', b: '#0e7490', img: 'images/memorymiles.png', d: 'A Flutter Android travel diary application for capturing and organizing journey memories.', t: ['Flutter', 'Dart', 'Android'], repo: 'memory_miles_flutter' },
+      mb: { n: 'MangaBD', sub: 'Mobile App · Flutter', a: '#22c55e', b: '#15803d', img: 'images/mangabd.png', d: 'A manga browsing app built for Bangladeshi readers. Browse, search, and read manga with a clean and smooth mobile experience.', t: ['Flutter', 'Dart', 'REST API'], repo: 'mangabd' },
+      'in': { n: 'InfiniNotes', sub: 'Mobile App · Flutter + Node.js', a: '#3b82f6', b: '#1d4ed8', img: 'images/infininotes.png', d: 'A Google Keep-like notes app built with Flutter and Node.js. Create, organize, and manage notes with a custom REST API.', t: ['Flutter', 'Dart', 'Node.js', 'REST API'], repo: 'infininotes' },
+      pf: { n: 'Portfolio', sub: 'Web · HTML, CSS, JS', a: '#2f6bff', b: '#1d4ed8', img: 'images/tamim.jpg', d: 'This very website: responsive, with dark/light theme, mobile menu and smooth scroll animations.', t: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages'], repo: 'portfolio', noapk: 1 },
+      gh: { n: 'GitHub', sub: '@' + U, a: '#30363d', b: '#0b1220', ic: 'fab fa-github', icbg: '#0b1220', gh: 1, url: GH, cta: 'Open on GitHub' },
+      li: { n: 'LinkedIn', sub: 'Tamim Chad Likhon', a: '#0a66c2', b: '#084a8c', ic: 'fab fa-linkedin-in', icbg: '#0a66c2', d: 'Software Engineer at Reganto IT Solution. Flutter and mobile app developer from Dhaka, Bangladesh.', url: 'https://www.linkedin.com/in/tamim-chad-likhon-206709389/', cta: 'Open LinkedIn' },
+      yt: { n: 'YouTube', sub: '@tamim4428', a: '#ff0000', b: '#9d0208', ic: 'fab fa-youtube', icbg: '#ff0000', d: 'My content creation channel. Come say hi and watch what I make.', url: 'https://youtube.com/@tamim4428', cta: 'Open YouTube' },
+      fb: { n: 'Facebook', sub: 'likhon.hassan.319', a: '#1877f2', b: '#0e4aa8', ic: 'fab fa-facebook-f', icbg: '#1877f2', d: 'Find me on Facebook for personal updates and to get in touch.', url: 'https://www.facebook.com/likhon.hassan.319/', cta: 'Open Facebook' },
+      ig: { n: 'Instagram', sub: '@tamimkhan2455', a: '#d62976', b: '#4f5bd5', ic: 'fab fa-instagram', icbg: 'linear-gradient(45deg,#feda75,#fa7e1e 30%,#d62976 60%,#962fbf 85%,#4f5bd5)', d: 'Photos and moments, follow along on Instagram.', url: 'https://www.instagram.com/tamimkhan2455/', cta: 'Open Instagram' },
+      wa: { n: 'WhatsApp', sub: '+880 1791-136081', a: '#25d366', b: '#128c4a', ic: 'fab fa-whatsapp', icbg: '#25d366', d: 'The fastest way to reach me. Send a message and I will get back to you.', url: 'https://wa.me/8801791136081', cta: 'Chat on WhatsApp' },
+      rg: { n: 'Reganto IT Solution', sub: 'Software Engineer · since Oct 2026', a: '#2f6bff', b: '#1b3fb8', ic: 'fas fa-briefcase', icbg: '#2f6bff', d: 'I work here as a Software Engineer, building Flutter apps. Office: Grand Building 17, Block C, Rupayan City, Uttara, Dhaka.', t: ['Flutter', 'Mobile', 'Uttara, Dhaka'], url: 'https://regantoitsolution.com/', cta: 'Visit website' }
+    };
+    function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+    function ago(iso) { var d = Math.floor((Date.now() - new Date(iso)) / 864e5); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d < 30 ? d + ' days ago' : d < 365 ? Math.floor(d / 30) + ' mo ago' : Math.floor(d / 365) + ' yr ago'; }
+    function ext(href, icon, label, ghost) { var a = el('a', 'pa-btn' + (ghost ? ' ghost' : '')); a.href = href; a.target = '_blank'; a.rel = 'noopener'; var i = el('i', icon); a.appendChild(i); a.appendChild(document.createTextNode(label)); return a; }
+    function stat(v, l) { var d = el('div'); d.appendChild(el('b', null, v)); d.appendChild(el('small', null, l)); return d; }
+    var cache = {};
+    function getJSON(u) { return cache[u] || (cache[u] = fetch(u).then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); })); }
+
+    function hero(c) {
+      var h = el('div', 'pa-hero'), ic = el('div', 'pa-ic');
+      if (c.img) { var im = el('img'); im.src = c.img; im.alt = ''; ic.appendChild(im); } else { ic.style.background = c.icbg; ic.appendChild(el('i', c.ic)); }
+      var t = el('div'); t.appendChild(el('div', 'pa-name', c.n)); t.appendChild(el('div', 'pa-sub', c.sub));
+      h.appendChild(ic); h.appendChild(t); return h;
+    }
+    function chips(list) { var w = el('div', 'pa-chips'); list.forEach(function (x) { w.appendChild(el('span', null, x)); }); return w; }
+
+    function build(key, body) {
+      var c = APPS[key]; body.appendChild(hero(c));
+      if (c.gh) {
+        var box = el('div'); body.appendChild(box); box.appendChild(el('p', 'pa-note', 'Loading live stats…'));
+        Promise.all([getJSON('https://api.github.com/users/' + U), getJSON('https://api.github.com/users/' + U + '/repos?per_page=100&sort=pushed')]).then(function (d) {
+          box.innerHTML = '';
+          if (d[0].bio) box.appendChild(el('p', 'pa-d', d[0].bio));
+          var s = el('div', 'pa-stats'); s.appendChild(stat(d[0].public_repos, 'repos')); s.appendChild(stat(d[0].followers, 'followers')); s.appendChild(stat(d[0].following, 'following')); box.appendChild(s);
+          box.appendChild(el('div', 'pa-sec', 'Recently updated'));
+          d[1].slice().sort(function (x, y) { return new Date(y.pushed_at) - new Date(x.pushed_at); }).slice(0, 5).forEach(function (r) {
+            var row = el('div', 'pa-row', r.name); row.appendChild(el('span', null, r.language || ago(r.pushed_at))); box.appendChild(row);
+          });
+        }).catch(function () { box.innerHTML = ''; box.appendChild(el('p', 'pa-note', 'Live stats are unavailable right now.')); });
+      } else {
+        body.appendChild(el('p', 'pa-d', c.d));
+        if (c.t) body.appendChild(chips(c.t));
+      }
+      if (c.repo) {
+        var rs = el('div'); body.appendChild(rs);
+        getJSON('https://api.github.com/repos/' + U + '/' + c.repo).then(function (r) {
+          var s = el('div', 'pa-stats'); s.appendChild(stat(r.stargazers_count, 'stars')); s.appendChild(stat(r.forks_count, 'forks')); s.appendChild(stat(ago(r.pushed_at), 'updated')); rs.appendChild(s);
+        }).catch(function () {});
+        if (!c.noapk) {
+          var ap = el('button', 'pa-btn first'); ap.type = 'button'; ap.appendChild(el('i', 'fas fa-download')); ap.appendChild(document.createTextNode('Get APK'));
+          ap.addEventListener('click', function () { var a = document.querySelector('.pc-apk[data-repo="' + c.repo + '"]'); if (a) a.click(); });
+          body.appendChild(ap);
+        }
+        body.appendChild(ext(GH + '/' + c.repo, 'fab fa-github', 'View code on GitHub', !c.noapk));
+      } else {
+        var b = ext(c.url, c.ic, c.cta); b.classList.add('first'); body.appendChild(b);
+      }
+    }
+
+    var openApp = null;
+    function close() {
+      if (!openApp) return; var o = openApp; openApp = null; o.el.classList.remove('on');
+      if (o.from && o.from.focus) try { o.from.focus({ preventScroll: true }); } catch (e) {}
+    }
+    function open(screen, key, from) {
+      if (openApp) close();
+      var c = APPS[key], ov = screen.querySelector('.ph-app'), sr = screen.getBoundingClientRect(), fr = from.getBoundingClientRect();
+      if (!ov) {
+        ov = el('div', 'ph-app'); ov.setAttribute('role', 'dialog');
+        ov.innerHTML = '<div class="pa-head"><div class="pa-st"><span class="ph-clock"></span><span class="ph-icons"><i class="fas fa-wifi"></i><i class="fas fa-signal"></i><i class="fas fa-battery-full"></i></span></div><div class="pa-nav"><button type="button" class="pa-back" aria-label="Back to home screen"><i class="fas fa-chevron-left"></i></button><span class="pa-title"></span></div></div><div class="pa-body"></div><button type="button" class="pa-home" aria-label="Go to home screen"></button>';
+        ov.querySelector('.pa-back').addEventListener('click', close); ov.querySelector('.pa-home').addEventListener('click', close);
+        screen.appendChild(ov);
+      }
+      var clk = screen.querySelector('.ph-clock, #phTime'); ov.querySelector('.ph-clock').textContent = clk ? clk.textContent : '';
+      ov.style.setProperty('--a', c.a); ov.style.setProperty('--b', c.b);
+      ov.style.setProperty('--ox', (fr.left + fr.width / 2 - sr.left) + 'px'); ov.style.setProperty('--oy', (fr.top + fr.height / 2 - sr.top) + 'px');
+      ov.setAttribute('aria-label', c.n); ov.querySelector('.pa-title').textContent = c.n;
+      var body = ov.querySelector('.pa-body'); body.innerHTML = ''; body.scrollTop = 0; build(key, body);
+      void ov.offsetWidth; ov.classList.add('on'); openApp = { el: ov, from: from };
+      setTimeout(function () { var b = ov.querySelector('.pa-back'); if (b && openApp && openApp.el === ov) try { b.focus({ preventScroll: true }); } catch (e) {} }, reduce ? 0 : 360);
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('.phone [data-app]'); if (!a || !APPS[a.getAttribute('data-app')]) return;
+      e.preventDefault(); open(a.closest('.ph-screen'), a.getAttribute('data-app'), a);
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && openApp) close(); });
   })();
   </script>
 </body>
