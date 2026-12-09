@@ -570,26 +570,40 @@
     .ph-app a { color: inherit; text-decoration: none; }
     .ph-app h4, .ph-app p { margin: 0; }
     .ph-app .pa-st { position: absolute; top: 0; left: 0; right: 0; z-index: 4; height: 34px; padding: 14px 20px 0; display: flex; justify-content: space-between; font-size: .72rem; font-weight: 600; pointer-events: none; }
-    .ph-app .pa-view { position: absolute; inset: 0; padding-top: 34px; display: flex; flex-direction: column; }
+    .ph-app .pa-view { position: absolute; inset: 0 0 28px 0; padding-top: 34px; display: flex; flex-direction: column; }
     .ph-app .pa-scroll { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
     .ph-app .pa-scroll::-webkit-scrollbar { display: none; }
-    .ph-app .pa-home { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; height: 28px; border: 0; background: transparent; cursor: pointer; z-index: 7; }
-    .ph-app .pa-home::after { content: ""; position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); width: 100px; height: 5px; border-radius: 4px; background: var(--fg,#111); opacity: .85; animation: paPulse 1.4s ease-in-out 3; }
-    @keyframes paPulse { 50% { transform: translateX(-50%) scaleX(1.25); opacity: 1; } }
-    .ph-app .pa-hint { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); z-index: 7; padding: .35rem .75rem; border-radius: 999px; background: rgba(20,20,25,.88); color: #fff; font-size: .6rem; font-weight: 600; white-space: nowrap; pointer-events: none; opacity: 0; }
-    .ph-app.ready .pa-hint { animation: paHint 3.4s ease .3s both; }
-    @keyframes paHint { 0%,85% { opacity: 1; } 100% { opacity: 0; } }
-    .android .ph-app .pa-home::after { width: 90px; }
-    .ph-app .pa-splash { position: absolute; inset: 0; z-index: 8; display: flex; align-items: center; justify-content: center; background: var(--brand,#2f6bff); transition: opacity .3s ease, visibility 0s linear .3s; }
+    .ph-app .pa-splash { position: absolute; inset: 0; z-index: 12; display: flex; align-items: center; justify-content: center; background: var(--brand,#2f6bff); transition: opacity .3s ease, visibility 0s linear .3s; }
     .ph-app .pa-splash i { font-size: 3rem; color: #fff; }
     .ph-app .pa-splash img { width: 64px; height: 64px; border-radius: 16px; object-fit: cover; }
     .ph-app.ready .pa-splash { opacity: 0; visibility: hidden; }
     .ph-app .pa-btnrow { display: flex; gap: 6px; }
-    .ph-app .pa-bar { flex: none; display: flex; justify-content: space-around; align-items: center; padding: 9px 4px 20px; border-top: 1px solid var(--line); background: var(--bg); font-size: .9rem; color: var(--mut); }
+    .ph-app .pa-bar { flex: none; display: flex; justify-content: space-around; align-items: center; padding: 9px 4px 8px; border-top: 1px solid var(--line); background: var(--bg); font-size: .9rem; color: var(--mut); }
     .ph-app .pa-bar .on { color: var(--fg); }
     .ph-app .pa-top { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 6px 12px 8px; }
     .ph-app .pa-top .r { display: flex; gap: 12px; font-size: .85rem; }
 
+
+    /* Android-style navigation bar: Back / Home / Recents */
+    .ph-app .pa-nav3 { position: absolute; left: 0; right: 0; bottom: 0; height: 28px; z-index: 10; display: flex; justify-content: space-around; align-items: center; padding: 0 18px; background: var(--nav, var(--bg)); border-top: 1px solid var(--line); }
+    .ph-app .pa-nav3 button { position: relative; width: 52px; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+    .ph-app .pa-nav3 button:hover::before, .ph-app .pa-nav3 button:focus-visible::before { content: ""; position: absolute; left: 50%; top: 50%; width: 30px; height: 20px; transform: translate(-50%,-50%); border-radius: 999px; background: var(--fg); opacity: .12; }
+    .ph-app .pa-nav3 button::after { content: ""; position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); box-sizing: border-box; }
+    .ph-app .nb-back::after { border-style: solid; border-width: 6px 9px 6px 0; border-color: transparent var(--fg) transparent transparent; }
+    .ph-app .nb-home::after { width: 12px; height: 12px; border: 2px solid var(--fg); border-radius: 50%; }
+    .ph-app .nb-rec::after { width: 11px; height: 11px; border: 2px solid var(--fg); border-radius: 3px; }
+    .ph-app .pa-rec { position: absolute; inset: 0 0 28px 0; z-index: 8; display: none; flex-direction: column; padding-top: 38px; background: rgba(16,18,26,.97); color: #fff; }
+    .ph-app .pa-rec.on { display: flex; }
+    .ph-app .pa-rec-list { flex: 1; min-height: 0; display: flex; gap: 12px; align-items: center; overflow-x: auto; padding: 6px 52px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .ph-app .pa-rec-list::-webkit-scrollbar { display: none; }
+    .ph-app .pa-rc { flex: none; width: 124px; scroll-snap-align: center; cursor: pointer; }
+    .ph-app .pa-rc-h { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-size: .62rem; font-weight: 600; }
+    .ph-app .pa-rc-h span { width: 18px; height: 18px; border-radius: 5px; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: .6rem; flex: none; background: var(--c); }
+    .ph-app .pa-rc-h img { width: 100%; height: 100%; object-fit: cover; }
+    .ph-app .pa-rc-p { height: 210px; border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 2.4rem; background: linear-gradient(165deg, var(--c), #000 150%); box-shadow: 0 8px 20px rgba(0,0,0,.45); }
+    .ph-app .pa-rc-p img { width: 64px; height: 64px; border-radius: 16px; object-fit: cover; }
+    .ph-app .pa-rec-empty { margin: auto; font-size: .7rem; color: #aab; }
+    .ph-app .pa-rec-clear { align-self: center; margin: 4px 0 12px; padding: .4rem .95rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; font-size: .62rem; font-weight: 600; cursor: pointer; }
     /* YouTube */
     .app-yt { --bg:#0f0f0f; --fg:#fff; --mut:#aaa; --line:#272727; --brand:#ff0000; }
     .yt-logo { display: flex; align-items: center; gap: 4px; font-size: .8rem; letter-spacing: -.04em; } .yt-logo i { color: #ff0000; font-size: 1.2rem; }
@@ -671,7 +685,7 @@
     .wa-day { align-self: center; font-size: .54rem; background: #fff; padding: .18rem .55rem; border-radius: 6px; color: var(--mut); }
     .wa-m { max-width: 82%; padding: .4rem .55rem .25rem; border-radius: 8px; font-size: .64rem; line-height: 1.4; background: #fff; align-self: flex-start; box-shadow: 0 1px 1px rgba(0,0,0,.12); } .wa-m.me { background: #d9fdd3; align-self: flex-end; }
     .wa-m time { display: block; text-align: right; font-size: .5rem; color: var(--mut); margin-top: 1px; }
-    .wa-in { flex: none; display: flex; gap: 6px; padding: 7px 8px 20px; background: #efeae2; }
+    .wa-in { flex: none; display: flex; gap: 6px; padding: 7px 8px 8px; background: #efeae2; }
     .wa-in input { flex: 1; min-width: 0; border: 0; outline: 0; border-radius: 999px; padding: .5rem .8rem; font-size: .66rem; background: #fff; color: #111b21; font-family: inherit; }
     .wa-in button { width: 32px; height: 32px; border-radius: 50%; border: 0; background: #008069; color: #fff; cursor: pointer; font-size: .75rem; flex: none; }
 
@@ -3817,22 +3831,39 @@
 
     function el(tag, cls) { var n = document.createElement(tag); if (cls) n.className = cls; return n; }
     var openApp = null;
-    function close() { if (!openApp) return; var o = openApp; openApp = null; o.el.classList.remove('on', 'ready'); if (o.from && o.from.focus) try { o.from.focus({ preventScroll: true }); } catch (e) {} }
+    var RECENTS = new WeakMap();
+    var NAMES = { yt: 'YouTube', fb: 'Facebook', li: 'LinkedIn', ig: 'Instagram', wa: 'WhatsApp', gh: 'GitHub', rg: 'Reganto IT', mm: 'MemoryMiles', mb: 'MangaBD', 'in': 'InfiniNotes', pf: 'Portfolio' };
+    var IMGS = { mm: 'images/memorymiles.png', mb: 'images/mangabd.png', 'in': 'images/infininotes.png', pf: 'images/tamim.jpg' };
+    var COLS = { yt: '#ff0000', fb: '#1877f2', li: '#0a66c2', ig: '#d62976', wa: '#25d366', gh: '#30363d', rg: '#2f6bff', mm: '#06b6d4', mb: '#22c55e', 'in': '#3b82f6', pf: '#2f6bff' };
+    var GLY = { yt: 'fab fa-youtube', fb: 'fab fa-facebook-f', li: 'fab fa-linkedin-in', ig: 'fab fa-instagram', wa: 'fab fa-whatsapp', gh: 'fab fa-github', rg: 'fas fa-briefcase' };
+    function showRecents(screen, ov) {
+      var rc = ov.querySelector('.pa-rec'), lst = RECENTS.get(screen) || [];
+      var icon = function (k) { return IMGS[k] ? '<img src="' + IMGS[k] + '" alt="">' : '<i class="' + GLY[k] + '"></i>'; };
+      rc.innerHTML = lst.length ? '<div class="pa-rec-list">' + lst.map(function (k) { return '<div class="pa-rc" data-rec="' + k + '" style="--c:' + COLS[k] + '"><div class="pa-rc-h"><span>' + icon(k) + '</span>' + NAMES[k] + '</div><div class="pa-rc-p">' + icon(k) + '</div></div>'; }).join('') + '</div><button type="button" class="pa-rec-clear" data-clear>Close all</button>' : '<div class="pa-rec-empty">No recent apps</div>';
+      rc.classList.add('on');
+    }
+    function close() { if (!openApp) return; var o = openApp; openApp = null; o.el.classList.remove('on', 'ready'); var rcc = o.el.querySelector('.pa-rec'); if (rcc) rcc.classList.remove('on'); if (o.from && o.from.focus) try { o.from.focus({ preventScroll: true }); } catch (e) {} }
     function open(screen, key, from) {
       if (openApp) close();
       var v = REPOS[key] ? repoView(key) : V[key]; if (!v) return;
       var ov = screen.querySelector('.ph-app'), sr = screen.getBoundingClientRect(), fr = from.getBoundingClientRect();
       if (!ov) { ov = el('div', 'ph-app'); ov.setAttribute('role', 'dialog'); screen.appendChild(ov);
-        ov.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) close(); });
+        ov.addEventListener('click', function (e) {
+          var t = e.target.closest('[data-close],[data-nav],[data-rec],[data-clear]'); if (!t) return;
+          var rc = ov.querySelector('.pa-rec');
+          if (t.hasAttribute('data-close')) close();
+          else if (t.getAttribute('data-nav') === 'home') close();
+          else if (t.getAttribute('data-nav') === 'back') { if (rc.classList.contains('on')) rc.classList.remove('on'); else close(); }
+          else if (t.getAttribute('data-nav') === 'rec') { if (rc.classList.contains('on')) rc.classList.remove('on'); else showRecents(screen, ov); }
+          else if (t.hasAttribute('data-rec')) { var k = t.getAttribute('data-rec'); open(screen, k, screen.querySelector('[data-app="' + k + '"]') || ov); }
+          else if (t.hasAttribute('data-clear')) { RECENTS.set(screen, []); close(); }
+        });
       }
       var clk = screen.querySelector('#phTime, .and-status .ph-clock'), ct = clk ? clk.textContent : '';
       ov.className = 'ph-app app-' + (REPOS[key] ? 'repo' : key);
       ov.setAttribute('aria-label', key); ov.style.setProperty('--brand', v.brand);
-      ov.innerHTML = ST + '<div class="pa-view">' + v.html() + '</div><button type="button" class="pa-home" aria-label="Go to home screen"></button><div class="pa-hint">Tap the bar or swipe up to go home</div><div class="pa-splash"><i class="' + v.logo + '"></i></div>';
-      var hb = ov.querySelector('.pa-home'), y0 = null;
-      hb.addEventListener('click', close);
-      hb.addEventListener('pointerdown', function (e) { y0 = e.clientY; try { hb.setPointerCapture(e.pointerId); } catch (x) {} });
-      hb.addEventListener('pointerup', function (e) { if (y0 != null && y0 - e.clientY > 18) close(); y0 = null; });
+      ov.innerHTML = ST + '<div class="pa-view">' + v.html() + '</div><div class="pa-rec"></div><div class="pa-nav3"><button type="button" class="nb-back" data-nav="back" aria-label="Back"></button><button type="button" class="nb-home" data-nav="home" aria-label="Home"></button><button type="button" class="nb-rec" data-nav="rec" aria-label="Recent apps"></button></div><div class="pa-splash"><i class="' + v.logo + '"></i></div>';
+      var lst = RECENTS.get(screen) || []; RECENTS.set(screen, lst); var ix = lst.indexOf(key); if (ix > -1) lst.splice(ix, 1); lst.unshift(key);
       ov.querySelector('.ph-clock').textContent = ct;
       ov.style.setProperty('--ox', (fr.left + fr.width / 2 - sr.left) + 'px'); ov.style.setProperty('--oy', (fr.top + fr.height / 2 - sr.top) + 'px');
       if (v.after) v.after(ov);
