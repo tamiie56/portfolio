@@ -573,9 +573,13 @@
     .ph-app .pa-view { position: absolute; inset: 0; padding-top: 34px; display: flex; flex-direction: column; }
     .ph-app .pa-scroll { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
     .ph-app .pa-scroll::-webkit-scrollbar { display: none; }
-    .ph-app .pa-home { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 120px; height: 18px; border: 0; background: transparent; cursor: pointer; z-index: 7; }
-    .ph-app .pa-home::after { content: ""; position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); width: 88px; height: 4px; border-radius: 4px; background: var(--fg,#111); opacity: .75; }
-    .android .ph-app .pa-home::after { width: 78px; }
+    .ph-app .pa-home { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; height: 28px; border: 0; background: transparent; cursor: pointer; z-index: 7; }
+    .ph-app .pa-home::after { content: ""; position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); width: 100px; height: 5px; border-radius: 4px; background: var(--fg,#111); opacity: .85; animation: paPulse 1.4s ease-in-out 3; }
+    @keyframes paPulse { 50% { transform: translateX(-50%) scaleX(1.25); opacity: 1; } }
+    .ph-app .pa-hint { position: absolute; left: 50%; bottom: 30px; transform: translateX(-50%); z-index: 7; padding: .35rem .75rem; border-radius: 999px; background: rgba(20,20,25,.88); color: #fff; font-size: .6rem; font-weight: 600; white-space: nowrap; pointer-events: none; opacity: 0; }
+    .ph-app.ready .pa-hint { animation: paHint 3.4s ease .3s both; }
+    @keyframes paHint { 0%,85% { opacity: 1; } 100% { opacity: 0; } }
+    .android .ph-app .pa-home::after { width: 90px; }
     .ph-app .pa-splash { position: absolute; inset: 0; z-index: 8; display: flex; align-items: center; justify-content: center; background: var(--brand,#2f6bff); transition: opacity .3s ease, visibility 0s linear .3s; }
     .ph-app .pa-splash i { font-size: 3rem; color: #fff; }
     .ph-app .pa-splash img { width: 64px; height: 64px; border-radius: 16px; object-fit: cover; }
@@ -3824,8 +3828,11 @@
       var clk = screen.querySelector('#phTime, .and-status .ph-clock'), ct = clk ? clk.textContent : '';
       ov.className = 'ph-app app-' + (REPOS[key] ? 'repo' : key);
       ov.setAttribute('aria-label', key); ov.style.setProperty('--brand', v.brand);
-      ov.innerHTML = ST + '<div class="pa-view">' + v.html() + '</div><button type="button" class="pa-home" aria-label="Go to home screen"></button><div class="pa-splash"><i class="' + v.logo + '"></i></div>';
-      ov.querySelector('.pa-home').addEventListener('click', close);
+      ov.innerHTML = ST + '<div class="pa-view">' + v.html() + '</div><button type="button" class="pa-home" aria-label="Go to home screen"></button><div class="pa-hint">Tap the bar or swipe up to go home</div><div class="pa-splash"><i class="' + v.logo + '"></i></div>';
+      var hb = ov.querySelector('.pa-home'), y0 = null;
+      hb.addEventListener('click', close);
+      hb.addEventListener('pointerdown', function (e) { y0 = e.clientY; try { hb.setPointerCapture(e.pointerId); } catch (x) {} });
+      hb.addEventListener('pointerup', function (e) { if (y0 != null && y0 - e.clientY > 18) close(); y0 = null; });
       ov.querySelector('.ph-clock').textContent = ct;
       ov.style.setProperty('--ox', (fr.left + fr.width / 2 - sr.left) + 'px'); ov.style.setProperty('--oy', (fr.top + fr.height / 2 - sr.top) + 'px');
       if (v.after) v.after(ov);
@@ -3835,6 +3842,7 @@
     /* icons never navigate: stash the real link, drop href/target so a new tab can never open from the home screen */
     document.querySelectorAll('.phone [data-app]').forEach(function (n) { n.setAttribute('data-url', n.getAttribute('href')); n.setAttribute('href', '#'); n.removeAttribute('target'); n.setAttribute('role', 'button'); });
     document.addEventListener('click', function (e) {
+      if (openApp && !(e.target.closest && e.target.closest('.ph-app'))) { var o = e.target.closest && e.target.closest('.phone [data-app]'); if (!o) close(); }
       var t = e.target.closest && e.target.closest('.phone [data-app]'); if (!t) return;
       e.preventDefault(); e.stopPropagation(); open(t.closest('.ph-screen'), t.getAttribute('data-app'), t);
     }, true);
