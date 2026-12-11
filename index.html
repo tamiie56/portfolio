@@ -1749,7 +1749,7 @@
 
     <div class="hero-stats">
       <div class="stat"><div class="stat-num">2+</div><div class="stat-label">Years coding</div></div>
-      <div class="stat"><div class="stat-num">7</div><div class="stat-label">Projects built</div></div>
+      <div class="stat"><div class="stat-num">8</div><div class="stat-label">Projects built</div></div>
       <div class="stat"><div class="stat-num">2026</div><div class="stat-label">Graduated</div></div>
     </div>
   </section>
@@ -1968,6 +1968,23 @@
           <div class="pc-actions">
             <a href="https://github.com/tamiie56/burger-lab" target="_blank" rel="noopener" class="project-link-btn pc-btn"><i class="fab fa-github"></i> Code</a>
             <a href="https://burger-lab-pi.vercel.app" target="_blank" rel="noopener" class="project-link-btn pc-btn pc-live">Live demo <span>↗</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card reveal" style="--a:#ec4899;--b:#be185d">
+        <div class="pc-cover"><span class="pc-type">Web App</span></div>
+        <div class="pc-body">
+          <div class="project-icon"><img src="images/talim.png" alt="Talim logo"/></div>
+          <div class="project-name">Talim</div>
+          <div class="project-desc">A learning platform for students, parents and teachers with a Bangla interface. Teachers create courses, schedule live classes with attendance, set homework and share notes. Parents track each child's attendance and homework.</div>
+          <div class="project-techs">
+            <span class="tech-tag">React</span>
+            <span class="tech-tag">Vite</span>
+            <span class="tech-tag">Node.js</span>
+            <span class="tech-tag">Neon Postgres</span>
+          </div>
+          <div class="pc-actions">
+            <a href="https://github.com/tamiie56/talim-demo" target="_blank" rel="noopener" class="project-link-btn pc-btn"><i class="fab fa-github"></i> Code</a>
           </div>
         </div>
       </div>
@@ -2797,7 +2814,7 @@
     /* ───────── project case studies ───────── */
     /* Add real screenshots later: put images in images/shots/ and list them here, e.g.
        memorymiles: ['images/shots/memorymiles-1.png', 'images/shots/memorymiles-2.png'] */
-    var SHOTS = { memorymiles: [], mangabd: [], infininotes: [], bfcbestfriedchicken: [], starkabab: [], burgerlabbd: [], personalportfolio: [] };
+    var SHOTS = { memorymiles: [], mangabd: [], infininotes: [], bfcbestfriedchicken: [], starkabab: [], burgerlabbd: [], talim: [], personalportfolio: [] };
     var ov = $('csOverlay'), slides = $('csSlides'), dots = $('csDots'), lastF = null, count = 0;
     function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
     function slide(cls) { var d = el('div', 'cs-slide' + (cls ? ' ' + cls : '')); slides.appendChild(d); return d; }
@@ -2951,7 +2968,7 @@
       'Tamim Chad Likhon Dhaka-r ekjon Software Engineer, Reganto IT Solution-e kaj kore. Flutter & Dart diye clean, fast cross-platform mobile app banay, ar Android + iOS dui-tei full capable hote chay. CSE graduate (September 2026).',
       { links: [G('about')], chips: ['skills', 'projects', 'work', 'contact'] });
     I('work', ['job^3', 'role^3', 'work^2', 'working^2', 'company^3', 'reganto^5', 'office^3', 'designation^3', 'position^3', 'profession^3', 'occupation^3', 'employer^3', 'workplace^3', 'experience^4', 'career^3', 'years^2', 'kaj^1', 'kaj kore^3', 'kaj korse^3', 'kaj koren^3', 'ki kore^3', 'kothay kaj^4', 'অভিজ্ঞতা^4', 'চাকরি^3', 'কাজ^2', 'anubhab^3', 'obhiggota^3', 'onubhob^3', 'current^2', 'where does he work^5', 'where do you work^5', 'bochhor^2', 'bochor^2', 'coding kore^3', 'coding korche^3', 'how long^2', 'since when^3'],
-      'Tamim is a Software Engineer at Reganto IT Solution — October 1, 2026 to present (current role).\nOffice: Grand Building 17, Block C, Rupayan City, Fulbaria Rd, Uttara, Dhaka 1230.\nHe has 2+ years of coding experience and has built 7 projects.',
+      'Tamim is a Software Engineer at Reganto IT Solution — October 1, 2026 to present (current role).\nOffice: Grand Building 17, Block C, Rupayan City, Fulbaria Rd, Uttara, Dhaka 1230.\nHe has 2+ years of coding experience and has built 8 projects.',
       'Tamim ekhon Reganto IT Solution-e Software Engineer hishebe kaj korche (1 October 2026 theke, current).\nOffice: Grand Building 17, Block C, Rupayan City, Fulbaria Rd, Uttara, Dhaka 1230.\nCoding experience 2+ bochhor, ar ekhon porjonto 4 ta project banano hoyeche.',
       { links: [LK.reg, G('experience')], chips: ['projects', 'skills', 'hire'] });
     I('skills', ['skills^4', 'skill^4', 'tech stack^4', 'stack^3', 'technology^3', 'technologies^3', 'tech^3', 'tools^2', 'languages^1', 'দক্ষতা^4', 'স্কিল^4', 'dokkho^3', 'dokkhota^4', 'ki ki jane^4', 'ki jane^3', 'ki jano^2', 'expertise^3', 'proficient^3', 'good at^3', 'framework^2', 'work with^4', 'works with^4', 'shikhse^2'],
@@ -2996,8 +3013,8 @@
       { sub: 'skills', links: [LK.email, LK.wa], chips: ['skills', 'projects'] });
 
     I('projects', ['projects^4', 'project^4', 'apps^3', 'app^2', 'application^2', 'applications^2', 'built^2', 'build^1', 'showcase^2', 'প্রজেক্ট^4', 'প্রজেক্টস^4', 'প্রোজেক্ট^4', 'প্রকল্প^4', 'prokolpo^4', 'work^1', 'case study^3', 'case studies^3', 'banaise^2', 'banaiche^2', 'banano^2'],
-      '7 projects so far:\n• MemoryMiles — Flutter Android travel diary for journey memories\n• MangaBD — manga reader for Bangladeshi readers (Flutter, Dart, REST API)\n• InfiniNotes — Google Keep-like notes app (Flutter + Node.js REST API)\n• BFC (Best Fried Chicken) — React + TypeScript restaurant site\n• Star Kabab — restaurant site with orders, reservations & admin panel (React, Vite, Node.js)\n• Burger Lab BD — burger shop site with WhatsApp checkout (React, Vite, Neon)\n• Personal Portfolio — this site (HTML, CSS, JS)\nOpen any project card for its case study.',
-      '7 ta project ekhon porjonto:\n• MemoryMiles — Flutter Android travel diary (journey memory rakhar jonno)\n• MangaBD — Bangladeshi reader-der jonno manga app (Flutter, Dart, REST API)\n• InfiniNotes — Google Keep-er moto notes app (Flutter + Node.js REST API)\n• BFC (Best Fried Chicken) — React + TypeScript restaurant site\n• Star Kabab — orders, reservation ar admin panel shoho restaurant site (React, Vite, Node.js)\n• Burger Lab BD — WhatsApp checkout shoho burger shop site (React, Vite, Neon)\n• Personal Portfolio — ei site (HTML, CSS, JS)\nProject card-e click korle case study dekhte parbe.',
+      '8 projects so far:\n• MemoryMiles — Flutter Android travel diary for journey memories\n• MangaBD — manga reader for Bangladeshi readers (Flutter, Dart, REST API)\n• InfiniNotes — Google Keep-like notes app (Flutter + Node.js REST API)\n• BFC (Best Fried Chicken) — React + TypeScript restaurant site\n• Star Kabab — restaurant site with orders, reservations & admin panel (React, Vite, Node.js)\n• Burger Lab BD — burger shop site with WhatsApp checkout (React, Vite, Neon)\n• Talim — learning platform for students, parents & teachers (React, Vite, Node.js, Neon)\n• Personal Portfolio — this site (HTML, CSS, JS)\nOpen any project card for its case study.',
+      '8 ta project ekhon porjonto:\n• MemoryMiles — Flutter Android travel diary (journey memory rakhar jonno)\n• MangaBD — Bangladeshi reader-der jonno manga app (Flutter, Dart, REST API)\n• InfiniNotes — Google Keep-er moto notes app (Flutter + Node.js REST API)\n• BFC (Best Fried Chicken) — React + TypeScript restaurant site\n• Star Kabab — orders, reservation ar admin panel shoho restaurant site (React, Vite, Node.js)\n• Burger Lab BD — WhatsApp checkout shoho burger shop site (React, Vite, Neon)\n• Talim — students, parents & teachers-er learning platform (React, Vite, Node.js, Neon)\n• Personal Portfolio — ei site (HTML, CSS, JS)\nProject card-e click korle case study dekhte parbe.',
       { links: [G('projects'), LK.gh], chips: ['memorymiles', 'mangabd', 'infininotes', 'bfc', 'starkabab', 'burgerlab'] });
     I('memorymiles', ['memorymiles^5', 'memory miles^5', 'travel^3', 'diary^3', 'journey^2', 'trip^2'],
       'MemoryMiles is a Flutter Android travel diary app for capturing and organizing journey memories.\nStack: Flutter, Dart, Android.',
@@ -3054,7 +3071,7 @@
       'Ha — Tamim professional opportunity, collaboration ar Flutter & mobile development niye kotha bolte open. Freelance-er bepare site-e kichu nai, tai directly jiggesh koro. Se 24 ghontar moddhe reply dey.',
       { links: [LK.email, LK.wa, LK.cv], chips: ['projects', 'skills', 'work'] });
     I('recommend', ['should i hire^5', 'good developer^4', 'is he good^4', 'worth^3', 'recommend^3', 'talented^3', 'ki valo^3', 'valo developer^4', 'bhalo developer^4', 'kemon developer^4'],
-      "I'll stay factual: 2+ years of coding, 7 projects built, Flutter & Dart as his primary stack, and he's currently working as a Software Engineer at Reganto IT Solution. Check the project case studies and decide for yourself — or just talk to him.",
+      "I'll stay factual: 2+ years of coding, 8 projects built, Flutter & Dart as his primary stack, and he's currently working as a Software Engineer at Reganto IT Solution. Check the project case studies and decide for yourself — or just talk to him.",
       'Ami fact-i boli: 2+ bochhor coding, 4 ta project, Flutter & Dart primary stack, ar ekhon Reganto IT Solution-e Software Engineer. Project case study-gulo dekhe nijei decide koro — ba directly kotha bolo.',
       { links: [G('projects'), LK.email], chips: ['projects', 'skills', 'hire'] });
     I('location', ['location^4', 'কোথায়^3', 'কোথায় থাকে^5', 'where^2', 'kothay^3', 'kothai^3', 'city^3', 'country^3', 'based^3', 'live^2', 'thake^2', 'thaken^2', 'address^3', 'time^3', 'somoy^3', 'koyta baje^5', 'baje^3', 'timezone^4', 'time zone^4', 'status^3', 'online^3', 'busy^3', 'working hours^4', 'office time^4', 'office hour^4', 'ekhon^2', 'offline^2', 'out of network^4', 'coding now^3'],
