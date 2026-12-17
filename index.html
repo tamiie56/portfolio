@@ -1778,7 +1778,7 @@
           </div>
           <div class="pc-actions">
             <a href="https://github.com/tamiie56/memory_miles_flutter" target="_blank" rel="noopener" class="project-link-btn pc-btn"><i class="fab fa-github"></i> Code</a>
-            <a href="https://github.com/tamiie56/memory_miles_flutter/releases/latest" data-repo="memory_miles_flutter" target="_blank" rel="noopener" class="project-link-btn pc-btn pc-live pc-apk"><i class="fas fa-download"></i> Get APK</a>
+            <a href="https://github.com/tamiie56/memory_miles_flutter/releases/latest/download/app-release.apk" data-repo="memory_miles_flutter" download="app-release.apk" rel="noopener" class="project-link-btn pc-btn pc-live pc-apk"><i class="fas fa-download"></i> Get APK</a>
           </div>
         </div>
       </div>
@@ -1795,7 +1795,7 @@
           </div>
           <div class="pc-actions">
             <a href="https://github.com/tamiie56/mangabd" target="_blank" rel="noopener" class="project-link-btn pc-btn"><i class="fab fa-github"></i> Code</a>
-            <a href="https://github.com/tamiie56/mangabd/releases/latest" data-repo="mangabd" target="_blank" rel="noopener" class="project-link-btn pc-btn pc-live pc-apk"><i class="fas fa-download"></i> Get APK</a>
+            <a href="https://github.com/tamiie56/mangabd/releases/latest/download/app-release.apk" data-repo="mangabd" download="app-release.apk" rel="noopener" class="project-link-btn pc-btn pc-live pc-apk"><i class="fas fa-download"></i> Get APK</a>
           </div>
         </div>
       </div>
@@ -1813,7 +1813,7 @@
           </div>
           <div class="pc-actions">
             <a href="https://github.com/tamiie56/infininotes" target="_blank" rel="noopener" class="project-link-btn pc-btn"><i class="fab fa-github"></i> Code</a>
-            <a href="https://github.com/tamiie56/infininotes/releases/latest" data-repo="infininotes" target="_blank" rel="noopener" class="project-link-btn pc-btn pc-live pc-apk"><i class="fas fa-download"></i> Get APK</a>
+            <a href="https://github.com/tamiie56/infininotes/releases/latest/download/app-release.apk" data-repo="infininotes" download="app-release.apk" rel="noopener" class="project-link-btn pc-btn pc-live pc-apk"><i class="fas fa-download"></i> Get APK</a>
           </div>
         </div>
       </div>
@@ -2658,25 +2658,7 @@
       if ('IntersectionObserver' in window) new IntersectionObserver(function (en, o) { if (en[0].isIntersecting) { o.disconnect(); load(); } }, { rootMargin: '200px' }).observe(box); else load();
     })();
 
-    /* ───────── APK: click = direct download of the latest release's .apk (falls back to the releases page) ───────── */
-    document.querySelectorAll('.pc-apk').forEach(function (a) {
-      var label = a.innerHTML;
-      a.addEventListener('click', function (e) {
-        var repo = a.getAttribute('data-repo'); if (!repo || !window.fetch) return;
-        e.preventDefault();
-        if (a.dataset.busy) return; a.dataset.busy = '1'; a.textContent = 'Preparing…';
-        function done() { a.innerHTML = label; delete a.dataset.busy; }
-        fetch('https://api.github.com/repos/tamiie56/' + repo + '/releases/latest')
-          .then(function (r) { if (!r.ok) throw new Error('rel'); return r.json(); })
-          .then(function (rel) {
-            var f = (rel.assets || []).filter(function (x) { return /\.apk$/i.test(x.name); })[0];
-            if (!f) throw new Error('noapk');
-            var d = document.createElement('a'); d.href = f.browser_download_url; d.download = f.name; d.rel = 'noopener';
-            document.body.appendChild(d); d.click(); d.remove(); done();
-          })
-          .catch(function () { window.open(a.href, '_blank', 'noopener'); done(); });
-      });
-    });
+    /* APK buttons are plain direct links: github.com/<repo>/releases/latest/download/app-release.apk (no API, no rate limit) */
 
     /* ───────── project case studies ───────── */
     /* Add real screenshots later: put images in images/shots/ and list them here, e.g.
