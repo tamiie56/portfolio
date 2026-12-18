@@ -1509,7 +1509,7 @@
     .sk-count b { color: var(--sk-acc); font-weight: 600; }
     .sk-head { display: flex; align-items: center; gap: 1rem; }
     .sk-head h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.02em; line-height: 1; font-size: clamp(1.9rem, 3.6vw, 3rem); color: var(--white); }
-    .sk-ico { width: 52px; height: 52px; flex-shrink: 0; border-radius: 14px; display: grid; place-items: center; font-size: 1.6rem; color: var(--cyan); background: var(--glass-bg, var(--card)); border: 1px solid var(--border); }
+    .sk-ico { width: 52px; height: 52px; flex-shrink: 0; border-radius: 14px; display: grid; place-items: center; font-size: 1.6rem; color: var(--cyan); background: #fff; border: 1px solid rgba(0, 0, 0, .08); }
     .sk-desc { max-width: 440px; font-size: .95rem; line-height: 1.75; color: var(--gray); }
     .sk-stat { display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; }
     .sk-stat strong { font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 3.8vw, 3.2rem); line-height: 1; color: var(--sk-acc); }
@@ -1537,13 +1537,20 @@
     .sk-fr { fill: var(--fr); stroke: var(--fs); stroke-width: 1; stroke-linejoin: round; transition: fill .5s; }
     .sk-lbl { font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; fill: var(--tx); font-weight: 600; transition: fill .5s; }
     .sk-num { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; fill: var(--nx); transition: fill .5s; }
+    .sk-name { font-family: var(--display); font-weight: 800; font-size: 18px; letter-spacing: -.01em; fill: #fff; opacity: 0; transition: opacity .4s; pointer-events: none; }
+    .sk-badge { opacity: 0; transition: opacity .4s; pointer-events: none; }
+    .sk-layer.is-active .sk-name, .sk-layer.is-active .sk-badge { opacity: 1; transition-delay: .35s; }
+    .sk-plate { fill: #fff; }
+    .sk-plate-edge { fill: color-mix(in srgb, var(--sk-acc) 55%, #000); }
+    .sk-uiux { fill: var(--sk-acc); }
+    .sk-ico svg { width: 30px; height: 30px; display: block; }
     .sk-layer:not(.is-active):not(.is-past):hover { transform: translate(16px, -8px); }
-    .sk-layer.is-active { transform: translate(120px, -58px); --ft: var(--sk-acc); --fl: color-mix(in srgb, var(--sk-acc) 78%, #000); --fr: color-mix(in srgb, var(--sk-acc) 58%, #000); --fs: transparent; --tx: #fff; --nx: rgba(255, 255, 255, .85); }
+    .sk-layer.is-active { transform: translate(120px, -58px); --ft: var(--sk-acc); --fl: color-mix(in srgb, var(--sk-acc) 78%, #000); --fr: color-mix(in srgb, var(--sk-acc) 58%, #000); --fs: transparent; --tx: #fff; --nx: rgba(255, 255, 255, 0); }
     .sk-layer.is-past { transform: translate(330px, -190px); opacity: 0; pointer-events: none; }
     .sk-cap { position: absolute; right: 0; bottom: .2rem; display: flex; align-items: center; gap: .55rem; font-family: var(--mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gray); }
     .sk-cap i { width: 7px; height: 7px; background: var(--sk-acc); display: inline-block; }
     html.light .sk-layer { --ft: rgba(255, 255, 255, .82); --fl: rgba(150, 204, 236, .9); --fr: rgba(104, 170, 218, .92); --fs: rgba(3, 105, 161, .32); --tx: #0b2a44; --nx: #3d6a8c; }
-    html.light .sk-layer.is-active { --ft: var(--sk-acc); --fl: color-mix(in srgb, var(--sk-acc) 80%, #000); --fr: color-mix(in srgb, var(--sk-acc) 62%, #000); --fs: transparent; --tx: #fff; --nx: rgba(255, 255, 255, .9); }
+    html.light .sk-layer.is-active { --ft: var(--sk-acc); --fl: color-mix(in srgb, var(--sk-acc) 80%, #000); --fr: color-mix(in srgb, var(--sk-acc) 62%, #000); --fs: transparent; --tx: #fff; --nx: rgba(255, 255, 255, 0); }
     @media (max-width: 900px) {
       .sk-track { --sk-step: 40vh; }
       .sk-pin { padding-top: 3.8rem; padding-bottom: 3.4rem; }
@@ -1555,6 +1562,7 @@
       .sk-slide { gap: .65rem; }
       .sk-head h3 { font-size: 1.8rem; }
       .sk-ico { width: 42px; height: 42px; font-size: 1.3rem; border-radius: 11px; }
+      .sk-ico svg { width: 26px; height: 26px; }
       .sk-desc { font-size: .84rem; line-height: 1.6; }
       .sk-stat strong { font-size: 1.8rem; }
       .sk-cta span { padding: .75rem 1rem; }
@@ -1755,7 +1763,7 @@
             <div class="sk-info">
         <article class="sk-slide is-active" data-i="0">
           <div class="sk-count"><b>01</b> / 08</div>
-          <div class="sk-head"><span class="sk-ico"><i class="devicon-flutter-plain colored"></i></span><h3>Flutter</h3></div>
+          <div class="sk-head"><span class="sk-ico"><svg  viewBox="0 0 300 371.43" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><defs><clipPath id="skl0c"><path d="M300,171.43l-100,100,100,100H185.72l-42.86-42.86h0L85.71,271.42l100-100ZM185.72,0,0,185.72l57.15,57.15L300,0Z"/></clipPath></defs><g clip-path="url(#skl0c)"><polygon fill="#54c5f8" points="300 171.43 300 171.43 300 171.43 185.72 171.43 85.73 271.44 142.85 328.57 300 171.43"/><polygon fill="#54c5f8" points="57.15 242.87 0 185.72 185.72 0 300 0 57.15 242.87"/><polygon fill="#01579b" points="142.85 328.57 185.72 371.44 300 371.44 300 371.44 200.01 271.44 142.85 328.57"/><rect fill="#29b6f6" x="102.45" y="231.03" width="80.81" height="80.81" transform="translate(-150.09 180.52) rotate(-45)"/></g></svg></span><h3>Flutter</h3></div>
           <p class="sk-desc">Cross-platform UI toolkit for building natively compiled apps for Android &amp; iOS from a single codebase.</p>
           <div class="sk-stat"><strong>Primary</strong><span>current status</span></div>
           <ul class="sk-tags"><li>Android</li><li>iOS</li><li>Single codebase</li></ul>
@@ -1763,7 +1771,7 @@
         </article>
         <article class="sk-slide" data-i="1" aria-hidden="true">
           <div class="sk-count"><b>02</b> / 08</div>
-          <div class="sk-head"><span class="sk-ico"><i class="devicon-dart-plain colored"></i></span><h3>Dart</h3></div>
+          <div class="sk-head"><span class="sk-ico"><svg  viewBox="0 0 192 192" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path fill="#01579B" d="M51,141l-26-26c-3.08-3.17-5-7.63-5-12c0-2.02,1.14-5.18,2-7l24-50L51,141z"/> <path fill="#40C4FF" d="M140,51l-26-26c-2.27-2.28-7-5-11-5c-3.44,0-6.81,0.69-9,2L46,46L140,51z"/> <polygon fill="#40C4FF" points="82,172 145,172 145,145 98,130 55,145 "/> <path fill="#29B6F6" d="M46,127c0,8.02,1.01,9.99,5,14l4,4h90l-44-50L46,46V127z"/> <path fill="#01579B" d="M126,46H46l99,99h27V83l-32-32C135.51,46.49,131.51,46,126,46z"/> <path opacity="0.2" fill="#FFFFFF" d="M52,142c-4-4.02-5-7.97-5-15V47l-1-1v81C46,134.03,46,135.98,52,142l3,3l0,0L52,142z"/> <polygon opacity="0.2" fill="#263238" points="171,82 171,144 144,144 145,145 172,145 172,83 "/> <path opacity="0.2" fill="#FFFFFF" d="M140,51c-4.96-4.96-9.02-5-15-5H46l1,1h78C127.99,47,135.52,46.5,140,51L140,51z"/></svg></span><h3>Dart</h3></div>
           <p class="sk-desc">The language powering Flutter. Clean, strongly typed, and built for fast UI development.</p>
           <div class="sk-stat"><strong>Primary</strong><span>current status</span></div>
           <ul class="sk-tags"><li>Flutter</li><li>Strongly typed</li><li>Fast UI</li></ul>
@@ -1771,7 +1779,7 @@
         </article>
         <article class="sk-slide" data-i="2" aria-hidden="true">
           <div class="sk-count"><b>03</b> / 08</div>
-          <div class="sk-head"><span class="sk-ico"><i class="fas fa-pen-ruler"></i></span><h3>UI/UX Design</h3></div>
+          <div class="sk-head"><span class="sk-ico"><svg  viewBox="0 0 512 512" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path class="sk-uiux" d="M469.3 19.3l23.4 23.4c25 25 25 65.5 0 90.5l-56.4 56.4L322.3 75.7l56.4-56.4c25-25 65.5-25 90.5 0zM44.9 353.2L299.7 98.3 413.7 212.3 158.8 467.1c-6.7 6.7-15.1 11.6-24.2 14.2l-104 29.7c-8.4 2.4-17.4 .1-23.6-6.1s-8.5-15.2-6.1-23.6l29.7-104c2.6-9.2 7.5-17.5 14.2-24.2zM249.4 103.4L103.4 249.4 16 161.9c-18.7-18.7-18.7-49.1 0-67.9L94.1 16c18.7-18.7 49.1-18.7 67.9 0l19.8 19.8c-.3 .3-.7 .6-1 .9l-64 64c-6.2 6.2-6.2 16.4 0 22.6s16.4 6.2 22.6 0l64-64c.3-.3 .6-.7 .9-1l45.1 45.1zM408.6 262.6l45.1 45.1c-.3 .3-.7 .6-1 .9l-64 64c-6.2 6.2-6.2 16.4 0 22.6s16.4 6.2 22.6 0l64-64c.3-.3 .6-.7 .9-1L496 350.1c18.7 18.7 18.7 49.1 0 67.9L417.9 496c-18.7 18.7-49.1 18.7-67.9 0l-87.4-87.4L408.6 262.6z"/></svg></span><h3>UI/UX Design</h3></div>
           <p class="sk-desc">Designing clean, intuitive mobile interfaces — from user flow and layout to polished, consistent UI.</p>
           <div class="sk-stat"><strong>Working</strong><span>current status</span></div>
           <ul class="sk-tags"><li>User flow</li><li>Layout</li><li>Consistent UI</li></ul>
@@ -1779,7 +1787,7 @@
         </article>
         <article class="sk-slide" data-i="3" aria-hidden="true">
           <div class="sk-count"><b>04</b> / 08</div>
-          <div class="sk-head"><span class="sk-ico"><i class="devicon-github-original"></i></span><h3>Git &amp; GitHub</h3></div>
+          <div class="sk-head"><span class="sk-ico"><svg  viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path fill="#181717" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span><h3>Git &amp; GitHub</h3></div>
           <p class="sk-desc">Version control and collaboration — branching, commits, pull requests and managing repositories on GitHub.</p>
           <div class="sk-stat"><strong>Working</strong><span>current status</span></div>
           <ul class="sk-tags"><li>Branching</li><li>Commits</li><li>Pull requests</li></ul>
@@ -1787,7 +1795,7 @@
         </article>
         <article class="sk-slide" data-i="4" aria-hidden="true">
           <div class="sk-count"><b>05</b> / 08</div>
-          <div class="sk-head"><span class="sk-ico"><i class="devicon-mongodb-plain colored"></i></span><h3>MongoDB</h3></div>
+          <div class="sk-head"><span class="sk-ico"><svg  viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path fill="#47A248" d="M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0111.91 24h.481c.114-1.032.284-2.056.51-3.07.417-.296.604-.463.85-.693a11.342 11.342 0 003.639-8.464c.01-.814-.103-1.662-.197-2.218zm-5.336 8.195s0-8.291.275-8.29c.213 0 .49 10.695.49 10.695-.381-.045-.765-1.76-.765-2.405z"/></svg></span><h3>MongoDB</h3></div>
           <p class="sk-desc">NoSQL database for flexible and scalable backend data storage and management.</p>
           <div class="sk-stat"><strong>Working</strong><span>current status</span></div>
           <ul class="sk-tags"><li>NoSQL</li><li>Backend data</li></ul>
@@ -1795,7 +1803,7 @@
         </article>
         <article class="sk-slide" data-i="5" aria-hidden="true">
           <div class="sk-count"><b>06</b> / 08</div>
-          <div class="sk-head"><span class="sk-ico"><i class="devicon-kotlin-plain colored"></i></span><h3>Kotlin</h3></div>
+          <div class="sk-head"><span class="sk-ico"><svg  viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path fill="#7F52FF" d="M24 24H0V0h24L12 12Z"/></svg></span><h3>Kotlin</h3></div>
           <p class="sk-desc">Learning native Android development to go full-stack on the Android platform.</p>
           <div class="sk-stat"><strong>Learning</strong><span>current status</span></div>
           <ul class="sk-tags"><li>Android</li><li>Full-stack</li></ul>
@@ -1803,7 +1811,7 @@
         </article>
         <article class="sk-slide" data-i="6" aria-hidden="true">
           <div class="sk-count"><b>07</b> / 08</div>
-          <div class="sk-head"><span class="sk-ico"><i class="devicon-android-plain colored"></i></span><h3>Android</h3></div>
+          <div class="sk-head"><span class="sk-ico"><svg  viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path fill="#3DDC84" d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></svg></span><h3>Android</h3></div>
           <p class="sk-desc">Deep focus on Android — from app architecture to publishing on the Play Store.</p>
           <div class="sk-stat"><strong>Focus</strong><span>current status</span></div>
           <ul class="sk-tags"><li>Architecture</li><li>Play Store</li></ul>
@@ -1811,7 +1819,7 @@
         </article>
         <article class="sk-slide" data-i="7" aria-hidden="true">
           <div class="sk-count"><b>08</b> / 08</div>
-          <div class="sk-head"><span class="sk-ico"><i class="devicon-apple-original"></i></span><h3>iOS Development</h3></div>
+          <div class="sk-head"><span class="sk-ico"><svg  viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path fill="#000000" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></span><h3>iOS Development</h3></div>
           <p class="sk-desc">Working towards full iOS development capability alongside Android as a long-term goal.</p>
           <div class="sk-stat"><strong>Goal</strong><span>current status</span></div>
           <ul class="sk-tags"><li>Alongside Android</li><li>Long-term goal</li></ul>
@@ -1827,41 +1835,81 @@
           <polygon class="sk-fl" points="80.0,497.0 270.0,592.0 270.0,614.0 80.0,519.0"/><polygon class="sk-fr" points="270.0,592.0 460.0,497.0 460.0,519.0 270.0,614.0"/><polygon class="sk-ft" points="270.0,402.0 460.0,497.0 270.0,592.0 80.0,497.0"/>
           <text class="sk-num" transform="matrix(0.894,-0.447,0.894,0.447,135.1,515.8)">08</text>
           <text class="sk-lbl" transform="matrix(0.894,-0.447,0,1,283.3,600.4)">IOS DEVELOPMENT</text>
+          <text class="sk-name" transform="matrix(0.894,-0.447,0.894,0.447,135.1,507.4)">iOS Development</text>
+          <g class="sk-badge">
+            <g transform="translate(0,5)"><g transform="matrix(0.894,-0.447,0.894,0.447,189.5,503.3)"><rect class="sk-plate-edge" width="104" height="104" rx="20"/></g></g>
+            <g transform="matrix(0.894,-0.447,0.894,0.447,189.5,503.3)"><rect class="sk-plate" width="104" height="104" rx="20"/><svg x="17.0" y="17.0" width="70" height="70" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path fill="#000000" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></g>
+          </g>
         </g>
 <g class="sk-layer" data-i="6">
           <polygon class="sk-fl" points="80.0,451.0 270.0,546.0 270.0,568.0 80.0,473.0"/><polygon class="sk-fr" points="270.0,546.0 460.0,451.0 460.0,473.0 270.0,568.0"/><polygon class="sk-ft" points="270.0,356.0 460.0,451.0 270.0,546.0 80.0,451.0"/>
           <text class="sk-num" transform="matrix(0.894,-0.447,0.894,0.447,135.1,469.8)">07</text>
           <text class="sk-lbl" transform="matrix(0.894,-0.447,0,1,283.3,554.4)">ANDROID</text>
+          <text class="sk-name" transform="matrix(0.894,-0.447,0.894,0.447,135.1,461.4)">Android</text>
+          <g class="sk-badge">
+            <g transform="translate(0,5)"><g transform="matrix(0.894,-0.447,0.894,0.447,189.5,457.3)"><rect class="sk-plate-edge" width="104" height="104" rx="20"/></g></g>
+            <g transform="matrix(0.894,-0.447,0.894,0.447,189.5,457.3)"><rect class="sk-plate" width="104" height="104" rx="20"/><svg x="17.0" y="17.0" width="70" height="70" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path fill="#3DDC84" d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></svg></g>
+          </g>
         </g>
 <g class="sk-layer" data-i="5">
           <polygon class="sk-fl" points="80.0,405.0 270.0,500.0 270.0,522.0 80.0,427.0"/><polygon class="sk-fr" points="270.0,500.0 460.0,405.0 460.0,427.0 270.0,522.0"/><polygon class="sk-ft" points="270.0,310.0 460.0,405.0 270.0,500.0 80.0,405.0"/>
           <text class="sk-num" transform="matrix(0.894,-0.447,0.894,0.447,135.1,423.8)">06</text>
           <text class="sk-lbl" transform="matrix(0.894,-0.447,0,1,283.3,508.4)">KOTLIN</text>
+          <text class="sk-name" transform="matrix(0.894,-0.447,0.894,0.447,135.1,415.4)">Kotlin</text>
+          <g class="sk-badge">
+            <g transform="translate(0,5)"><g transform="matrix(0.894,-0.447,0.894,0.447,189.5,411.3)"><rect class="sk-plate-edge" width="104" height="104" rx="20"/></g></g>
+            <g transform="matrix(0.894,-0.447,0.894,0.447,189.5,411.3)"><rect class="sk-plate" width="104" height="104" rx="20"/><svg x="17.0" y="17.0" width="70" height="70" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path fill="#7F52FF" d="M24 24H0V0h24L12 12Z"/></svg></g>
+          </g>
         </g>
 <g class="sk-layer" data-i="4">
           <polygon class="sk-fl" points="80.0,359.0 270.0,454.0 270.0,476.0 80.0,381.0"/><polygon class="sk-fr" points="270.0,454.0 460.0,359.0 460.0,381.0 270.0,476.0"/><polygon class="sk-ft" points="270.0,264.0 460.0,359.0 270.0,454.0 80.0,359.0"/>
           <text class="sk-num" transform="matrix(0.894,-0.447,0.894,0.447,135.1,377.8)">05</text>
           <text class="sk-lbl" transform="matrix(0.894,-0.447,0,1,283.3,462.4)">MONGODB</text>
+          <text class="sk-name" transform="matrix(0.894,-0.447,0.894,0.447,135.1,369.4)">MongoDB</text>
+          <g class="sk-badge">
+            <g transform="translate(0,5)"><g transform="matrix(0.894,-0.447,0.894,0.447,189.5,365.3)"><rect class="sk-plate-edge" width="104" height="104" rx="20"/></g></g>
+            <g transform="matrix(0.894,-0.447,0.894,0.447,189.5,365.3)"><rect class="sk-plate" width="104" height="104" rx="20"/><svg x="17.0" y="17.0" width="70" height="70" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path fill="#47A248" d="M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0111.91 24h.481c.114-1.032.284-2.056.51-3.07.417-.296.604-.463.85-.693a11.342 11.342 0 003.639-8.464c.01-.814-.103-1.662-.197-2.218zm-5.336 8.195s0-8.291.275-8.29c.213 0 .49 10.695.49 10.695-.381-.045-.765-1.76-.765-2.405z"/></svg></g>
+          </g>
         </g>
 <g class="sk-layer" data-i="3">
           <polygon class="sk-fl" points="80.0,313.0 270.0,408.0 270.0,430.0 80.0,335.0"/><polygon class="sk-fr" points="270.0,408.0 460.0,313.0 460.0,335.0 270.0,430.0"/><polygon class="sk-ft" points="270.0,218.0 460.0,313.0 270.0,408.0 80.0,313.0"/>
           <text class="sk-num" transform="matrix(0.894,-0.447,0.894,0.447,135.1,331.8)">04</text>
           <text class="sk-lbl" transform="matrix(0.894,-0.447,0,1,283.3,416.4)">GIT &amp; GITHUB</text>
+          <text class="sk-name" transform="matrix(0.894,-0.447,0.894,0.447,135.1,323.4)">Git &amp; GitHub</text>
+          <g class="sk-badge">
+            <g transform="translate(0,5)"><g transform="matrix(0.894,-0.447,0.894,0.447,189.5,319.3)"><rect class="sk-plate-edge" width="104" height="104" rx="20"/></g></g>
+            <g transform="matrix(0.894,-0.447,0.894,0.447,189.5,319.3)"><rect class="sk-plate" width="104" height="104" rx="20"/><svg x="17.0" y="17.0" width="70" height="70" viewBox="0 0 24 24" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path fill="#181717" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></g>
+          </g>
         </g>
 <g class="sk-layer" data-i="2">
           <polygon class="sk-fl" points="80.0,267.0 270.0,362.0 270.0,384.0 80.0,289.0"/><polygon class="sk-fr" points="270.0,362.0 460.0,267.0 460.0,289.0 270.0,384.0"/><polygon class="sk-ft" points="270.0,172.0 460.0,267.0 270.0,362.0 80.0,267.0"/>
           <text class="sk-num" transform="matrix(0.894,-0.447,0.894,0.447,135.1,285.9)">03</text>
           <text class="sk-lbl" transform="matrix(0.894,-0.447,0,1,283.3,370.4)">UI/UX DESIGN</text>
+          <text class="sk-name" transform="matrix(0.894,-0.447,0.894,0.447,135.1,277.4)">UI/UX Design</text>
+          <g class="sk-badge">
+            <g transform="translate(0,5)"><g transform="matrix(0.894,-0.447,0.894,0.447,189.5,273.3)"><rect class="sk-plate-edge" width="104" height="104" rx="20"/></g></g>
+            <g transform="matrix(0.894,-0.447,0.894,0.447,189.5,273.3)"><rect class="sk-plate" width="104" height="104" rx="20"/><svg x="17.0" y="17.0" width="70" height="70" viewBox="0 0 512 512" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path class="sk-uiux" d="M469.3 19.3l23.4 23.4c25 25 25 65.5 0 90.5l-56.4 56.4L322.3 75.7l56.4-56.4c25-25 65.5-25 90.5 0zM44.9 353.2L299.7 98.3 413.7 212.3 158.8 467.1c-6.7 6.7-15.1 11.6-24.2 14.2l-104 29.7c-8.4 2.4-17.4 .1-23.6-6.1s-8.5-15.2-6.1-23.6l29.7-104c2.6-9.2 7.5-17.5 14.2-24.2zM249.4 103.4L103.4 249.4 16 161.9c-18.7-18.7-18.7-49.1 0-67.9L94.1 16c18.7-18.7 49.1-18.7 67.9 0l19.8 19.8c-.3 .3-.7 .6-1 .9l-64 64c-6.2 6.2-6.2 16.4 0 22.6s16.4 6.2 22.6 0l64-64c.3-.3 .6-.7 .9-1l45.1 45.1zM408.6 262.6l45.1 45.1c-.3 .3-.7 .6-1 .9l-64 64c-6.2 6.2-6.2 16.4 0 22.6s16.4 6.2 22.6 0l64-64c.3-.3 .6-.7 .9-1L496 350.1c18.7 18.7 18.7 49.1 0 67.9L417.9 496c-18.7 18.7-49.1 18.7-67.9 0l-87.4-87.4L408.6 262.6z"/></svg></g>
+          </g>
         </g>
 <g class="sk-layer" data-i="1">
           <polygon class="sk-fl" points="80.0,221.0 270.0,316.0 270.0,338.0 80.0,243.0"/><polygon class="sk-fr" points="270.0,316.0 460.0,221.0 460.0,243.0 270.0,338.0"/><polygon class="sk-ft" points="270.0,126.0 460.0,221.0 270.0,316.0 80.0,221.0"/>
           <text class="sk-num" transform="matrix(0.894,-0.447,0.894,0.447,135.1,239.8)">02</text>
           <text class="sk-lbl" transform="matrix(0.894,-0.447,0,1,283.3,324.4)">DART</text>
+          <text class="sk-name" transform="matrix(0.894,-0.447,0.894,0.447,135.1,231.4)">Dart</text>
+          <g class="sk-badge">
+            <g transform="translate(0,5)"><g transform="matrix(0.894,-0.447,0.894,0.447,189.5,227.3)"><rect class="sk-plate-edge" width="104" height="104" rx="20"/></g></g>
+            <g transform="matrix(0.894,-0.447,0.894,0.447,189.5,227.3)"><rect class="sk-plate" width="104" height="104" rx="20"/><svg x="17.0" y="17.0" width="70" height="70" viewBox="0 0 192 192" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><path fill="#01579B" d="M51,141l-26-26c-3.08-3.17-5-7.63-5-12c0-2.02,1.14-5.18,2-7l24-50L51,141z"/> <path fill="#40C4FF" d="M140,51l-26-26c-2.27-2.28-7-5-11-5c-3.44,0-6.81,0.69-9,2L46,46L140,51z"/> <polygon fill="#40C4FF" points="82,172 145,172 145,145 98,130 55,145 "/> <path fill="#29B6F6" d="M46,127c0,8.02,1.01,9.99,5,14l4,4h90l-44-50L46,46V127z"/> <path fill="#01579B" d="M126,46H46l99,99h27V83l-32-32C135.51,46.49,131.51,46,126,46z"/> <path opacity="0.2" fill="#FFFFFF" d="M52,142c-4-4.02-5-7.97-5-15V47l-1-1v81C46,134.03,46,135.98,52,142l3,3l0,0L52,142z"/> <polygon opacity="0.2" fill="#263238" points="171,82 171,144 144,144 145,145 172,145 172,83 "/> <path opacity="0.2" fill="#FFFFFF" d="M140,51c-4.96-4.96-9.02-5-15-5H46l1,1h78C127.99,47,135.52,46.5,140,51L140,51z"/></svg></g>
+          </g>
         </g>
 <g class="sk-layer is-active" data-i="0">
           <polygon class="sk-fl" points="80.0,175.0 270.0,270.0 270.0,292.0 80.0,197.0"/><polygon class="sk-fr" points="270.0,270.0 460.0,175.0 460.0,197.0 270.0,292.0"/><polygon class="sk-ft" points="270.0,80.0 460.0,175.0 270.0,270.0 80.0,175.0"/>
           <text class="sk-num" transform="matrix(0.894,-0.447,0.894,0.447,135.1,193.8)">01</text>
           <text class="sk-lbl" transform="matrix(0.894,-0.447,0,1,283.3,278.4)">FLUTTER</text>
+          <text class="sk-name" transform="matrix(0.894,-0.447,0.894,0.447,135.1,185.4)">Flutter</text>
+          <g class="sk-badge">
+            <g transform="translate(0,5)"><g transform="matrix(0.894,-0.447,0.894,0.447,189.5,181.3)"><rect class="sk-plate-edge" width="104" height="104" rx="20"/></g></g>
+            <g transform="matrix(0.894,-0.447,0.894,0.447,189.5,181.3)"><rect class="sk-plate" width="104" height="104" rx="20"/><svg x="17.0" y="17.0" width="70" height="70" viewBox="0 0 300 371.43" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><defs><clipPath id="sks0c"><path d="M300,171.43l-100,100,100,100H185.72l-42.86-42.86h0L85.71,271.42l100-100ZM185.72,0,0,185.72l57.15,57.15L300,0Z"/></clipPath></defs><g clip-path="url(#sks0c)"><polygon fill="#54c5f8" points="300 171.43 300 171.43 300 171.43 185.72 171.43 85.73 271.44 142.85 328.57 300 171.43"/><polygon fill="#54c5f8" points="57.15 242.87 0 185.72 185.72 0 300 0 57.15 242.87"/><polygon fill="#01579b" points="142.85 328.57 185.72 371.44 300 371.44 300 371.44 200.01 271.44 142.85 328.57"/><rect fill="#29b6f6" x="102.45" y="231.03" width="80.81" height="80.81" transform="translate(-150.09 180.52) rotate(-45)"/></g></svg></g>
+          </g>
         </g>
         </g>
       </svg>
