@@ -1495,92 +1495,77 @@
 
     /* ───────── Skills: scroll-pinned isometric layer stack ───────── */
     .sk-track { --sk-acc: var(--blue); --sk-step: 46vh; position: relative; height: calc(100vh + 8 * var(--sk-step)); margin: 2.5rem auto 0; max-width: 1240px; }
-    .sk-pin { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; padding-top: 4.8rem; padding-bottom: 1.6rem; box-sizing: border-box; }
-    .sk-inner { box-sizing: border-box; width: 100%; height: 100%; max-height: 740px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); gap: 2rem; padding: 2rem 2.2rem; border-radius: 30px; background: var(--glass-bg, var(--card)); border: 1px solid var(--glass-border, var(--border)); box-shadow: var(--glass-shadow, none), var(--glass-hi, none); -webkit-backdrop-filter: var(--glass-blur, none); backdrop-filter: var(--glass-blur, none); }
-    .sk-left { display: flex; flex-direction: column; min-height: 0; }
-    .sk-eyebrow { align-self: flex-start; font-family: var(--mono); font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--sk-acc); padding: .3rem .75rem; border: 1px solid color-mix(in srgb, var(--sk-acc) 35%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--sk-acc) 9%, transparent); display: inline-flex; align-items: center; gap: .5rem; }
-    .sk-eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--sk-acc); display: inline-block; }
-    .sk-title { font-family: var(--display); font-weight: 800; font-size: clamp(1.6rem, 2.7vw, 2.3rem); line-height: 1.08; letter-spacing: -.02em; margin-top: .85rem; color: var(--white); }
+    .sk-pin { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; padding-top: 4.8rem; padding-bottom: 3.6rem; box-sizing: border-box; }
+    .sk-inner { width: 100%; height: 100%; max-height: 780px; display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: 1.5rem; align-items: stretch; }
+    .sk-left { display: flex; flex-direction: column; min-height: 0; padding: .5rem 0 1rem; }
+    .sk-eyebrow { font-family: var(--mono); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gray); display: flex; align-items: center; gap: .6rem; }
+    .sk-eyebrow::before { content: ""; width: 8px; height: 8px; background: var(--sk-acc); display: inline-block; }
+    .sk-title { font-family: var(--display); font-weight: 800; font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.05; letter-spacing: -.02em; margin-top: .7rem; color: var(--white); }
     .sk-title span { color: var(--sk-acc); }
-    .sk-info { position: relative; flex: 1; min-height: 0; margin: .8rem 0 .6rem; }
-    .sk-slide { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 1.05rem; opacity: 0; transform: translateY(22px); pointer-events: none; transition: opacity .5s ease, transform .75s cubic-bezier(.22, .9, .24, 1); }
+    .sk-info { position: relative; flex: 1; min-height: 0; margin: 1.2rem 0 .8rem; }
+    .sk-slide { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 1rem; opacity: 0; transform: translateY(22px); pointer-events: none; transition: opacity .55s ease, transform .75s cubic-bezier(.22, .9, .24, 1); }
     .sk-slide.is-active { opacity: 1; transform: none; pointer-events: auto; transition-delay: .12s; }
-    .sk-count { font-family: var(--mono); font-size: .78rem; color: var(--gray); letter-spacing: .1em; display: flex; align-items: center; gap: .6rem; }
+    .sk-count { font-family: var(--mono); font-size: .8rem; color: var(--gray); letter-spacing: .08em; }
     .sk-count b { color: var(--sk-acc); font-weight: 600; }
-    .sk-count::after { content: ""; flex: 0 0 56px; height: 1px; background: var(--border); }
     .sk-head { display: flex; align-items: center; gap: 1rem; }
-    .sk-head h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.025em; line-height: 1; font-size: clamp(2rem, 3.5vw, 3rem); color: var(--white); }
-    .sk-ico { width: 62px; height: 62px; flex-shrink: 0; border-radius: 18px; display: grid; place-items: center; font-size: 1.9rem; color: var(--sk-acc); background: color-mix(in srgb, var(--sk-acc) 12%, transparent); border: 1px solid color-mix(in srgb, var(--sk-acc) 30%, transparent); }
-    .sk-ico i { line-height: 1; }
-    .sk-desc { max-width: 430px; font-size: .96rem; line-height: 1.75; color: var(--gray); }
-    .sk-stat { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
-    .sk-stat strong { display: inline-flex; align-items: center; gap: .6rem; font-family: var(--display); font-weight: 700; font-size: 1.05rem; letter-spacing: .01em; color: #fff; background: var(--sk-acc); border-radius: 999px; padding: .45rem 1.05rem .45rem .85rem; }
-    .sk-stat strong::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; }
-    .sk-stat span { font-family: var(--mono); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gray); }
-    .sk-tags { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 0; }
-    .sk-tags li { font-family: var(--mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--white); padding: .38rem .8rem; border-radius: 999px; border: 1px solid var(--border); background: var(--glass-bg, transparent); }
-    .sk-cta { align-self: flex-start; display: inline-flex; align-items: stretch; text-decoration: none; background: var(--sk-acc); color: #fff; font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; border-radius: 12px; overflow: hidden; transition: transform .25s, filter .2s; }
-    .sk-cta span { padding: .95rem 1.3rem; }
-    .sk-cta i { font-style: normal; display: grid; place-items: center; width: 48px; background: #0b1220; color: #fff; font-size: 1rem; transition: transform .25s; }
-    .sk-cta:hover { filter: brightness(1.1); transform: translateY(-2px); }
-    .sk-cta:hover i { transform: translate(2px, -2px); }
-    .sk-bar { height: 3px; border-radius: 3px; background: var(--border); overflow: hidden; margin-top: .4rem; }
-    .sk-bar span { display: block; height: 100%; width: 12.5%; background: var(--sk-acc); border-radius: 3px; transition: width .7s cubic-bezier(.22, .9, .24, 1); }
-    .sk-nav { list-style: none; margin: .75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
-    .sk-nav button { all: unset; box-sizing: border-box; cursor: pointer; font-family: var(--mono); font-size: .66rem; letter-spacing: .06em; text-transform: uppercase; color: var(--gray); padding: .4rem .75rem; border-radius: 999px; border: 1px solid transparent; white-space: nowrap; transition: color .25s, background .25s, border-color .25s; }
-    .sk-nav button em { font-style: normal; color: var(--sk-acc); transition: color .25s; }
+    .sk-head h3 { font-family: var(--display); font-weight: 800; letter-spacing: -.02em; line-height: 1; font-size: clamp(1.9rem, 3.6vw, 3rem); color: var(--white); }
+    .sk-ico { width: 52px; height: 52px; flex-shrink: 0; border-radius: 14px; display: grid; place-items: center; font-size: 1.6rem; color: var(--cyan); background: var(--glass-bg, var(--card)); border: 1px solid var(--border); }
+    .sk-desc { max-width: 440px; font-size: .95rem; line-height: 1.75; color: var(--gray); }
+    .sk-stat { display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; }
+    .sk-stat strong { font-family: var(--display); font-weight: 700; font-size: clamp(2rem, 3.8vw, 3.2rem); line-height: 1; color: var(--sk-acc); }
+    .sk-stat span { font-family: var(--mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gray); }
+    .sk-tags { display: flex; flex-wrap: wrap; gap: .5rem 1rem; list-style: none; padding: 0; margin: 0; }
+    .sk-tags li { font-family: var(--mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--white); }
+    .sk-tags li::before { content: "[ "; color: var(--sk-acc); }
+    .sk-tags li::after { content: " ]"; color: var(--sk-acc); }
+    .sk-cta { align-self: flex-start; display: inline-flex; align-items: stretch; text-decoration: none; background: var(--sk-acc); color: #fff; font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; border-radius: 6px; overflow: hidden; outline: 1px solid var(--sk-acc); outline-offset: 4px; transition: filter .2s, outline-offset .2s; }
+    .sk-cta span { padding: .95rem 1.2rem; }
+    .sk-cta i { font-style: normal; display: grid; place-items: center; width: 46px; background: #0b1220; color: #fff; font-size: .95rem; }
+    .sk-cta:hover { filter: brightness(1.1); outline-offset: 6px; }
+    .sk-nav { list-style: none; margin: 0; padding: .9rem 0 0; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: .4rem 1.2rem; }
+    .sk-nav button { all: unset; box-sizing: border-box; cursor: pointer; font-family: var(--mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gray); padding: .35rem 0; white-space: nowrap; transition: color .25s; }
+    .sk-nav button em { font-style: normal; color: var(--sk-acc); }
     .sk-nav button .n { margin-left: .35rem; }
-    .sk-nav button:hover, .sk-nav button:focus-visible { color: var(--white); border-color: var(--border); }
-    .sk-nav button.is-active { color: #fff; background: var(--sk-acc); }
-    .sk-nav button.is-active em { color: rgba(255, 255, 255, .8); }
-    .sk-right { position: relative; display: flex; align-items: center; justify-content: center; min-height: 0; border-radius: 22px; background: color-mix(in srgb, var(--sk-acc) 6%, transparent); border: 1px solid color-mix(in srgb, var(--sk-acc) 16%, transparent); overflow: hidden; }
-    .sk-tag { position: absolute; left: 1.1rem; top: 1rem; font-family: var(--mono); font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gray); }
-    .sk-svg { width: 100%; height: auto; max-height: 100%; overflow: visible; filter: drop-shadow(0 22px 26px rgba(2, 20, 40, .2)); }
+    .sk-nav button:hover, .sk-nav button:focus-visible { color: var(--white); }
+    .sk-nav button.is-active { color: var(--white); font-weight: 700; }
+    .sk-right { position: relative; display: flex; align-items: center; justify-content: center; min-height: 0; }
+    .sk-svg { width: 100%; height: auto; max-height: 100%; overflow: visible; filter: drop-shadow(0 26px 30px rgba(2, 20, 40, .22)); }
     .sk-stack { transition: transform .9s cubic-bezier(.22, .9, .24, 1); }
-    .sk-layer { cursor: pointer; transition: transform .9s cubic-bezier(.22, .9, .24, 1), opacity .6s ease; --ft: #161d2e; --fl: #0f1522; --fr: #0b101a; --fs: #2b3550; --gr: rgba(255, 255, 255, .07); --tx: var(--light); --nx: var(--gray); }
+    .sk-layer { cursor: pointer; transition: transform .9s cubic-bezier(.22, .9, .24, 1), opacity .6s ease; --ft: #161d2e; --fl: #0f1522; --fr: #0b101a; --fs: #2b3550; --tx: var(--light); --nx: var(--gray); }
     .sk-ft { fill: var(--ft); stroke: var(--fs); stroke-width: 1.2; stroke-linejoin: round; transition: fill .5s; }
     .sk-fl { fill: var(--fl); stroke: var(--fs); stroke-width: 1; stroke-linejoin: round; transition: fill .5s; }
     .sk-fr { fill: var(--fr); stroke: var(--fs); stroke-width: 1; stroke-linejoin: round; transition: fill .5s; }
-    .sk-grid { fill: none; stroke: var(--gr); stroke-width: 1; pointer-events: none; transition: stroke .5s; }
-    .sk-lbl { font-family: var(--mono); font-size: 11.5px; letter-spacing: .16em; fill: var(--tx); font-weight: 600; transition: fill .5s; }
+    .sk-lbl { font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em; fill: var(--tx); font-weight: 600; transition: fill .5s; }
     .sk-num { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; fill: var(--nx); transition: fill .5s; }
-    .sk-big { font-family: var(--display); font-weight: 800; font-size: 78px; letter-spacing: -.02em; fill: #fff; opacity: 0; transition: opacity .6s .2s; pointer-events: none; }
     .sk-layer:not(.is-active):not(.is-past):hover { transform: translate(16px, -8px); }
-    .sk-layer.is-active { transform: translate(120px, -58px); --ft: var(--sk-acc); --fl: color-mix(in srgb, var(--sk-acc) 78%, #000); --fr: color-mix(in srgb, var(--sk-acc) 58%, #000); --fs: transparent; --gr: rgba(255, 255, 255, .22); --tx: #fff; --nx: rgba(255, 255, 255, .0); }
-    .sk-layer.is-active .sk-big { opacity: .28; }
+    .sk-layer.is-active { transform: translate(120px, -58px); --ft: var(--sk-acc); --fl: color-mix(in srgb, var(--sk-acc) 78%, #000); --fr: color-mix(in srgb, var(--sk-acc) 58%, #000); --fs: transparent; --tx: #fff; --nx: rgba(255, 255, 255, .85); }
     .sk-layer.is-past { transform: translate(330px, -190px); opacity: 0; pointer-events: none; }
-    .sk-cap { position: absolute; right: 1.1rem; bottom: .9rem; display: flex; align-items: center; gap: .55rem; font-family: var(--mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gray); }
-    .sk-cap i { width: 7px; height: 7px; border-radius: 50%; background: var(--sk-acc); display: inline-block; }
-    html.light .sk-layer { --ft: rgba(255, 255, 255, .86); --fl: rgba(150, 204, 236, .92); --fr: rgba(104, 170, 218, .94); --fs: rgba(3, 105, 161, .34); --gr: rgba(3, 105, 161, .14); --tx: #0b2a44; --nx: #3d6a8c; }
-    html.light .sk-layer.is-active { --ft: var(--sk-acc); --fl: color-mix(in srgb, var(--sk-acc) 80%, #000); --fr: color-mix(in srgb, var(--sk-acc) 62%, #000); --fs: transparent; --gr: rgba(255, 255, 255, .24); --tx: #fff; --nx: rgba(255, 255, 255, 0); }
-    @media (max-height: 780px) and (min-width: 901px) {
-      .sk-title { display: none; }
-      .sk-slide { gap: .8rem; }
-      .sk-desc { font-size: .9rem; line-height: 1.6; }
-      .sk-ico { width: 52px; height: 52px; font-size: 1.6rem; }
-    }
+    .sk-cap { position: absolute; right: 0; bottom: .2rem; display: flex; align-items: center; gap: .55rem; font-family: var(--mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gray); }
+    .sk-cap i { width: 7px; height: 7px; background: var(--sk-acc); display: inline-block; }
+    html.light .sk-layer { --ft: rgba(255, 255, 255, .82); --fl: rgba(150, 204, 236, .9); --fr: rgba(104, 170, 218, .92); --fs: rgba(3, 105, 161, .32); --tx: #0b2a44; --nx: #3d6a8c; }
+    html.light .sk-layer.is-active { --ft: var(--sk-acc); --fl: color-mix(in srgb, var(--sk-acc) 80%, #000); --fr: color-mix(in srgb, var(--sk-acc) 62%, #000); --fs: transparent; --tx: #fff; --nx: rgba(255, 255, 255, .9); }
     @media (max-width: 900px) {
       .sk-track { --sk-step: 40vh; }
-      .sk-pin { padding-top: 3.9rem; padding-bottom: 1rem; }
-      .sk-inner { grid-template-columns: 1fr; grid-template-rows: minmax(0, 40%) minmax(0, 1fr); gap: .7rem; max-height: none; padding: .9rem; border-radius: 24px; }
-      .sk-right { order: -1; border-radius: 18px; }
-      .sk-tag { display: none; }
+      .sk-pin { padding-top: 3.8rem; padding-bottom: 3.4rem; }
+      .sk-inner { grid-template-columns: 1fr; grid-template-rows: minmax(0, 45%) minmax(0, 1fr); gap: .2rem; max-height: none; }
+      .sk-right { order: -1; }
+      .sk-svg { max-height: 100%; }
       .sk-eyebrow, .sk-title { display: none; }
-      .sk-info { margin: 0 0 .4rem; }
-      .sk-slide { gap: .6rem; }
-      .sk-head h3 { font-size: 1.7rem; }
-      .sk-ico { width: 44px; height: 44px; font-size: 1.35rem; border-radius: 13px; }
-      .sk-desc { font-size: .83rem; line-height: 1.55; }
-      .sk-stat strong { font-size: .9rem; padding: .35rem .9rem .35rem .75rem; }
-      .sk-tags li { font-size: .6rem; padding: .3rem .65rem; }
+      .sk-info { margin: .2rem 0 .5rem; }
+      .sk-slide { gap: .65rem; }
+      .sk-head h3 { font-size: 1.8rem; }
+      .sk-ico { width: 42px; height: 42px; font-size: 1.3rem; border-radius: 11px; }
+      .sk-desc { font-size: .84rem; line-height: 1.6; }
+      .sk-stat strong { font-size: 1.8rem; }
       .sk-cta span { padding: .75rem 1rem; }
-      .sk-nav { flex-wrap: nowrap; justify-content: space-between; gap: 0; margin-top: .5rem; padding-right: 2.4rem; }
+      .sk-nav { grid-template-columns: repeat(8, auto); justify-content: space-between; padding-top: .5rem; gap: 0; }
       .sk-nav .n { display: none; }
-      .sk-nav button { font-size: .68rem; padding: .35rem .45rem; }
-      .sk-cap { font-size: .58rem; right: .7rem; bottom: .55rem; }
+      .sk-nav { padding-right: 2.6rem; }
+      .sk-nav button { font-size: .72rem; padding: .35rem .15rem; }
+      .sk-cap { font-size: .6rem; bottom: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .sk-stack, .sk-layer, .sk-slide, .sk-ft, .sk-fl, .sk-fr, .sk-bar span { transition: none !important; }
+      .sk-stack, .sk-layer, .sk-slide, .sk-ft, .sk-fl, .sk-fr { transition: none !important; }
     }
 
   </style>
@@ -1833,58 +1818,48 @@
           <a class="sk-cta" href="#projects" tabindex="-1"><span>See it in my projects</span><i>↗</i></a>
         </article>
             </div>
-            <div class="sk-bar" aria-hidden="true"><span id="skBar"></span></div>
             <ol class="sk-nav" aria-label="Skills"><li><button type="button" data-i="0" class="is-active"><em>01</em><span class="n">Flutter</span></button></li><li><button type="button" data-i="1" class=""><em>02</em><span class="n">Dart</span></button></li><li><button type="button" data-i="2" class=""><em>03</em><span class="n">UI/UX Design</span></button></li><li><button type="button" data-i="3" class=""><em>04</em><span class="n">Git &amp; GitHub</span></button></li><li><button type="button" data-i="4" class=""><em>05</em><span class="n">MongoDB</span></button></li><li><button type="button" data-i="5" class=""><em>06</em><span class="n">Kotlin</span></button></li><li><button type="button" data-i="6" class=""><em>07</em><span class="n">Android</span></button></li><li><button type="button" data-i="7" class=""><em>08</em><span class="n">iOS Development</span></button></li></ol>
           </div>
           <div class="sk-right">
-            <div class="sk-tag">8 layers · scroll</div>
             <svg class="sk-svg" viewBox="0 0 700 690" aria-hidden="true" focusable="false">
         <g class="sk-stack" id="skStack">
         <g class="sk-layer" data-i="7">
-          <polygon class="sk-fl" points="80.0,525.0 270.0,620.0 270.0,648.0 80.0,553.0"/><polygon class="sk-fr" points="270.0,620.0 460.0,525.0 460.0,553.0 270.0,648.0"/><polygon class="sk-ft" points="270.0,430.0 460.0,525.0 270.0,620.0 80.0,525.0"/>
-          <path class="sk-grid" d="M107.1,511.4L297.1,606.4M107.1,538.6L297.1,443.6M134.3,497.9L324.3,592.9M134.3,552.1L324.3,457.1M161.4,484.3L351.4,579.3M161.4,565.7L351.4,470.7M188.6,470.7L378.6,565.7M188.6,579.3L378.6,484.3M215.7,457.1L405.7,552.1M215.7,592.9L405.7,497.9M242.9,443.6L432.9,538.6M242.9,606.4L432.9,511.4"/><text class="sk-big" text-anchor="middle" transform="matrix(0.894,-0.447,0.894,0.447,250.3,519.2)">08</text>
-          <text class="sk-num" transform="matrix(0.894,-0.447,0.894,0.447,135.1,543.9)">08</text>
-          <text class="sk-lbl" transform="matrix(0.894,-0.447,0,1,283.3,628.4)">IOS DEVELOPMENT</text>
+          <polygon class="sk-fl" points="80.0,497.0 270.0,592.0 270.0,614.0 80.0,519.0"/><polygon class="sk-fr" points="270.0,592.0 460.0,497.0 460.0,519.0 270.0,614.0"/><polygon class="sk-ft" points="270.0,402.0 460.0,497.0 270.0,592.0 80.0,497.0"/>
+          <text class="sk-num" transform="matrix(0.894,-0.447,0.894,0.447,135.1,515.8)">08</text>
+          <text class="sk-lbl" transform="matrix(0.894,-0.447,0,1,283.3,600.4)">IOS DEVELOPMENT</text>
         </g>
 <g class="sk-layer" data-i="6">
-          <polygon class="sk-fl" points="80.0,475.0 270.0,570.0 270.0,598.0 80.0,503.0"/><polygon class="sk-fr" points="270.0,570.0 460.0,475.0 460.0,503.0 270.0,598.0"/><polygon class="sk-ft" points="270.0,380.0 460.0,475.0 270.0,570.0 80.0,475.0"/>
-          <path class="sk-grid" d="M107.1,461.4L297.1,556.4M107.1,488.6L297.1,393.6M134.3,447.9L324.3,542.9M134.3,502.1L324.3,407.1M161.4,434.3L351.4,529.3M161.4,515.7L351.4,420.7M188.6,420.7L378.6,515.7M188.6,529.3L378.6,434.3M215.7,407.1L405.7,502.1M215.7,542.9L405.7,447.9M242.9,393.6L432.9,488.6M242.9,556.4L432.9,461.4"/><text class="sk-big" text-anchor="middle" transform="matrix(0.894,-0.447,0.894,0.447,250.3,469.2)">07</text>
-          <text class="sk-num" transform="matrix(0.894,-0.447,0.894,0.447,135.1,493.8)">07</text>
-          <text class="sk-lbl" transform="matrix(0.894,-0.447,0,1,283.3,578.4)">ANDROID</text>
+          <polygon class="sk-fl" points="80.0,451.0 270.0,546.0 270.0,568.0 80.0,473.0"/><polygon class="sk-fr" points="270.0,546.0 460.0,451.0 460.0,473.0 270.0,568.0"/><polygon class="sk-ft" points="270.0,356.0 460.0,451.0 270.0,546.0 80.0,451.0"/>
+          <text class="sk-num" transform="matrix(0.894,-0.447,0.894,0.447,135.1,469.8)">07</text>
+          <text class="sk-lbl" transform="matrix(0.894,-0.447,0,1,283.3,554.4)">ANDROID</text>
         </g>
 <g class="sk-layer" data-i="5">
-          <polygon class="sk-fl" points="80.0,425.0 270.0,520.0 270.0,548.0 80.0,453.0"/><polygon class="sk-fr" points="270.0,520.0 460.0,425.0 460.0,453.0 270.0,548.0"/><polygon class="sk-ft" points="270.0,330.0 460.0,425.0 270.0,520.0 80.0,425.0"/>
-          <path class="sk-grid" d="M107.1,411.4L297.1,506.4M107.1,438.6L297.1,343.6M134.3,397.9L324.3,492.9M134.3,452.1L324.3,357.1M161.4,384.3L351.4,479.3M161.4,465.7L351.4,370.7M188.6,370.7L378.6,465.7M188.6,479.3L378.6,384.3M215.7,357.1L405.7,452.1M215.7,492.9L405.7,397.9M242.9,343.6L432.9,438.6M242.9,506.4L432.9,411.4"/><text class="sk-big" text-anchor="middle" transform="matrix(0.894,-0.447,0.894,0.447,250.3,419.2)">06</text>
-          <text class="sk-num" transform="matrix(0.894,-0.447,0.894,0.447,135.1,443.8)">06</text>
-          <text class="sk-lbl" transform="matrix(0.894,-0.447,0,1,283.3,528.4)">KOTLIN</text>
+          <polygon class="sk-fl" points="80.0,405.0 270.0,500.0 270.0,522.0 80.0,427.0"/><polygon class="sk-fr" points="270.0,500.0 460.0,405.0 460.0,427.0 270.0,522.0"/><polygon class="sk-ft" points="270.0,310.0 460.0,405.0 270.0,500.0 80.0,405.0"/>
+          <text class="sk-num" transform="matrix(0.894,-0.447,0.894,0.447,135.1,423.8)">06</text>
+          <text class="sk-lbl" transform="matrix(0.894,-0.447,0,1,283.3,508.4)">KOTLIN</text>
         </g>
 <g class="sk-layer" data-i="4">
-          <polygon class="sk-fl" points="80.0,375.0 270.0,470.0 270.0,498.0 80.0,403.0"/><polygon class="sk-fr" points="270.0,470.0 460.0,375.0 460.0,403.0 270.0,498.0"/><polygon class="sk-ft" points="270.0,280.0 460.0,375.0 270.0,470.0 80.0,375.0"/>
-          <path class="sk-grid" d="M107.1,361.4L297.1,456.4M107.1,388.6L297.1,293.6M134.3,347.9L324.3,442.9M134.3,402.1L324.3,307.1M161.4,334.3L351.4,429.3M161.4,415.7L351.4,320.7M188.6,320.7L378.6,415.7M188.6,429.3L378.6,334.3M215.7,307.1L405.7,402.1M215.7,442.9L405.7,347.9M242.9,293.6L432.9,388.6M242.9,456.4L432.9,361.4"/><text class="sk-big" text-anchor="middle" transform="matrix(0.894,-0.447,0.894,0.447,250.3,369.2)">05</text>
-          <text class="sk-num" transform="matrix(0.894,-0.447,0.894,0.447,135.1,393.8)">05</text>
-          <text class="sk-lbl" transform="matrix(0.894,-0.447,0,1,283.3,478.4)">MONGODB</text>
+          <polygon class="sk-fl" points="80.0,359.0 270.0,454.0 270.0,476.0 80.0,381.0"/><polygon class="sk-fr" points="270.0,454.0 460.0,359.0 460.0,381.0 270.0,476.0"/><polygon class="sk-ft" points="270.0,264.0 460.0,359.0 270.0,454.0 80.0,359.0"/>
+          <text class="sk-num" transform="matrix(0.894,-0.447,0.894,0.447,135.1,377.8)">05</text>
+          <text class="sk-lbl" transform="matrix(0.894,-0.447,0,1,283.3,462.4)">MONGODB</text>
         </g>
 <g class="sk-layer" data-i="3">
-          <polygon class="sk-fl" points="80.0,325.0 270.0,420.0 270.0,448.0 80.0,353.0"/><polygon class="sk-fr" points="270.0,420.0 460.0,325.0 460.0,353.0 270.0,448.0"/><polygon class="sk-ft" points="270.0,230.0 460.0,325.0 270.0,420.0 80.0,325.0"/>
-          <path class="sk-grid" d="M107.1,311.4L297.1,406.4M107.1,338.6L297.1,243.6M134.3,297.9L324.3,392.9M134.3,352.1L324.3,257.1M161.4,284.3L351.4,379.3M161.4,365.7L351.4,270.7M188.6,270.7L378.6,365.7M188.6,379.3L378.6,284.3M215.7,257.1L405.7,352.1M215.7,392.9L405.7,297.9M242.9,243.6L432.9,338.6M242.9,406.4L432.9,311.4"/><text class="sk-big" text-anchor="middle" transform="matrix(0.894,-0.447,0.894,0.447,250.3,319.2)">04</text>
-          <text class="sk-num" transform="matrix(0.894,-0.447,0.894,0.447,135.1,343.8)">04</text>
-          <text class="sk-lbl" transform="matrix(0.894,-0.447,0,1,283.3,428.4)">GIT &amp; GITHUB</text>
+          <polygon class="sk-fl" points="80.0,313.0 270.0,408.0 270.0,430.0 80.0,335.0"/><polygon class="sk-fr" points="270.0,408.0 460.0,313.0 460.0,335.0 270.0,430.0"/><polygon class="sk-ft" points="270.0,218.0 460.0,313.0 270.0,408.0 80.0,313.0"/>
+          <text class="sk-num" transform="matrix(0.894,-0.447,0.894,0.447,135.1,331.8)">04</text>
+          <text class="sk-lbl" transform="matrix(0.894,-0.447,0,1,283.3,416.4)">GIT &amp; GITHUB</text>
         </g>
 <g class="sk-layer" data-i="2">
-          <polygon class="sk-fl" points="80.0,275.0 270.0,370.0 270.0,398.0 80.0,303.0"/><polygon class="sk-fr" points="270.0,370.0 460.0,275.0 460.0,303.0 270.0,398.0"/><polygon class="sk-ft" points="270.0,180.0 460.0,275.0 270.0,370.0 80.0,275.0"/>
-          <path class="sk-grid" d="M107.1,261.4L297.1,356.4M107.1,288.6L297.1,193.6M134.3,247.9L324.3,342.9M134.3,302.1L324.3,207.1M161.4,234.3L351.4,329.3M161.4,315.7L351.4,220.7M188.6,220.7L378.6,315.7M188.6,329.3L378.6,234.3M215.7,207.1L405.7,302.1M215.7,342.9L405.7,247.9M242.9,193.6L432.9,288.6M242.9,356.4L432.9,261.4"/><text class="sk-big" text-anchor="middle" transform="matrix(0.894,-0.447,0.894,0.447,250.3,269.2)">03</text>
-          <text class="sk-num" transform="matrix(0.894,-0.447,0.894,0.447,135.1,293.8)">03</text>
-          <text class="sk-lbl" transform="matrix(0.894,-0.447,0,1,283.3,378.4)">UI/UX DESIGN</text>
+          <polygon class="sk-fl" points="80.0,267.0 270.0,362.0 270.0,384.0 80.0,289.0"/><polygon class="sk-fr" points="270.0,362.0 460.0,267.0 460.0,289.0 270.0,384.0"/><polygon class="sk-ft" points="270.0,172.0 460.0,267.0 270.0,362.0 80.0,267.0"/>
+          <text class="sk-num" transform="matrix(0.894,-0.447,0.894,0.447,135.1,285.9)">03</text>
+          <text class="sk-lbl" transform="matrix(0.894,-0.447,0,1,283.3,370.4)">UI/UX DESIGN</text>
         </g>
 <g class="sk-layer" data-i="1">
-          <polygon class="sk-fl" points="80.0,225.0 270.0,320.0 270.0,348.0 80.0,253.0"/><polygon class="sk-fr" points="270.0,320.0 460.0,225.0 460.0,253.0 270.0,348.0"/><polygon class="sk-ft" points="270.0,130.0 460.0,225.0 270.0,320.0 80.0,225.0"/>
-          <path class="sk-grid" d="M107.1,211.4L297.1,306.4M107.1,238.6L297.1,143.6M134.3,197.9L324.3,292.9M134.3,252.1L324.3,157.1M161.4,184.3L351.4,279.3M161.4,265.7L351.4,170.7M188.6,170.7L378.6,265.7M188.6,279.3L378.6,184.3M215.7,157.1L405.7,252.1M215.7,292.9L405.7,197.9M242.9,143.6L432.9,238.6M242.9,306.4L432.9,211.4"/><text class="sk-big" text-anchor="middle" transform="matrix(0.894,-0.447,0.894,0.447,250.3,219.2)">02</text>
-          <text class="sk-num" transform="matrix(0.894,-0.447,0.894,0.447,135.1,243.8)">02</text>
-          <text class="sk-lbl" transform="matrix(0.894,-0.447,0,1,283.3,328.4)">DART</text>
+          <polygon class="sk-fl" points="80.0,221.0 270.0,316.0 270.0,338.0 80.0,243.0"/><polygon class="sk-fr" points="270.0,316.0 460.0,221.0 460.0,243.0 270.0,338.0"/><polygon class="sk-ft" points="270.0,126.0 460.0,221.0 270.0,316.0 80.0,221.0"/>
+          <text class="sk-num" transform="matrix(0.894,-0.447,0.894,0.447,135.1,239.8)">02</text>
+          <text class="sk-lbl" transform="matrix(0.894,-0.447,0,1,283.3,324.4)">DART</text>
         </g>
 <g class="sk-layer is-active" data-i="0">
-          <polygon class="sk-fl" points="80.0,175.0 270.0,270.0 270.0,298.0 80.0,203.0"/><polygon class="sk-fr" points="270.0,270.0 460.0,175.0 460.0,203.0 270.0,298.0"/><polygon class="sk-ft" points="270.0,80.0 460.0,175.0 270.0,270.0 80.0,175.0"/>
-          <path class="sk-grid" d="M107.1,161.4L297.1,256.4M107.1,188.6L297.1,93.6M134.3,147.9L324.3,242.9M134.3,202.1L324.3,107.1M161.4,134.3L351.4,229.3M161.4,215.7L351.4,120.7M188.6,120.7L378.6,215.7M188.6,229.3L378.6,134.3M215.7,107.1L405.7,202.1M215.7,242.9L405.7,147.9M242.9,93.6L432.9,188.6M242.9,256.4L432.9,161.4"/><text class="sk-big" text-anchor="middle" transform="matrix(0.894,-0.447,0.894,0.447,250.3,169.2)">01</text>
+          <polygon class="sk-fl" points="80.0,175.0 270.0,270.0 270.0,292.0 80.0,197.0"/><polygon class="sk-fr" points="270.0,270.0 460.0,175.0 460.0,197.0 270.0,292.0"/><polygon class="sk-ft" points="270.0,80.0 460.0,175.0 270.0,270.0 80.0,175.0"/>
           <text class="sk-num" transform="matrix(0.894,-0.447,0.894,0.447,135.1,193.8)">01</text>
           <text class="sk-lbl" transform="matrix(0.894,-0.447,0,1,283.3,278.4)">FLUTTER</text>
         </g>
@@ -3551,8 +3526,7 @@
   var btns = [].slice.call(tr.querySelectorAll('.sk-nav button'));
   var stack = document.getElementById('skStack');
   var cap = document.getElementById('skCap');
-  var N = slides.length, STEP = 50, cur = -1, ticking = false;
-  var bar = document.getElementById("skBar");
+  var N = slides.length, STEP = 46, cur = -1, ticking = false;
   var NAMES = ['flutter', 'dart', 'ui/ux design', 'git & github', 'mongodb', 'kotlin', 'android', 'ios development'];
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -3569,7 +3543,6 @@
     btns.forEach(function (b, j) { b.classList.toggle('is-active', j === i); });
     stack.style.transform = 'translateY(' + (-i * STEP) + 'px)';
     cap.textContent = pad(i + 1) + ' · ' + NAMES[i] + ' layer';
-    if (bar) bar.style.width = ((i + 1) / N * 100) + '%';
   }
   function range() { return Math.max(1, tr.offsetHeight - window.innerHeight); }
   function update() {
