@@ -1656,7 +1656,7 @@
         <div class="hero-btns">
           <a href="#projects" class="btn btn-primary">View Projects</a>
           <a href="#contact" class="btn btn-outline">Get in Touch</a>
-          <a href="Tamim_Resume.pdf" download="Tamim_Resume" class="btn btn-outline"><i class="fas fa-download" style="margin-right:0.4rem"></i>Download Resume</a>
+          <a href="Tamim_Resume.pdf" target="_blank" rel="noopener" class="btn btn-outline"><i class="fas fa-download" style="margin-right:0.4rem"></i>Download Resume</a>
         </div>
       </div>
 
@@ -1687,7 +1687,7 @@
                 <a href="https://wa.me/8801791136081" data-app="wa" target="_blank" rel="noopener" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
                 <a href="mailto:tamiim6050@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
                 <a href="#contact" title="Contact"><i class="fas fa-comment-dots"></i></a>
-                <a href="Tamim_Resume.pdf" download="Tamim_Resume" title="Resume"><i class="fas fa-file-arrow-down"></i></a>
+                <a href="Tamim_Resume.pdf" target="_blank" rel="noopener" title="Resume"><i class="fas fa-file-arrow-down"></i></a>
               </div>
             </div>
           </div>
@@ -2657,7 +2657,7 @@
       { t: 'Copy email address', k: 'copy email', i: 'fa-copy', h: 'copy', f: function () {
           var m = 'tamiim6050@gmail.com';
           if (navigator.clipboard) navigator.clipboard.writeText(m).then(function () { toast('Email copied ✓'); }, function () { toast(m); }); else toast(m); } },
-      { t: 'Download resume', k: 'resume cv pdf download', i: 'fa-download', h: 'file', f: function () { var a = document.createElement('a'); a.href = 'Tamim_Resume.pdf'; a.download = 'Tamim_Resume'; document.body.appendChild(a); a.click(); a.remove(); } }
+      { t: 'Download resume', k: 'resume cv pdf download', i: 'fa-download', h: 'file', f: function () { window.open('Tamim_Resume.pdf', '_blank', 'noopener'); } }
     ];
     function render() {
       var q = input.value.trim().toLowerCase();
@@ -2926,7 +2926,7 @@
       fb: { l: 'Facebook', h: 'https://www.facebook.com/likhon.hassan.319/' },
       ig: { l: 'Instagram', h: 'https://www.instagram.com/tamimkhan2455/' },
       reg: { l: 'Reganto IT Solution', h: 'https://regantoitsolution.com/' },
-      cv: { l: 'Download resume', h: 'Tamim_Resume.pdf', dl: 1 },
+      cv: { l: 'Download resume', h: 'Tamim_Resume.pdf' },
       mm: { l: 'MemoryMiles repo', h: 'https://github.com/tamiie56/memory_miles_flutter' },
       mb: { l: 'MangaBD repo', h: 'https://github.com/tamiie56/mangabd' },
       inn: { l: 'InfiniNotes repo', h: 'https://github.com/tamiie56/infininotes' },
@@ -3094,8 +3094,8 @@
       'Tamim er profile-gulo: GitHub @tamiie56, LinkedIn (Tamim Chad Likhon), YouTube @tamim4428, Facebook (likhon.hassan.319) ar Instagram @tamimkhan2455.',
       { links: [LK.gh, LK.li, LK.yt, LK.fb, LK.ig], chips: ['contact', 'stats'] });
     I('resume', ['resume^5', 'cv^5', 'রিজিউমি^5', 'সিভি^5', 'curriculum^3', 'biodata^4', 'bio data^4', 'download^2'],
-      "You can download Tamim's resume (PDF) with the button below.",
-      'Tamim er resume (PDF) niche button theke download korte paro.',
+      "You can view or download Tamim's resume (PDF) with the button below.",
+      'Tamim er resume (PDF) niche button theke dekhte ba download korte paro.',
       { links: [LK.cv], chips: ['contact', 'projects'] });
     I('hire', ['available^4', 'availability^4', 'open to work^5', 'hire^4', 'hiring^4', 'freelance^4', 'freelancing^4', 'opportunity^3', 'opportunities^3', 'collaborate^3', 'collaboration^3', 'recruit^3', 'interview^2', 'work together^3', 'job offer^3', 'kaj dite^3', 'project dite^3', 'kaj korte parbe^4', 'free ache^3'],
       "Yes — Tamim is open to professional opportunities, collaborations and conversations about Flutter & mobile development. Freelance availability isn't mentioned on the site, so ask him directly. He replies within 24 hours.",
@@ -3262,7 +3262,7 @@
         r.links.forEach(function (l) {
           var a;
           if (l.go) { a = el('button', 'mc-lk', l.l); a.type = 'button'; a.addEventListener('click', function () { goTo(l.go); }); }
-          else { a = el('a', 'mc-lk', l.l); a.href = l.h; if (/^https?:/.test(l.h)) { a.target = '_blank'; a.rel = 'noopener'; } if (l.dl) a.setAttribute('download', 'Tamim_Resume'); }
+          else { a = el('a', 'mc-lk', l.l); a.href = l.h; if (/^https?:/.test(l.h) || /\.pdf$/i.test(l.h)) { a.target = '_blank'; a.rel = 'noopener'; } if (l.dl) a.setAttribute('download', 'Tamim_Resume'); }
           row.appendChild(a);
         });
         m.appendChild(row);
