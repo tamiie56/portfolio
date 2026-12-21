@@ -920,6 +920,8 @@
     @keyframes mblink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
     .mascot.static { left: auto; top: auto; right: 12px; bottom: 64px; pointer-events: auto; cursor: pointer; transform: none !important; }
     .mascot.static svg { width: 38px; height: 61px; }
+    @media (min-width: 769px) and (hover: hover) { .mascot.static { right: 24px; bottom: 24px; } .mascot.static svg { width: 50px; height: 80px; } }
+    .mascot.static:hover svg { animation-duration: 1.4s; }
     .m-bubble { pointer-events: none; position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%) scale(.85); transform-origin: bottom center; width: max-content; max-width: 190px; background: var(--white); color: var(--bg); font: 500 .72rem/1.4 'Hind Siliguri', 'Inter', sans-serif; padding: .45rem .75rem; border-radius: 12px; opacity: 0; transition: opacity .25s, transform .25s; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
     .m-bubble.show { opacity: 1; transform: translateX(-50%) scale(1); }
     .mascot.flip .m-bubble { left: auto; right: 0; transform: scale(.85); transform-origin: bottom right; }
@@ -2705,7 +2707,7 @@
     /* ───────── mascot ───────── */
     var mascot = $('mascot'), bub = $('mBubble');
     var coarse = window.matchMedia && (matchMedia('(pointer: coarse)').matches || !matchMedia('(hover: hover)').matches);
-    var hints = ['Click me to chat ☕', 'Press Ctrl+Q to open chatbot', 'Catch me & click — ask anything about Tamim!', 'Ctrl+Q → chatbot ☕', 'Psst… I know everything about Tamim 👀 click me', 'Fast cursor = you can catch me 😄'], hi = 0;
+    var hints = ['Click me to chat ☕', 'Press Ctrl+Q to open chatbot', 'Click me — ask anything about Tamim!', 'Ctrl+Q → chatbot ☕', 'Psst… I know everything about Tamim 👀 click me'], hi = 0;
     var tips = ['One cold coffee = 1 bug fixed ☕', 'Press i to inspect the widget tree', 'Try Ctrl+K — command palette', 'প্যারা নাই ভাই!', 'Psst… press d 👀', 'Click a project for its case study', 'flutter doctor says: all good ✓'];
     if (coarse) {
       hints = ['Tap me to chat ☕', 'Psst… I know everything about Tamim 👀 tap me', 'Ask me anything about Tamim!', 'Tap me — I answer in Bangla & English ☕'];
@@ -2723,32 +2725,8 @@
     mascot.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openChat(); } });
     function applyMascot() { mascot.style.display = mOff ? 'none' : ''; }
     applyMascot();
-    if (coarse) {
-      mascot.classList.add('static');
-    } else {
-      var MW = 50, MH = 80, GAPX = 64, GAPY = 52;
-      var x = innerWidth - 130, y = innerHeight - 150, tx = x, ty = y, last = 0, held = false, mx = 0, my = 0;
-      function aim() {
-        /* stay clear of the cursor; flip to the other side near screen edges */
-        tx = (mx + GAPX + MW > innerWidth - 6) ? mx - GAPX - MW : mx + GAPX;
-        ty = (my + GAPY + MH > innerHeight - 6) ? my - GAPY - MH : my + GAPY;
-      }
-      window.addEventListener('mousemove', function (e) { mx = e.clientX; my = e.clientY; if (!held) aim(); }, { passive: true });
-      /* caught it! freeze while the cursor is on the mascot so it can be clicked */
-      mascot.addEventListener('mouseenter', function () { held = true; tx = x; ty = y; say('Caught me! Click to chat ☕', 2200); });
-      mascot.addEventListener('mouseleave', function () { held = false; aim(); });
-      (function loop(t) {
-        /* frame-rate independent easing + whole-pixel positions = no blur / ghosting on fast moves */
-        var dt = Math.min(64, t - last || 16); last = t;
-        var k = reduce ? 1 : 1 - Math.exp(-dt / 110);
-        x += (tx - x) * k; y += (ty - y) * k;
-        var cx = Math.round(Math.max(6, Math.min(innerWidth - MW - 4, x))), cy = Math.round(Math.max(6, Math.min(innerHeight - MH - 4, y)));
-        mascot.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
-        mascot.classList.toggle('flip', cx > innerWidth - 230);
-        mascot.classList.toggle('down', cy < 90);
-        requestAnimationFrame(loop);
-      })(0);
-    }
+    /* fixed bottom-right, like a chat widget (desktop + mobile) */
+    mascot.classList.add('static');
     setTimeout(function () { say(coarse ? 'Hi 👋 ami Cold Coffee ☕ — tap me to chat!' : 'Hi 👋 ami Cold Coffee ☕ — click me to chat!', 3600); }, 2800);
     setInterval(hint, 7000);
     var pm = $('para'); if (pm && 'MutationObserver' in window) new MutationObserver(function () { if (pm.classList.contains('done')) say('প্যারাহীন! ☕🎉', 3600); }).observe(pm, { attributes: true, attributeFilter: ['class'] });
