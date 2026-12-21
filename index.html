@@ -1295,6 +1295,30 @@
     .doc-body .dl.n { padding-left: 0; text-indent: 0; }
     .doc-body .caret { display: inline-block; }
 
+    /* interactive terminal + typing speed test */
+    .doc-body.term { cursor: text; min-height: 21em; line-height: 1.8; }
+    .term .dl { padding-left: 0; text-indent: 0; }
+    .term .dim { color: #7d8aa3; }
+    .term b { color: #fff; font-weight: 600; }
+    .term .gr { color: #6ee06e; font-weight: 600; }
+    .term .er { color: #ff7b7b; }
+    .term .hl { color: #67e8f9; }
+    .t-row { display: flex; align-items: center; gap: .6rem; margin-top: .25rem; }
+    .t-ps { color: #6ee06e; font-weight: 600; white-space: nowrap; }
+    .t-in { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; padding: 0; color: #e2eaf7; caret-color: #e2eaf7; font: inherit; }
+    .t-in::placeholder { color: #55617a; }
+    .t-row.tm { height: 0; margin: 0; overflow: hidden; }
+    .t-row.tm .t-ps { display: none; }
+    .t-in.sink { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+    .tt { font-size: 1.02em; line-height: 2; letter-spacing: .01em; word-break: break-word; margin: .5rem 0 .3rem; padding: .9rem 1rem; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); user-select: none; }
+    .tt span { color: #5d6a83; border-radius: 3px; }
+    .tt span.ok { color: #e8f0ff; }
+    .tt span.bad { color: #ff7b7b; background: rgba(255,90,90,.18); }
+    .tt span.cur { color: #fff; background: rgba(103,232,249,.28); box-shadow: 0 0 0 1px rgba(103,232,249,.5) inset; }
+    .t-stat { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; font-size: .9em; color: #9fb0cc; }
+    .t-stat b { color: #67e8f9; }
+    @media (max-width: 768px) { .t-in { font-size: 16px; } .t-ps { font-size: .66rem; } .tt { padding: .7rem .75rem; } }
+
     /* browsers without backdrop-filter: fall back to a more opaque panel */
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
       .skill-card, .project-card, .tl-content, .contact-link, .social-item, .form-card, .gh, .fact, .brand-banner, .cmd, .mc-panel, .mobile-drawer, .cs, .para, nav, .stat, footer { background: var(--card); }
@@ -1750,10 +1774,13 @@
     <div class="doctor reveal" id="doctor">
       <div class="doc-bar">
         <span class="cb r"></span><span class="cb y"></span><span class="cb g"></span>
-        <span class="doc-title">tamim@dhaka — flutter doctor</span>
-        <button class="doc-rerun" id="docRerun" type="button">↻ run again</button>
+        <span class="doc-title">zsh — tamim-portfolio — 80x24</span>
+        <button class="doc-rerun" id="docRerun" type="button">↻ reset</button>
       </div>
-      <pre class="doc-body" id="docBody" aria-label="flutter doctor output summarising my skills"><span class="dl n"><span class="p">$</span> flutter doctor</span><span class="dl n">Doctor summary:</span><span class="dl"><span class="ok">[✓]</span> Flutter     — primary, cross-platform apps</span><span class="dl"><span class="ok">[✓]</span> Dart        — primary language</span><span class="dl"><span class="ok">[✓]</span> Android     — deep focus, from architecture to Play Store</span><span class="dl"><span class="ok">[✓]</span> UI/UX       — clean, intuitive interfaces</span><span class="dl"><span class="ok">[✓]</span> Git/GitHub  — version control &amp; collaboration</span><span class="dl"><span class="ok">[✓]</span> MongoDB     — working with NoSQL backends</span><span class="dl"><span class="wn">[!]</span> Kotlin      — learning native Android</span><span class="dl"><span class="wn">[!]</span> iOS         — goal: full iOS capability</span><span class="dl n">&nbsp;</span><span class="dl n"><span class="wn">!</span> Found 2 items on my learning roadmap. No blockers.</span></pre>
+      <div class="doc-body term" id="docBody" aria-label="Interactive terminal with a typing speed test">
+        <div id="tLog" aria-live="polite"></div>
+        <div class="t-row" id="tRow"><span class="t-ps">visitor@tamim-portfolio:~$</span><input class="t-in" id="tIn" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Terminal input" placeholder='type a command… (try "typing")'></div>
+      </div>
     </div>
 
     <div class="sk-track" id="skTrack">
@@ -2560,51 +2587,117 @@
     var toastT;
     function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2200); }
 
-    /* ── flutter doctor ── */
-    var doc = $('docBody'), docRunning = false, docTimers = [];
-    var lines = [
-      '<span class="ok">[✓]</span> Flutter     — primary, cross-platform apps',
-      '<span class="ok">[✓]</span> Dart        — primary language',
-      '<span class="ok">[✓]</span> Android     — deep focus, from architecture to Play Store',
-      '<span class="ok">[✓]</span> UI/UX       — clean, intuitive interfaces',
-      '<span class="ok">[✓]</span> Git/GitHub  — version control &amp; collaboration',
-      '<span class="ok">[✓]</span> MongoDB     — working with NoSQL backends',
-      '<span class="wn">[!]</span> Kotlin      — learning native Android',
-      '<span class="wn">[!]</span> iOS         — goal: full iOS capability',
-      '',
-      '<span class="wn">!</span> Found 2 items on my learning roadmap. No blockers.'
+    /* ── terminal + typing speed test ── */
+    var tLog = $('tLog'), tRow = $('tRow'), tIn = $('tIn'), tBody = $('docBody');
+    var SENT = [
+      'Clean code is not written by following a set of rules. It is written by people who care about the next developer.',
+      'A good mobile app feels fast, looks simple and never makes the user think about how it was built.',
+      'First make it work, then make it right, then make it fast. Most bugs hide in the code we were sure was fine.',
+      'Every great product starts as a rough idea, a blank file and a cold coffee on a late night in Dhaka.',
+      'Flutter lets one codebase run everywhere, but a great interface still needs patience, taste and many small details.',
+      'Debugging is like being the detective in a crime movie where you are also the one who committed the crime.',
+      'Version control saves your work, your team and sometimes your whole weekend when something breaks in production.'
     ];
-    var finalHTML = doc.innerHTML;
-    function later(fn, ms) { docTimers.push(setTimeout(fn, ms)); }
-    function runDoctor() {
-      docTimers.forEach(clearTimeout); docTimers = [];
-      if (reduce) { doc.innerHTML = finalHTML; return; }
-      docRunning = true;
-      var cmd = 'flutter doctor', i = 0;
-      doc.innerHTML = '<span class="p">$</span> <span id="docTyped"></span><span class="caret"></span>';
-      (function type() {
-        var el = $('docTyped'); if (!el) return;
-        el.textContent = cmd.slice(0, ++i);
-        if (i < cmd.length) { later(type, 55); }
-        else { later(showLines, 450); }
-      })();
-      function showLines() {
-        var out = '<span class="dl n"><span class="p">$</span> ' + cmd + '</span><span class="dl n">Doctor summary:</span>', n = 0;
-        (function next() {
-          if (n >= lines.length) { doc.innerHTML = out; docRunning = false; return; }
-          var ln = lines[n++];
-          out += ln === '' ? '<span class="dl n">&nbsp;</span>' : '<span class="dl' + (/^<span class="(ok|wn)">\[/.test(ln) ? '' : ' n') + '">' + ln + '</span>';
-          doc.innerHTML = out + '<span class="caret"></span>';
-          later(next, lines[n - 1] === '' ? 250 : 420);
-        })();
+    var tMode = 'shell', tHist = [], tHi = 0, tLast = -1, tT = null, tTimer = null, tStart = 0, tTot = 0, tGood = 0, tSpans = [];
+    function esc(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+    function tLine(html) { var d = document.createElement('div'); d.className = 'dl n'; d.innerHTML = html === '' ? '&nbsp;' : html; tLog.appendChild(d); return d; }
+    function tFocus() { try { tIn.focus({ preventScroll: true }); } catch (e) { tIn.focus(); } }
+    function tIntro() {
+      tLog.innerHTML = '';
+      tLine('<span class="dim">Last login: ' + new Date().toDateString() + ' on ttys000</span>');
+      tLine('<span class="dim">Welcome to Tamim\'s portfolio shell.</span>');
+      tLine('<span class="dim">Type <b>typing</b> to start a typing speed test, or <b>help</b> for all commands.</span>');
+    }
+    function tEcho(cmd) { tLine('<span class="t-ps">visitor@tamim-portfolio:~$</span> ' + esc(cmd)); }
+    function tStop() {
+      clearInterval(tTimer); tTimer = null; tMode = 'shell';
+      tRow.classList.remove('tm'); tIn.classList.remove('sink'); tIn.removeAttribute('maxlength'); tIn.value = '';
+      var old = document.getElementById('ttWrap'); if (old) old.remove();
+    }
+    function tBest(w) { var b = 0; try { b = parseInt(localStorage.getItem('td_wpm') || '0', 10) || 0; if (w > b) { b = w; localStorage.setItem('td_wpm', String(w)); } } catch (e) { b = Math.max(b, w); } return b; }
+    function tStats() {
+      var v = tIn.value, el = tStart ? (performance.now() - tStart) / 1000 : 0, ok = 0;
+      for (var i = 0; i < v.length; i++) if (v.charAt(i) === tT.charAt(i)) ok++;
+      var wpm = el > 0.5 ? Math.round((ok / 5) / (el / 60)) : 0;
+      var acc = tTot ? Math.round(tGood / tTot * 100) : 100;
+      return { wpm: wpm, acc: acc, el: el };
+    }
+    function tPaint() {
+      var v = tIn.value;
+      for (var i = 0; i < tSpans.length; i++) {
+        var c = '';
+        if (i < v.length) c = v.charAt(i) === tT.charAt(i) ? 'ok' : 'bad'; else if (i === v.length) c = 'cur';
+        if (tSpans[i].className !== c) tSpans[i].className = c;
       }
+      var st = tStats(), s = document.getElementById('ttStat');
+      if (s) s.innerHTML = '<span>wpm <b>' + st.wpm + '</b></span><span>accuracy <b>' + st.acc + '%</b></span><span>time <b>' + st.el.toFixed(1) + 's</b></span><span class="dim">esc to quit</span>';
     }
-    var docEl = $('doctor');
-    if (docEl && 'IntersectionObserver' in window) {
-      var seen = false;
-      new IntersectionObserver(function (e, o) { if (e[0].isIntersecting && !seen) { seen = true; runDoctor(); o.disconnect(); } }, { threshold: 0.45 }).observe(docEl);
+    function tStartTest() {
+      var n; do { n = Math.floor(Math.random() * SENT.length); } while (n === tLast && SENT.length > 1); tLast = n; tT = SENT[n];
+      tMode = 'test'; tStart = 0; tTot = 0; tGood = 0; tIn.value = ''; tIn.maxLength = tT.length;
+      tRow.classList.add('tm'); tIn.classList.add('sink');
+      var w = document.createElement('div'); w.id = 'ttWrap';
+      var box = document.createElement('div'); box.className = 'tt'; box.setAttribute('aria-label', 'Type this text: ' + tT);
+      tSpans = []; for (var i = 0; i < tT.length; i++) { var sp = document.createElement('span'); sp.textContent = tT.charAt(i); box.appendChild(sp); tSpans.push(sp); }
+      var st = document.createElement('div'); st.className = 't-stat'; st.id = 'ttStat';
+      w.appendChild(box); w.appendChild(st); tLog.appendChild(w);
+      tPaint(); tFocus();
+      tTimer = setInterval(function () { if (tStart) tPaint(); }, 100);
     }
-    $('docRerun').addEventListener('click', runDoctor);
+    function tFinish() {
+      var st = tStats(), best = tBest(st.wpm), msg = st.wpm >= 80 ? 'blazing ⚡' : st.wpm >= 55 ? 'solid 🔥' : st.wpm >= 35 ? 'not bad 👍' : 'warming up ☕';
+      var box = document.querySelector('#ttWrap .tt'); tStop();
+      if (box) { var wrap = document.createElement('div'); wrap.className = 'tt'; wrap.innerHTML = box.innerHTML; tLog.appendChild(wrap); }
+      tLine('');
+      tLine('<span class="gr">✓ done</span> — <b>' + st.wpm + ' WPM</b> · accuracy <b>' + st.acc + '%</b> · time <b>' + st.el.toFixed(1) + 's</b> · ' + msg);
+      tLine('<span class="dim">personal best: ' + best + ' WPM — type <b>typing</b> to go again.</span>');
+      tScroll(); tFocus();
+    }
+    function tScroll() { /* keep the prompt in view without jumping the page */ }
+    function tRun(raw) {
+      var cmd = raw.trim(), c = cmd.toLowerCase().split(/\s+/)[0];
+      tEcho(cmd); if (!cmd) return;
+      tHist.push(cmd); tHi = tHist.length;
+      if (c === 'typing' || c === 'type' || c === 'speedtest' || c === 'wpm') { tStartTest(); return; }
+      if (c === 'clear' || c === 'cls') { tLog.innerHTML = ''; return; }
+      if (c === 'help' || c === '?') {
+        tLine('<b>typing</b>   <span class="dim">— start a typing speed test (WPM + accuracy)</span>');
+        tLine('<b>clear</b>    <span class="dim">— clear the screen</span>');
+        tLine('<b>whoami</b>   <span class="dim">— who are you?</span>');
+        tLine('<b>date</b>     <span class="dim">— current date &amp; time</span>');
+        tLine('<b>reset</b>    <span class="dim">— restart this terminal</span>');
+        return;
+      }
+      if (c === 'whoami') { tLine('visitor'); return; }
+      if (c === 'date') { tLine(new Date().toString()); return; }
+      if (c === 'reset') { tIntro(); return; }
+      if (c === 'sudo') { tLine('<span class="er">visitor is not in the sudoers file. This incident will be reported ☕</span>'); return; }
+      tLine('<span class="er">zsh: command not found: ' + esc(cmd.split(/\s+/)[0]) + '</span> <span class="dim">— try <b>help</b></span>');
+    }
+    tIn.addEventListener('keydown', function (e) {
+      if (tMode === 'test') {
+        if (e.key === 'Escape' || (e.ctrlKey && (e.key === 'c' || e.key === 'C'))) { e.preventDefault(); tStop(); tLine('<span class="dim">^C — test cancelled</span>'); tFocus(); return; }
+        if (e.key === 'Enter' || e.key === 'ArrowUp' || e.key === 'ArrowDown') e.preventDefault();
+        return;
+      }
+      if (e.key === 'Enter') { e.preventDefault(); var v = tIn.value; tIn.value = ''; tRun(v); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); if (tHist.length) { tHi = Math.max(0, tHi - 1); tIn.value = tHist[tHi] || ''; } }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); if (tHist.length) { tHi = Math.min(tHist.length, tHi + 1); tIn.value = tHist[tHi] || ''; } }
+      else if (e.key === 'l' && e.ctrlKey) { e.preventDefault(); tLog.innerHTML = ''; }
+    });
+    tIn.addEventListener('input', function (e) {
+      if (tMode !== 'test') return;
+      var v = tIn.value;
+      if (!tStart && v.length) tStart = performance.now();
+      if (e.inputType === 'insertText' && e.data && v.length) { tTot += e.data.length; if (v.charAt(v.length - 1) === tT.charAt(v.length - 1)) tGood += e.data.length; }
+      tPaint();
+      if (v.length >= tT.length) tFinish();
+    });
+    ['paste', 'drop', 'cut'].forEach(function (ev) { tIn.addEventListener(ev, function (e) { if (tMode === 'test') e.preventDefault(); }); });
+    tBody.addEventListener('click', function () { var sel = window.getSelection && String(window.getSelection()); if (!sel) tFocus(); });
+    $('docRerun').addEventListener('click', function () { tStop(); tIntro(); });
+    tIntro();
+    function runDoctor() { tStop(); tIntro(); tFocus(); }
 
     /* ── প্যারা meter ── */
     var para = $('para'), fill = $('paraFill'), pct = $('paraPct'), label = $('paraLabel'), done = false;
@@ -2650,7 +2743,7 @@
       { t: 'Chat with Mr. Cold Coffee', k: 'chat bot ask assistant mascot questions ctrl q', i: 'fa-comments', h: 'Ctrl Q', f: function () { window.TD && TD.chat && TD.chat(); } },
       { t: 'Show / hide mascot', k: 'mascot cup coffee character', i: 'fa-mug-hot', h: 'toggle', f: function () { window.TD && TD.mascot(); } },
       { t: 'Go to GitHub stats', k: 'github stats live repos', i: 'fa-chart-simple', h: 'goto', f: function () { go('ghStats'); } },
-      { t: 'Run flutter doctor', k: 'doctor skills flutter terminal', i: 'fa-stethoscope', h: 'run', f: function () { go('doctor'); setTimeout(runDoctor, 500); } },
+      { t: 'Typing speed test', k: 'typing speed test wpm terminal keyboard', i: 'fa-keyboard', h: 'run', f: function () { go('doctor'); setTimeout(function () { runDoctor(); var t = $('tIn'); t.value = 'typing'; t.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' })); }, 500); } },
       { t: 'Toggle theme (dark / light)', k: 'theme dark light mode', i: 'fa-circle-half-stroke', h: 'theme', f: function () { $('themeBtn').click(); } },
       { t: 'Open GitHub', k: 'github code repo', i: 'fa-brands fa-github', h: 'open', f: function () { open('https://github.com/tamiie56'); } },
       { t: 'Open LinkedIn', k: 'linkedin', i: 'fa-brands fa-linkedin-in', h: 'open', f: function () { open('https://www.linkedin.com/in/tamim-chad-likhon-206709389/'); } },
@@ -2708,10 +2801,10 @@
     var mascot = $('mascot'), bub = $('mBubble');
     var coarse = window.matchMedia && (matchMedia('(pointer: coarse)').matches || !matchMedia('(hover: hover)').matches);
     var hints = ['Click me to chat ☕', 'Press Ctrl+Q to open chatbot', 'Click me — ask anything about Tamim!', 'Ctrl+Q → chatbot ☕', 'Psst… I know everything about Tamim 👀 click me'], hi = 0;
-    var tips = ['One cold coffee = 1 bug fixed ☕', 'Press i to inspect the widget tree', 'Try Ctrl+K — command palette', 'প্যারা নাই ভাই!', 'Psst… press d 👀', 'Click a project for its case study', 'flutter doctor says: all good ✓'];
+    var tips = ['One cold coffee = 1 bug fixed ☕', 'Press i to inspect the widget tree', 'Try Ctrl+K — command palette', 'প্যারা নাই ভাই!', 'Psst… press d 👀', 'Click a project for its case study', 'Try the typing speed test in Skills ⌨️'];
     if (coarse) {
       hints = ['Tap me to chat ☕', 'Psst… I know everything about Tamim 👀 tap me', 'Ask me anything about Tamim!', 'Tap me — I answer in Bangla & English ☕'];
-      tips = ['One cold coffee = 1 bug fixed ☕', 'প্যারা নাই ভাই!', 'Tap a project for its case study', 'Menu → Command palette ⚡', 'flutter doctor says: all good ✓'];
+      tips = ['One cold coffee = 1 bug fixed ☕', 'প্যারা নাই ভাই!', 'Tap a project for its case study', 'Menu → Command palette ⚡', 'Try the typing speed test in Skills ⌨️'];
     }
     var bt, mOff = false;
     try { mOff = localStorage.getItem('td_mascot') === 'off'; } catch (e) {}
@@ -3099,10 +3192,10 @@
       function () { var t = ghText(); return t ? 'Live GitHub stats (@tamiie56):\n' + t : 'Live GitHub stats are on the page (they load from the GitHub API). Tap below to jump there.'; },
       function () { var t = ghText(); return t ? 'Live GitHub stats (@tamiie56):\n' + t : 'Live GitHub stats page-e ache (GitHub API theke load hoy). Niche click kore dekho.'; },
       { links: [G('ghStats'), LK.gh], chips: ['projects', 'skills'] });
-    I('site', ['easter egg^5', 'easter eggs^5', 'secret^3', 'hidden^3', 'shortcut^3', 'shortcuts^3', 'keyboard^3', 'inspect^4', 'debug^4', 'palette^4', 'command palette^5', 'ctrl k^5', 'flutter doctor^5', 'doctor^3', 'trick^3', 'features^3', 'ki ki features^5', 'mascot^3'],
-      'Try these:\n• press i → widget inspector\n• press d → DEBUG banner\n• press Ctrl+K → command palette\n• run the "flutter doctor" terminal in Skills\n• click me, or press Ctrl+Q (or c) → chat with me anytime ☕',
-      'Eigula try koro:\n• i chap → widget inspector\n• d chap → DEBUG banner\n• Ctrl+K → command palette\n• Skills section-er "flutter doctor" terminal run koro\n• amar upor click koro, ba Ctrl+Q (ba c) chap → chat koro ☕',
-      { links: [G('doctor', 'Open flutter doctor ↓')], chips: ['portfolio', 'skills', 'joke'] });
+    I('site', ['easter egg^5', 'easter eggs^5', 'secret^3', 'hidden^3', 'shortcut^3', 'shortcuts^3', 'keyboard^3', 'inspect^4', 'debug^4', 'palette^4', 'command palette^5', 'ctrl k^5', 'flutter doctor^3', 'typing^5', 'typing test^5', 'wpm^4', 'terminal^4', 'trick^3', 'features^3', 'ki ki features^5', 'mascot^3'],
+      'Try these:\n• press i → widget inspector\n• press d → DEBUG banner\n• press Ctrl+K → command palette\n• try the typing speed test terminal in Skills\n• click me, or press Ctrl+Q (or c) → chat with me anytime ☕',
+      'Eigula try koro:\n• i chap → widget inspector\n• d chap → DEBUG banner\n• Ctrl+K → command palette\n• Skills section-er terminal-e "typing" likhe typing speed test dao\n• amar upor click koro, ba Ctrl+Q (ba c) chap → chat koro ☕',
+      { links: [G('doctor', 'Open typing test ↓')], chips: ['portfolio', 'skills', 'joke'] });
 
     I('bot', ['who are you^5', 'what are you^5', 'your name^5', 'tumi ke^5', 'tui ke^5', 'apni ke^5', 'tomar nam^5', 'tomar naam^5', 'apnar nam^5', 'mister^3', 'mr coffee^4', 'mister cold coffee^5'],
       "I'm Mr. Cold Coffee ☕ — Tamim's portfolio mascot and assistant. Ask me about his skills, projects, experience, education, contact… English or Banglish both work.",
