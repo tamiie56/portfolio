@@ -1693,8 +1693,58 @@
       .pj-sec { padding: .75rem .9rem; }
       .pj-track .sk-stat strong { font-size: 1.4rem; }
     }
+
+    /* laptop mockup for web projects */
+    .pj-float { display: grid; place-items: center; }
+    .pj-float > * { grid-area: 1 / 1; }
+    .pj-phone, .pj-laptop { transition: opacity .55s ease, transform .9s cubic-bezier(.22, .9, .24, 1); }
+    .pj-phone.off { opacity: 0; pointer-events: none; transform: rotateY(-85deg) scale(.7); }
+    .pj-laptop.off { opacity: 0; pointer-events: none; transform: rotateY(-70deg) rotateX(8deg) scale(.7); }
+    .pj-laptop { --lw: min(96cqw, 150cqh, 640px); position: relative; width: var(--lw); font-size: calc(var(--lw) / 60); transform: rotateY(-14deg) rotateX(7deg) rotateZ(.8deg); transform-style: preserve-3d; cursor: pointer; outline: none; filter: drop-shadow(26px 36px 40px rgba(0, 0, 0, .35)) drop-shadow(0 0 40px color-mix(in srgb, var(--pj-acc) 28%, transparent)); }
+    .pj-laptop:focus-visible { outline: 3px solid var(--pj-acc); outline-offset: 6px; border-radius: 12px; }
+    .pj-laptop.swing { animation: pjswingl 1s cubic-bezier(.45, .05, .25, 1); }
+    @keyframes pjswingl {
+      0% { transform: rotateY(-14deg) rotateX(7deg) rotateZ(.8deg); }
+      45% { transform: rotateY(-62deg) rotateX(10deg) rotateZ(3deg) translateY(-14px) scale(.94); }
+      100% { transform: rotateY(-14deg) rotateX(7deg) rotateZ(.8deg); }
+    }
+    .lp-lid { position: relative; aspect-ratio: 16 / 10; background: #0a0f1c; border: .75em solid #0a0f1c; border-bottom-width: .9em; border-radius: 1em 1em .25em .25em; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+    .lp-cam { position: absolute; top: -.5em; left: 50%; width: .35em; height: .35em; border-radius: 50%; background: #2a3550; transform: translateX(-50%); }
+    .lp-screens { position: absolute; inset: 0; overflow: hidden; border-radius: .3em; background: #f6f8fc; }
+    .lp-base { position: relative; height: 1.15em; width: 112%; margin-left: -6%; background: linear-gradient(#cfd6e1, #8d97a8); border-radius: 0 0 1.6em 1.6em / 0 0 1em 1em; box-shadow: 0 .3em 0 rgba(0, 0, 0, .25); }
+    .lp-base::after { content: ""; position: absolute; top: 0; left: 50%; width: 16%; height: .45em; transform: translateX(-50%); background: #aab3c2; border-radius: 0 0 .6em .6em; }
+    .lp-scr { position: absolute; inset: 0; display: flex; flex-direction: column; color: #0b1220; background: #f6f8fc; opacity: 0; transform: translateY(6%) scale(.97); transition: opacity .45s ease, transform .8s cubic-bezier(.22, .9, .24, 1); font-family: var(--display); }
+    .lp-scr.is-active { opacity: 1; transform: none; transition-delay: .3s; }
+    .lp-bar { display: flex; align-items: center; gap: .55em; padding: .55em .8em; background: #e6ebf3; flex: none; }
+    .lp-bar i { width: .65em; height: .65em; border-radius: 50%; background: #c3ccda; }
+    .lp-bar i:nth-child(1) { background: #ff6159; } .lp-bar i:nth-child(2) { background: #ffbd2e; } .lp-bar i:nth-child(3) { background: #28c941; }
+    .lp-bar span { flex: 1; margin-left: .6em; font-family: var(--mono); font-size: .8em; background: #fff; border-radius: 99px; padding: .25em .9em; color: #55637a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lp-nav { display: flex; align-items: center; gap: 1em; padding: .8em 1.4em; flex: none; }
+    .lp-logo { width: 2em; height: 2em; border-radius: .55em; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .08); display: grid; place-items: center; overflow: hidden; flex: none; }
+    .lp-logo img { width: 80%; height: 80%; object-fit: contain; }
+    .lp-logo.face img { width: 100%; height: 100%; object-fit: cover; }
+    .lp-nav b { font-size: 1.1em; font-weight: 800; letter-spacing: -.02em; }
+    .lp-nav em { margin-left: auto; display: flex; gap: 1em; }
+    .lp-nav em u { display: block; width: 3.2em; height: .5em; border-radius: 9px; background: #cdd5e2; }
+    .lp-nav .lp-btn { font-size: .8em; font-weight: 700; color: #fff; background: var(--a); border-radius: 99px; padding: .55em 1.2em; }
+    .lp-hero { position: relative; margin: .3em 1.4em 0; border-radius: 1.2em; padding: 1.6em 1.8em; flex: 1; min-height: 0; background: linear-gradient(135deg, var(--a), var(--b)); color: #fff; display: flex; flex-direction: column; justify-content: center; gap: .6em; overflow: hidden; }
+    .lp-hero::after { content: ""; position: absolute; right: -5em; top: -6em; width: 17em; height: 17em; border-radius: 50%; background: rgba(0, 0, 0, .15); }
+    .lp-hero .ps-pill { position: relative; z-index: 1; }
+    .lp-hero strong { position: relative; z-index: 1; max-width: 70%; font-size: 3em; line-height: 1; font-weight: 800; letter-spacing: -.035em; }
+    .lp-hero small { position: relative; z-index: 1; max-width: 62%; font-size: .95em; line-height: 1.45; opacity: .88; }
+    .lp-hero .lp-plate { position: absolute; right: 2.4em; bottom: 1.8em; width: 7em; height: 7em; border-radius: 1.6em; background: #fff; display: grid; place-items: center; box-shadow: 0 1em 2.4em rgba(0, 0, 0, .28); transform: rotate(8deg); z-index: 1; overflow: hidden; }
+    .lp-hero .lp-plate img { width: 76%; height: 76%; object-fit: contain; }
+    .lp-hero .lp-plate.face img { width: 100%; height: 100%; object-fit: cover; }
+    .lp-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9em; padding: 1em 1.4em 1.2em; flex: none; }
+    .lp-card { display: flex; align-items: center; gap: .7em; padding: .8em; border-radius: .9em; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .06); }
+    .lp-card i { width: 1.9em; height: 1.9em; border-radius: 50%; background: linear-gradient(145deg, var(--a), var(--b)); flex: none; }
+    .lp-card span { display: flex; flex-direction: column; gap: .35em; min-width: 0; }
+    .lp-card b { font-size: .9em; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .lp-card u { display: block; width: 4.5em; height: .4em; border-radius: 9px; background: #d8dfeb; }
+    .lp-scr.has-shot .ps-shot { object-fit: cover; object-position: top; }
+    @media (max-width: 900px) { .pj-laptop { --lw: min(94cqw, 150cqh, 420px); } }
     @media (prefers-reduced-motion: reduce) {
-      .sk-stack, .sk-layer, .sk-slide, .sk-ft, .sk-fl, .sk-fr, .dl-rot, .dl-lbl, .pj-rings, .pj-scr { transition: none !important; } .pj-float, .pj-chip, .pj-phone.swing { animation: none !important; } .dl-num.pop { animation: none; }
+      .sk-stack, .sk-layer, .sk-slide, .sk-ft, .sk-fl, .sk-fr, .dl-rot, .dl-lbl, .pj-rings, .pj-scr { transition: none !important; } .pj-float, .pj-chip, .pj-phone.swing, .pj-laptop.swing { animation: none !important; } .pj-phone, .pj-laptop, .lp-scr { transition: none !important; } .dl-num.pop { animation: none; }
     }
 
   </style>
@@ -2010,11 +2060,15 @@
               <div class="pj-rings" id="pjRings" aria-hidden="true"><i></i></div>
               <span class="pj-bignum" id="pjBig" aria-hidden="true">01</span>
               <span class="pj-chip" id="pjChip"></span>
-              <span class="pj-chip alt" aria-hidden="true">tap phone &rarr; case study</span>
+              <span class="pj-chip alt" aria-hidden="true">tap device &rarr; case study</span>
               <div class="pj-float">
-                <div class="pj-phone" id="pjPhone" role="button" tabindex="0" aria-label="Open case study">
+                <div class="pj-phone off" id="pjPhone" role="button" tabindex="-1" aria-label="Open case study">
                   <span class="pj-notch"></span>
                   <div class="pj-screens" id="pjScreens"></div>
+                </div>
+                <div class="pj-laptop off" id="pjLaptop" role="button" tabindex="-1" aria-label="Open case study">
+                  <div class="lp-lid"><span class="lp-cam"></span><div class="lp-screens" id="pjLScreens"></div></div>
+                  <div class="lp-base"></div>
                 </div>
               </div>
             </div>
@@ -3734,7 +3788,7 @@
 (function () {
   function init() {
     var track = document.getElementById('pjTrack'), info = document.getElementById('pjInfo'), nav = document.getElementById('pjNav');
-    var screens = document.getElementById('pjScreens'), phone = document.getElementById('pjPhone');
+    var screens = document.getElementById('pjScreens'), phone = document.getElementById('pjPhone'), laptop = document.getElementById('pjLaptop'), lscreens = document.getElementById('pjLScreens');
     var rings = document.getElementById('pjRings'), big = document.getElementById('pjBig'), chip = document.getElementById('pjChip');
     var cards = [].slice.call(document.querySelectorAll('#pStack .project-card'));
     if (!track || !cards.length) return;
@@ -3754,10 +3808,11 @@
         type: (c.querySelector('.pc-type') || {}).textContent || '', desc: c.querySelector('.project-desc').textContent.trim(),
         techs: [].slice.call(c.querySelectorAll('.tech-tag')).map(function (t) { return t.textContent.trim(); }),
         src: img ? img.getAttribute('src') : '', face: !!(img && img.classList.contains('photo')),
-        links: links, shot: (shots[name.toLowerCase().replace(/[^a-z0-9]/g, '')] || [])[0] || ''
+        dev: /mobile/i.test((c.querySelector('.pc-type') || {}).textContent || '') ? 'phone' : 'laptop', links: links, shot: (shots[name.toLowerCase().replace(/[^a-z0-9]/g, '')] || [])[0] || ''
       };
     });
 
+    var scrsAll = [];
     data.forEach(function (d, i) {
       var live = d.links.filter(function (l) { return l.live; })[0], sec = d.links.filter(function (l) { return !l.live; })[0];
       var act = '<div class="pj-actions">';
@@ -3780,22 +3835,28 @@
       li.firstChild.addEventListener('click', function () { jump(i); });
       nav.appendChild(li);
 
-      var scr = document.createElement('div');
-      scr.className = 'pj-scr' + (d.shot ? ' has-shot' : '') + (i === 0 ? ' is-active' : '');
+      var scr = document.createElement('div'), isL = d.dev === 'laptop';
+      scr.className = (isL ? 'lp-scr' : 'pj-scr') + (d.shot ? ' has-shot' : '') + (i === 0 ? ' is-active' : '');
       scr.style.setProperty('--a', d.a); scr.style.setProperty('--b', d.b);
-      if (d.shot) scr.innerHTML = '<span class="ps-status"><span>9:41</span><span>●●●</span></span><img class="ps-shot" src="' + esc(d.shot) + '" alt="' + esc(d.name) + ' screenshot">';
-      else scr.innerHTML = '<span class="ps-status"><span>9:41</span><span>●●●</span></span>' +
+      if (d.shot) scr.innerHTML = (isL ? '' : '<span class="ps-status"><span>9:41</span><span>●●●</span></span>') + '<img class="ps-shot" src="' + esc(d.shot) + '" alt="' + esc(d.name) + ' screenshot">';
+      else if (isL) {
+        var host = 'localhost'; try { if (live && !live.apk) host = new URL(live.href).host; } catch (e) {}
+        scr.innerHTML = '<div class="lp-bar"><i></i><i></i><i></i><span>' + esc(host) + '</span></div>' +
+          '<div class="lp-nav"><span class="lp-logo' + (d.face ? ' face' : '') + '"><img src="' + esc(d.src) + '" alt=""></span><b>' + esc(d.short) + '</b><em><u></u><u></u><u></u></em><span class="lp-btn">Open</span></div>' +
+          '<div class="lp-hero"><span class="ps-pill">' + esc(d.type) + '</span><strong>' + esc(d.short) + '</strong><small>' + esc(d.desc.split(/(?<=\.)\s/)[0]) + '</small><span class="lp-plate' + (d.face ? ' face' : '') + '"><img src="' + esc(d.src) + '" alt=""></span></div>' +
+          '<div class="lp-cards">' + d.techs.slice(0, 3).map(function (t) { return '<div class="lp-card"><i></i><span><b>' + esc(t) + '</b><u></u></span></div>'; }).join('') + '</div>';
+      } else scr.innerHTML = '<span class="ps-status"><span>9:41</span><span>●●●</span></span>' +
         '<div class="ps-head"><span class="ps-logo' + (d.face ? ' face' : '') + '"><img src="' + esc(d.src) + '" alt=""></span><b>' + esc(d.name) + '</b></div>' +
         '<div class="ps-hero"><span class="ps-pill">' + esc(d.type) + '</span><strong>' + esc(d.short) + '</strong><small>' + esc(d.desc.split(/(?<=\.)\s/)[0]) + '</small></div>' +
         d.techs.slice(0, 3).map(function (t) { return '<div class="ps-row"><i></i><span><b>' + esc(t) + '</b><u></u></span></div>'; }).join('') +
         '<div class="ps-tab"><i class="on"></i><i></i><i></i><i></i></div>';
-      screens.appendChild(scr);
+      (isL ? lscreens : screens).appendChild(scr); scrsAll[i] = scr;
     });
-    var slides = [].slice.call(info.children), btns = [].slice.call(nav.querySelectorAll('button')), scrs = [].slice.call(screens.children);
+    var slides = [].slice.call(info.children), btns = [].slice.call(nav.querySelectorAll('button')), scrs = scrsAll;
 
     function set(i) {
       if (i === cur) return;
-      var first = cur < 0; cur = i;
+      var first = cur < 0, prevI = cur; cur = i;
       slides.forEach(function (s, j) {
         var on = j === i; s.classList.toggle('is-active', on);
         if (on) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
@@ -3806,7 +3867,11 @@
       track.style.setProperty('--pj-acc', data[i].a);
       rings.style.setProperty('--rot', (i * 45) + 'deg');
       big.textContent = pad(i + 1); chip.textContent = data[i].type;
-      if (!first) { phone.classList.remove('swing'); void phone.offsetWidth; phone.classList.add('swing'); }
+      var prevDev = first ? '' : data[prevI].dev, dev = data[i].dev, el = dev === 'phone' ? phone : laptop;
+      phone.classList.toggle('off', dev !== 'phone'); laptop.classList.toggle('off', dev !== 'laptop');
+      phone.tabIndex = dev === 'phone' ? 0 : -1; laptop.tabIndex = dev === 'laptop' ? 0 : -1;
+      chip.textContent = data[i].type;
+      if (!first && prevDev === dev) { el.classList.remove('swing'); void el.offsetWidth; el.classList.add('swing'); }
     }
     function range() { return Math.max(1, track.offsetHeight - window.innerHeight); }
     function update() {
@@ -3819,8 +3884,10 @@
       var top = window.pageYOffset + track.getBoundingClientRect().top + ((i + 0.5) / N) * range();
       window.scrollTo({ top: top, behavior: 'smooth' });
     }
-    phone.addEventListener('click', function () { if (cards[cur]) cards[cur].click(); });
-    phone.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); phone.click(); } });
+    [phone, laptop].forEach(function (dv) {
+      dv.addEventListener('click', function () { if (cards[cur]) cards[cur].click(); });
+      dv.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dv.click(); } });
+    });
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
     cur = -1; update();
