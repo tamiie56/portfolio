@@ -1621,6 +1621,34 @@
       .sk-nav button { font-size: .72rem; padding: .35rem .15rem; }
       .sk-cap { font-size: .6rem; bottom: 0; }
     }
+
+    /* ── projects: sticky stacked cards ── */
+    #projects .pstack { display: block; max-width: 980px; margin: 0 auto; padding-bottom: 1rem; }
+    #projects .pstack .project-card { position: sticky; top: calc(6.2rem + var(--i, 0) * 1.5rem); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); min-height: 360px; margin: 0 0 14vh; padding: 0; border-radius: 28px; background: var(--card) !important; border: 1px solid var(--glass-border, var(--border)); transform-origin: 50% 0; will-change: transform; box-shadow: 0 -14px 40px rgba(0, 0, 0, .16), 0 24px 50px rgba(0, 0, 0, .14); transition: box-shadow .3s ease, border-color .3s ease; }
+    #projects .pstack .project-card:last-child { margin-bottom: 0; }
+    #projects .pstack .project-card:hover { transform: none; background: var(--card) !important; border-color: var(--a); box-shadow: 0 -14px 40px rgba(0, 0, 0, .16), 0 26px 60px color-mix(in srgb, var(--a) 40%, transparent); }
+    #projects .pstack .project-card::before { content: ""; display: block; position: absolute; inset: 0; height: auto; background: #000; opacity: var(--dim, 0); border-radius: inherit; pointer-events: none; z-index: 6; transition: none; }
+    #projects .pstack .pc-cover { height: auto; min-height: 100%; background: linear-gradient(150deg, var(--a), var(--b)); display: flex; align-items: flex-end; }
+    #projects .pstack .pc-cover::before { opacity: .35; }
+    #projects .pstack .pc-cover::after { left: auto; right: -70px; top: -70px; bottom: auto; width: 240px; height: 240px; }
+    #projects .pstack .pc-type { top: 22px; left: 22px; font-size: .7rem; }
+    .pc-num { position: relative; z-index: 1; font-family: var(--display); font-weight: 800; font-size: clamp(5rem, 11vw, 8.5rem); line-height: .8; letter-spacing: -.06em; color: rgba(255, 255, 255, .92); padding: 0 0 1.4rem 1.4rem; text-shadow: 0 8px 30px rgba(0, 0, 0, .25); }
+    #projects .pstack .pc-body { padding: 2.2rem 2.2rem 2rem; justify-content: center; }
+    #projects .pstack .pc-body .project-icon { margin: 0 0 1.1rem; }
+    #projects .pstack .pc-body .project-name { font-size: clamp(1.5rem, 2.6vw, 2.1rem); margin-bottom: .7rem; }
+    #projects .pstack .pc-body .project-desc { flex: 0 1 auto; font-size: .92rem; line-height: 1.75; margin-bottom: 1.2rem; }
+    #projects .pstack .pc-actions { margin-top: 1.4rem; }
+    @media (max-width: 900px) {
+      #projects .pstack .project-card { top: calc(5.2rem + var(--i, 0) * .9rem); display: flex; flex-direction: column; min-height: 0; margin-bottom: 10vh; border-radius: 22px; }
+      #projects .pstack .pc-cover { min-height: 120px; height: 120px; }
+      #projects .pstack .pc-cover { align-items: flex-start; justify-content: flex-end; }
+      .pc-num { font-size: 3.6rem; line-height: .9; padding: 1rem 1.2rem 0 0; }
+      #projects .pstack .pc-body { padding: 0 1.3rem 1.3rem; justify-content: flex-start; }
+      #projects .pstack .pc-body .project-icon { margin: -31px 0 .9rem; }
+      #projects .pstack .pc-body .project-name { font-size: 1.35rem; }
+      #projects .pstack .pc-body .project-desc { font-size: .84rem; line-height: 1.65; }
+      #projects .pstack .pc-actions { margin-top: .6rem; }
+    }
     @media (prefers-reduced-motion: reduce) {
       .sk-stack, .sk-layer, .sk-slide, .sk-ft, .sk-fl, .sk-fr, .dl-rot, .dl-lbl { transition: none !important; } .dl-num.pop { animation: none; }
     }
@@ -1925,9 +1953,9 @@
       <h2 class="section-title">My <span>Projects</span></h2>
       <p class="section-sub">Selected work from my GitHub</p>
     </div>
-    <div class="projects-grid">
-      <div class="project-card reveal" style="--a:#06b6d4;--b:#0e7490">
-        <div class="pc-cover"><span class="pc-type">Mobile App</span></div>
+    <div class="projects-grid pstack" id="pStack">
+      <div class="project-card" style="--a:#06b6d4;--b:#0e7490">
+        <div class="pc-cover"><span class="pc-num">01</span><span class="pc-type">Mobile App</span></div>
         <div class="pc-body">
           <div class="project-icon"><img src="images/memorymiles.png" alt="MemoryMiles logo"/></div>
           <div class="project-name">MemoryMiles</div>
@@ -1943,8 +1971,8 @@
           </div>
         </div>
       </div>
-      <div class="project-card reveal" style="--a:#22c55e;--b:#15803d">
-        <div class="pc-cover"><span class="pc-type">Mobile App</span></div>
+      <div class="project-card" style="--a:#22c55e;--b:#15803d">
+        <div class="pc-cover"><span class="pc-num">02</span><span class="pc-type">Mobile App</span></div>
         <div class="pc-body">
           <div class="project-icon"><img src="images/mangabd.png" alt="MangaBD logo"/></div>
           <div class="project-name">MangaBD</div>
@@ -1960,8 +1988,8 @@
           </div>
         </div>
       </div>
-      <div class="project-card reveal" style="--a:#3b82f6;--b:#1d4ed8">
-        <div class="pc-cover"><span class="pc-type">Mobile App</span></div>
+      <div class="project-card" style="--a:#3b82f6;--b:#1d4ed8">
+        <div class="pc-cover"><span class="pc-num">03</span><span class="pc-type">Mobile App</span></div>
         <div class="pc-body">
           <div class="project-icon"><img src="images/infininotes.png" alt="InfiniNotes logo"/></div>
           <div class="project-name">InfiniNotes</div>
@@ -1978,8 +2006,8 @@
           </div>
         </div>
       </div>
-      <div class="project-card reveal" style="--a:#ef4444;--b:#9d0208">
-        <div class="pc-cover"><span class="pc-type">Web App</span></div>
+      <div class="project-card" style="--a:#ef4444;--b:#9d0208">
+        <div class="pc-cover"><span class="pc-num">04</span><span class="pc-type">Web App</span></div>
         <div class="pc-body">
           <div class="project-icon"><img src="images/bfc.png" alt="BFC logo"/></div>
           <div class="project-name">BFC (Best Fried Chicken)</div>
@@ -1996,8 +2024,8 @@
           </div>
         </div>
       </div>
-      <div class="project-card reveal" style="--a:#f59e0b;--b:#b45309">
-        <div class="pc-cover"><span class="pc-type">Web App</span></div>
+      <div class="project-card" style="--a:#f59e0b;--b:#b45309">
+        <div class="pc-cover"><span class="pc-num">05</span><span class="pc-type">Web App</span></div>
         <div class="pc-body">
           <div class="project-icon"><img src="images/starkabab.png" alt="Star Kabab logo"/></div>
           <div class="project-name">Star Kabab</div>
@@ -2014,8 +2042,8 @@
           </div>
         </div>
       </div>
-      <div class="project-card reveal" style="--a:#fb923c;--b:#c2410c">
-        <div class="pc-cover"><span class="pc-type">Web App</span></div>
+      <div class="project-card" style="--a:#fb923c;--b:#c2410c">
+        <div class="pc-cover"><span class="pc-num">06</span><span class="pc-type">Web App</span></div>
         <div class="pc-body">
           <div class="project-icon"><img src="images/burgerlab.png" alt="Burger Lab logo"/></div>
           <div class="project-name">Burger Lab BD</div>
@@ -2032,8 +2060,8 @@
           </div>
         </div>
       </div>
-      <div class="project-card reveal" style="--a:#ec4899;--b:#be185d">
-        <div class="pc-cover"><span class="pc-type">Web App</span></div>
+      <div class="project-card" style="--a:#ec4899;--b:#be185d">
+        <div class="pc-cover"><span class="pc-num">07</span><span class="pc-type">Web App</span></div>
         <div class="pc-body">
           <div class="project-icon"><img src="images/talim.png" alt="Talim logo"/></div>
           <div class="project-name">Talim</div>
@@ -2050,8 +2078,8 @@
           </div>
         </div>
       </div>
-      <div class="project-card reveal" style="--a:#8b5cf6;--b:#6d28d9">
-        <div class="pc-cover"><span class="pc-type">Website</span></div>
+      <div class="project-card" style="--a:#8b5cf6;--b:#6d28d9">
+        <div class="pc-cover"><span class="pc-num">08</span><span class="pc-type">Website</span></div>
         <div class="pc-body">
           <div class="project-icon"><img src="images/tamim.jpg" alt="Tamim Chad Likhon" class="photo"/></div>
           <div class="project-name">Personal Portfolio</div>
@@ -3631,6 +3659,36 @@
   window.addEventListener('resize', onScroll);
   update();
 })();
+
+/* Projects: sticky stacked cards — earlier cards shrink + dim as the next one slides over */
+(function () {
+  var grid = document.getElementById('pStack');
+  if (!grid) return;
+  var cards = [].slice.call(grid.querySelectorAll('.project-card'));
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ticking = false;
+  cards.forEach(function (c, i) { c.style.setProperty('--i', i); });
+  function update() {
+    ticking = false;
+    var prog = [0];
+    for (var j = 1; j < cards.length; j++) {
+      var c = cards[j], h = c.offsetHeight, stick = parseFloat(getComputedStyle(c).top) || 0;
+      var r = c.getBoundingClientRect().top, span = 0.9 * h;
+      prog[j] = Math.min(1, Math.max(0, (stick + span - r) / span));
+    }
+    for (var i = 0; i < cards.length; i++) {
+      var q = 0; for (var k = i + 1; k < cards.length; k++) q += prog[k];
+      if (reduce) { cards[i].style.setProperty('--dim', Math.min(.4, .1 * q).toFixed(3)); continue; }
+      cards[i].style.transform = q > 0.001 ? 'scale(' + Math.max(.78, 1 - 0.035 * q).toFixed(4) + ')' : '';
+      cards[i].style.setProperty('--dim', Math.min(.45, .11 * q).toFixed(3));
+    }
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  update();
+})();
+
 
 </script>
 </body>
