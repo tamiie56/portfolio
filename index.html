@@ -1623,40 +1623,49 @@
     }
 
 
-    /* ── projects: phone home screen ── */
-    #projects .pj-hint { text-align: center; color: var(--gray); margin: 0 0 1.2rem; }
-    #projects .pj-phone { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: max-content; align-content: start; gap: 1.4rem .4rem; width: min(380px, 100%); height: 720px; margin: 0 auto; padding: 68px 16px 20px; box-sizing: border-box; overflow: hidden; background: var(--card); border: 11px solid #0b1220; border-radius: 52px; box-shadow: 0 30px 60px rgba(0, 0, 0, .25); }
-    #projects .pj-phone::before { content: ""; position: absolute; z-index: 5; top: 10px; left: 50%; translate: -50% 0; width: 96px; height: 27px; border-radius: 20px; background: #0b1220; }
-    #projects .pj-phone .project-card { display: block; margin: 0; padding: 0; min-width: 0; background: none; border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none; transform: none !important; cursor: pointer; }
-    #projects .pj-phone .pc-cover, #projects .pj-phone .project-card::before, #projects .pj-phone .project-card::after { display: none; }
-    #projects .pj-phone .pc-body { display: flex; flex-direction: column; align-items: center; gap: .45rem; padding: 0; text-align: center; }
-    #projects .pj-phone .project-icon { width: 62px; height: 62px; margin: 0; padding: 0; flex: none; overflow: hidden; border-radius: 17px; background: #fff; border: 0; box-shadow: 0 6px 14px rgba(0, 0, 0, .18); transition: scale .2s; }
-    #projects .pj-phone .project-icon img { width: 100%; height: 100%; object-fit: cover; }
-    #projects .pj-phone .project-card:hover .project-icon { scale: 1.1; }
-    #projects .pj-phone .project-card:active .project-icon { scale: .92; }
-    #projects .pj-phone .project-name { width: 100%; margin: 0; font: 500 .72rem/1.3 'Inter', sans-serif; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    #projects .pj-phone .project-desc, #projects .pj-phone .project-techs, #projects .pj-phone .pc-actions, .pj-back { display: none; }
-    #projects .pj-phone .project-card.is-open { position: absolute; inset: 0; z-index: 3; grid-area: auto; overflow-y: auto; background: var(--bg); cursor: default; }
-    #projects .pj-phone .is-open .pc-body { min-height: 100%; gap: .7rem; padding: 46px 20px 18px; box-sizing: border-box; }
-    #projects .pj-phone .is-open .pj-back { display: block; align-self: flex-start; font: 600 .9rem 'Inter', sans-serif; color: var(--white); background: none; border: 0; padding: .3rem 0; cursor: pointer; }
-    #projects .pj-phone .is-open .project-icon { width: 76px; height: 76px; border-radius: 24px; scale: 1; }
-    #projects .pj-phone .is-open .project-name { white-space: normal; font: 800 1.5rem/1.2 var(--display); }
-    #projects .pj-phone .is-open .project-desc { display: block; margin: 0; font-size: .92rem; line-height: 1.65; }
-    #projects .pj-phone .is-open .project-techs { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin: 0; }
-    #projects .pj-phone .is-open .pc-actions { display: flex; flex-direction: column; align-items: stretch; align-self: stretch; gap: .6rem; margin: auto 0 0; }
-    #projects .pj-phone .is-open .pc-btn, #projects .pj-phone .is-open .pj-case { flex: none; justify-content: center; text-align: center; padding: .8rem; border-radius: 14px; font: 600 .92rem 'Inter', sans-serif; }
-    #projects .pj-phone .is-open .pj-case { color: var(--white); background: none; border: 1px solid var(--border); cursor: pointer; }
-    @media (max-width: 420px) { #projects .pj-phone { height: 660px; padding-inline: 10px; } #projects .pj-phone .project-icon { width: 56px; height: 56px; } }
+    /* ── projects: code editor ── */
+    #projects .ide { --ink: #d6deeb; --dim: #7f8ea3; --line: #232b3a; display: grid; grid-template-columns: 230px minmax(0, 1fr); max-width: 1040px; margin: 0 auto; background: #0d1117; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; text-align: left; font-family: var(--mono); color: var(--ink); box-shadow: 0 30px 60px rgba(0, 0, 0, .3); }
+    .ide-title { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: #161b22; border-bottom: 1px solid var(--line); font-size: .78rem; color: var(--dim); }
+    .ide-title i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
+    .ide-title i:nth-child(2) { background: #febc2e; }
+    .ide-title i:nth-child(3) { background: #28c840; margin-right: 10px; }
+    .ide-side { display: flex; flex-direction: column; padding: 10px 0; background: #11161e; border-right: 1px solid var(--line); }
+    .ide-side button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 9px 16px; font: 400 .82rem var(--mono); color: var(--dim); background: none; border: 0; border-left: 2px solid transparent; cursor: pointer; white-space: nowrap; text-align: left; }
+    .ide-side button::before { content: "TS"; font-size: .62rem; font-weight: 700; color: #58a6ff; }
+    .ide-side button[data-kind="mobile"]::before { content: "DT"; color: #39c5cf; }
+    .ide-side button:hover { color: var(--ink); }
+    .ide-side button[aria-selected="true"] { color: #fff; background: #1c2431; border-left-color: #58a6ff; }
+    .ide-side button:focus-visible, .ide-bar > *:focus-visible { outline: 2px solid #58a6ff; outline-offset: -2px; }
+    #projects .ide-main { display: block; margin: 0; min-width: 0; }
+    #projects .ide-main .project-card { display: none; margin: 0; padding: 0; height: 100%; min-height: 500px; background: none; border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none; transform: none !important; cursor: default; }
+    #projects .ide-main .project-card.is-open { display: flex; flex-direction: column; }
+    #projects .ide-main .pc-cover, #projects .ide-main .pc-body, #projects .ide-main .project-card::before, #projects .ide-main .project-card::after { display: none; }
+    .ide-code { flex: 1; padding: 18px 0; font-size: .86rem; line-height: 1.9; counter-reset: ln; }
+    .ide-line { display: flex; counter-increment: ln; padding-right: 18px; }
+    .ide-line::before { content: counter(ln); flex: none; width: 46px; padding-right: 16px; box-sizing: border-box; text-align: right; color: #4a5568; }
+    .ide-line > span { min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+    .ide-code .k { color: #ff7b72; } .ide-code .p { color: #79c0ff; } .ide-code .v { color: #a5d6ff; } .ide-code .c { color: #8b949e; }
+    .ide-code a { color: #a5d6ff; text-decoration: underline; text-underline-offset: 3px; }
+    .is-open .ide-line { animation: idetype .35s steps(24) calc(var(--l) * .11s) backwards; }
+    .ide-caret { display: inline-block; width: 8px; height: 1.1em; vertical-align: -.2em; margin-left: 4px; background: #58a6ff; animation: ideblink 1s steps(1) infinite; }
+    @keyframes idetype { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+    @keyframes ideblink { 50% { opacity: 0; } }
+    #projects .ide-main .ide-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; padding: 14px 18px; background: #161b22; border: 0; border-top: 1px solid var(--line); }
+    .ide-bar::before { content: "$"; color: #3fb950; font-weight: 700; }
+    #projects .ide-main .ide-bar > * { flex: none; font: 500 .8rem var(--mono); color: #d6deeb; background: #21262d; border: 1px solid #30363d; border-radius: 6px; box-shadow: none; padding: .5rem .9rem; cursor: pointer; text-decoration: none; }
+    #projects .ide-main .ide-bar > *:hover { background: #30363d; border-color: #58a6ff; }
+    @media (max-width: 760px) {
+      #projects .ide { grid-template-columns: minmax(0, 1fr); }
+      .ide-side { flex-direction: row; overflow-x: auto; padding: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+      .ide-side button { width: auto; flex: none; border-left: 0; border-bottom: 2px solid transparent; }
+      .ide-side button[aria-selected="true"] { border-bottom-color: #58a6ff; }
+      .ide-code { font-size: .76rem; }
+      .ide-line::before { width: 32px; padding-right: 10px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       .sk-stack, .sk-layer, .sk-slide, .sk-ft, .sk-fl, .sk-fr, .dl-rot, .dl-lbl { transition: none !important; } .dl-num.pop { animation: none; }
-      #projects .pj-phone .project-icon { transition: none; }
+      .is-open .ide-line, .ide-caret { animation: none; }
     }
-
-    #projects .pj-phone { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.2rem .5rem; height: 620px; padding-top: 80px; background: #123a5c; }
-    #projects .pj-phone .project-card:not(.is-open) .project-name { color: #fff; white-space: normal; font-size: .8rem; }
-    #projects .pj-phone .project-card:not(.is-open) .project-icon { width: 76px; height: 76px; border-radius: 20px; }
-    #projects .pj-phone .project-card:not(.is-open) .pj-full { display: none; }
-    @media (max-width: 420px) { #projects .pj-phone { height: 600px; } #projects .pj-phone .project-card:not(.is-open) .project-icon { width: 66px; height: 66px; } }
 
   </style>
 </head>
@@ -1958,8 +1967,10 @@
       <h2 class="section-title">My <span>Projects</span></h2>
       <p class="section-sub">Selected work from my GitHub</p>
     </div>
-    <p class="pj-hint">Tap an app to open it.</p>
-    <div class="projects-grid pj-phone" id="pStack">
+    <div class="ide" id="pjIde">
+    <div class="ide-title"><i></i><i></i><i></i><span>tamim@portfolio: ~/projects</span></div>
+    <div class="ide-side" id="pjFiles" role="tablist" aria-label="Projects" aria-orientation="vertical"></div>
+    <div class="projects-grid ide-main" id="pStack">
       <div class="project-card" style="--a:#06b6d4;--b:#0e7490">
         <div class="pc-cover"><span class="pc-type">Mobile App</span></div>
         <div class="pc-body">
@@ -2102,6 +2113,7 @@
           </div>
         </div>
       </div>
+    </div>
     </div>
     <div class="gh reveal" id="ghStats">
       <div class="gh-head"><i class="fab fa-github"></i><span>GitHub · live</span><a href="https://github.com/tamiie56" target="_blank" rel="noopener">@tamiie56 ↗</a></div>
@@ -3666,69 +3678,94 @@
   update();
 })();
 
-/* Projects: phone home screen */
+/* Projects: code editor */
 (function () {
   function init() {
-    var screen = document.getElementById('pStack');
-    if (!screen) return;
-    var cards = [].slice.call(screen.querySelectorAll('.project-card'));
-    var still = matchMedia('(prefers-reduced-motion: reduce)').matches, open = null;
+    var main = document.getElementById('pStack'), side = document.getElementById('pjFiles');
+    if (!main || !side) return;
+    var cards = [].slice.call(main.querySelectorAll('.project-card')), tabs = [];
+    function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+    function text(card, sel) { return card.querySelector(sel).textContent.trim(); }
 
-    function button(cls, text) { var b = document.createElement('button'); b.type = 'button'; b.className = cls; b.textContent = text; return b; }
-    cards.forEach(function (card) {
-      card.querySelector('.pc-body').prepend(button('pj-back', '\u2039 Home'));
-      card.querySelector('.pc-actions').appendChild(button('pj-case', 'Case study'));
-      var h = card.querySelector('.project-name');
-      h.innerHTML = h.innerHTML.replace(/\s*\(.*\)/, '<span class="pj-full">$&</span>');
-    });
-
-    /* the app grows out of its icon and shrinks back into it */
-    function clipFor(card) {
-      var s = screen.getBoundingClientRect(), i = card.querySelector('.project-icon').getBoundingClientRect();
-      return 'inset(' + (i.top - s.top) + 'px ' + (s.right - i.right) + 'px ' + (s.bottom - i.bottom) + 'px ' + (i.left - s.left) + 'px round 20px)';
-    }
-    function launch(card) {
-      var from = clipFor(card);
-      open = card; card.classList.add('is-open'); screen.scrollTop = 0; card.scrollTop = 0;
-      if (still) return;
-      card.animate([{ clipPath: from }, { clipPath: 'inset(0px 0px 0px 0px round 40px)' }], { duration: 420, easing: 'cubic-bezier(.2,.8,.2,1)' });
-      [].forEach.call(card.querySelector('.pc-body').children, function (n, i) {
-        n.animate([{ opacity: 0, translate: '0 16px' }, { opacity: 1, translate: '0 0' }], { duration: 350, delay: 120 + i * 50, fill: 'backwards' });
+    function select(i) {
+      cards.forEach(function (c, j) {
+        c.classList.toggle('is-open', i === j);
+        tabs[j].setAttribute('aria-selected', i === j ? 'true' : 'false');
+        tabs[j].tabIndex = i === j ? 0 : -1;
       });
     }
-    function close() {
-      var card = open;
-      if (!card) return;
-      open = null;
-      card.classList.remove('is-open');
-      if (!still) card.querySelector('.project-icon').animate([{ scale: 1.6 }, { scale: 1 }], { duration: 350, easing: 'ease-out' });
-      card.focus({ preventScroll: true });
-    }
 
-    /* only the Case study button may reach the card's own case-study handler */
-    screen.addEventListener('click', function (e) {
-      var card = e.target.closest('.project-card');
-      if (!card || e.target.closest('a, .pj-case')) return;
-      e.stopPropagation();
-      if (e.target.closest('.pj-back')) close();
-      else if (card !== open) launch(card);
-    }, true);
-    screen.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && document.getElementById('csOverlay').hidden) close();
-      if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('project-card')) {
-        e.preventDefault(); e.stopPropagation();
-        if (open !== e.target) launch(e.target);
+    cards.forEach(function (card, i) {
+      var name = text(card, '.project-name'), type = text(card, '.pc-type');
+      var mobile = /mobile/i.test(type);
+      var file = name.replace(/\s*\(.*\)/, '').replace('Personal ', '').replace(/\s+/g, '') + (mobile ? '.dart' : '.tsx');
+
+      var tab = el('button', '', file);
+      tab.type = 'button'; tab.setAttribute('role', 'tab'); tab.setAttribute('data-kind', mobile ? 'mobile' : 'web');
+      tab.addEventListener('click', function () { select(i); });
+      tab.addEventListener('keydown', function (e) {
+        var step = /ArrowDown|ArrowRight/.test(e.key) ? 1 : /ArrowUp|ArrowLeft/.test(e.key) ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        var n = (i + step + cards.length) % cards.length;
+        select(n); tabs[n].focus();
+      });
+      tabs.push(tab); side.appendChild(tab);
+
+      var code = el('div', 'ide-code'), count = 0;
+      function line(parts) {
+        var row = el('div', 'ide-line'), body = el('span');
+        row.style.setProperty('--l', count++);
+        parts.forEach(function (p) { body.appendChild(typeof p === 'string' ? document.createTextNode(p) : p); });
+        row.appendChild(body); code.appendChild(row);
+        return body;
       }
-    }, true);
+      function t(cls, s) { return el('span', cls, s); }
+      function field(key, parts) { line(['  ', t('p', key), ': '].concat(parts, [','])); }
+      function str(s) { return t('v', JSON.stringify(s)); }
 
+      line([t('c', '// ' + type)]);
+      line([t('k', 'const'), ' project = {']);
+      field('name', [str(name)]);
+      field('about', [str(text(card, '.project-desc'))]);
+      var stack = [].map.call(card.querySelectorAll('.project-techs > *'), function (x) { return str(x.textContent.trim()); });
+      var list = ['['];
+      stack.forEach(function (x, k) { if (k) list.push(', '); list.push(x); });
+      field('stack', list.concat(']'));
+      var live = card.querySelector('.pc-live');
+      if (live && /^https?:/.test(live.href)) {
+        var a = el('a', '', JSON.stringify(new URL(live.href).host));
+        a.href = live.href; a.target = '_blank'; a.rel = 'noopener';
+        field('url', [a]);
+      }
+      line(['};']);
+      line([]);
+      line([t('k', 'export default'), ' project;', el('i', 'ide-caret')]);
+      card.appendChild(code);
+
+      var bar = card.querySelector('.pc-actions');
+      bar.classList.add('ide-bar');
+      var more = el('button', 'pj-case', 'Case study'); more.type = 'button';
+      bar.appendChild(more);
+      card.appendChild(bar);
+      card.removeAttribute('tabindex'); card.removeAttribute('role');
+      card.setAttribute('aria-label', name);
+    });
+
+    /* only links and the Case study button may reach the card's case-study handler */
+    main.addEventListener('click', function (e) {
+      if (!e.target.closest('a, .pj-case')) e.stopPropagation();
+    }, true);
+    select(0);
+
+    /* replay the typing when the editor first comes on screen */
     var io = new IntersectionObserver(function (entries) {
       if (!entries[0].isIntersecting) return;
       io.disconnect();
-      if (!still) cards.forEach(function (c, i) {
-        c.animate([{ opacity: 0, scale: .3 }, { opacity: 1, scale: 1 }], { duration: 450, delay: i * 70, easing: 'cubic-bezier(.2,.9,.3,1.4)', fill: 'backwards' });
-      });
+      var card = main.querySelector('.is-open');
+      card.classList.remove('is-open'); void card.offsetWidth; card.classList.add('is-open');
     }, { threshold: .3 });
-    io.observe(screen);
+    io.observe(main);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
