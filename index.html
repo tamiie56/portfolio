@@ -1682,7 +1682,6 @@
     .fl-intro, #projects .fl-info .project-name { border-top-color: var(--border); }
     .fl-string path { stroke: var(--gray); }
     #projects .fl-line { position: absolute; inset: 0; z-index: 10; }
-    #projects .fl:not(.is-detail) .fl-line, .fl-string { -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 82%, transparent); mask-image: linear-gradient(to right, transparent, #000 7%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 82%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
     .is-detail .fl-nav { display: flex; }
     @media (max-width: 760px) { #projects .fl { height: 750px; } .fl-title, .fl-intro, .fl-info, .fl-nav { left: 0; } .fl-info { right: 0; } }
 
@@ -1690,6 +1689,18 @@
     html.light { --bg: #ffffff; --bg2: #ffffff; background: #ffffff; }
     html.light body { background: #ffffff; }
     html.light::before, html.light body::before, html.light body::after { display: none; }
+
+    /* no shadows in the gallery, and clear space before the GitHub card */
+    .fl-print { box-shadow: none; }
+    #projects .gh { margin-top: 5rem; box-shadow: none !important; }
+    html.light #projects .gh { background: #f6f8fa; border-color: transparent; }
+
+    /* slightly narrower side gaps across the whole page */
+    @media (min-width: 901px) {
+      section:not(.hero), footer { padding-left: 3.5%; padding-right: 3.5%; }
+      .hero { padding-left: 3.5%; padding-right: 3.5%; }
+      .hero-grid, .hero-stats, .section-top, .skills-grid, .projects-grid, .about-grid, .contact-grid, .timeline, .doctor, .gh, .sk-track, #projects .fl { max-width: 1360px; }
+    }
 
   </style>
 </head>
