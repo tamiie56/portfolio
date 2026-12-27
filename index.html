@@ -1695,12 +1695,14 @@
     #projects .gh { margin-top: 5rem; box-shadow: none !important; }
     html.light #projects .gh { background: #f6f8fa; border-color: transparent; }
 
-    /* slightly narrower side gaps across the whole page */
-    @media (min-width: 901px) {
-      section:not(.hero), footer { padding-left: 3.5%; padding-right: 3.5%; }
-      .hero { padding-left: 3.5%; padding-right: 3.5%; }
-      .hero-grid, .hero-stats, .section-top, .skills-grid, .projects-grid, .about-grid, .contact-grid, .timeline, .doctor, .gh, .sk-track, #projects .fl { max-width: 1360px; }
-    }
+    /* side gaps: 75% of the original at every screen width */
+    :root { --side: 3.75vw; }
+    @media (min-width: 901px) { :root { --side: max(2.625vw, calc(37.5vw - 510px)); } }
+    section:not(.hero), section.hero, footer { padding-left: var(--side); padding-right: var(--side); }
+    .hero-grid, .hero-stats, .section-top, .skills-grid, .projects-grid, .about-grid, .contact-grid, .timeline, .doctor, .gh, .sk-track, #projects .fl { max-width: none; }
+
+    /* solid black terminal */
+    #doctor, html.light #doctor, #doctor .doc-bar, html.light #doctor .doc-bar, #doctor .doc-body, html.light #doctor .doc-body { background: #000 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 
   </style>
 </head>
