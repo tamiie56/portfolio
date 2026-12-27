@@ -1673,6 +1673,24 @@
       .fl.moving .project-card, .fl-print { transition: none; } .fl-info > * > * { animation: none; }
     }
 
+    /* borderless: same width as the other sections, no panel of its own */
+    #projects .fl { max-width: 1240px; margin: 0 auto; background: transparent; border-radius: 0; color: var(--white); }
+    .fl-title, #projects .fl-info .project-name { color: var(--white); }
+    .fl-title, .fl-intro, .fl-info, .fl-nav { left: 0; }
+    .fl-count { right: 0; }
+    .fl-intro, #projects .fl-info .project-desc { color: var(--gray); }
+    .fl-intro, #projects .fl-info .project-name { border-top-color: var(--border); }
+    .fl-string path { stroke: var(--gray); }
+    #projects .fl-line { position: absolute; inset: 0; z-index: 10; }
+    #projects .fl:not(.is-detail) .fl-line, .fl-string { -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 82%, transparent); mask-image: linear-gradient(to right, transparent, #000 7%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 82%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
+    .is-detail .fl-nav { display: flex; }
+    @media (max-width: 760px) { #projects .fl { height: 750px; } .fl-title, .fl-intro, .fl-info, .fl-nav { left: 0; } .fl-info { right: 0; } }
+
+    /* plain white page in the light theme */
+    html.light { --bg: #ffffff; --bg2: #ffffff; background: #ffffff; }
+    html.light body { background: #ffffff; }
+    html.light::before, html.light body::before, html.light body::after { display: none; }
+
   </style>
 </head>
 <body>
@@ -2462,7 +2480,7 @@
     const icon = btn.querySelector('i');
     const mIcon = mBtn.querySelector('i');
     const saved = localStorage.getItem('theme');
-    if (saved === 'light') {
+    if (saved !== 'dark') {
       document.documentElement.classList.add('light');
       icon.className = 'sun-icon';
       mIcon.className = 'sun-icon';
@@ -3787,6 +3805,7 @@
     function hide() {
       if (open < 0) return;
       var i = open;
+      cur = target = i;
       animate(); open = -1; fl.classList.remove('is-detail'); info.textContent = ''; layout();
       cards[i].focus({ preventScroll: true });
     }
@@ -3805,11 +3824,15 @@
     }, true);
     fl.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') hide();
-      if (open < 0 && e.key === 'ArrowRight') go(Math.round(target) + 1);
-      if (open < 0 && e.key === 'ArrowLeft') go(Math.round(target) - 1);
+      if (e.key === 'ArrowRight') step(1);
+      if (e.key === 'ArrowLeft') step(-1);
     });
-    document.getElementById('pjPrev').addEventListener('click', function () { go(Math.ceil(target) - 1); });
-    document.getElementById('pjNext').addEventListener('click', function () { go(Math.floor(target) + 1); });
+    function step(d) {
+      if (open >= 0) show((open + d + n) % n);
+      else go(d > 0 ? Math.floor(target) + 1 : Math.ceil(target) - 1);
+    }
+    document.getElementById('pjPrev').addEventListener('click', function () { step(-1); });
+    document.getElementById('pjNext').addEventListener('click', function () { step(1); });
 
     /* wheel moves along the line, and hands back to the page at either end */
     fl.addEventListener('wheel', function (e) {
