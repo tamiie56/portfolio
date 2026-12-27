@@ -1623,44 +1623,73 @@
     }
 
 
-    /* ── projects: code editor ── */
-    #projects .ide { --ink: #d6deeb; --dim: #7f8ea3; --line: #232b3a; display: grid; grid-template-columns: 230px minmax(0, 1fr); max-width: 1040px; margin: 0 auto; background: #0d1117; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; text-align: left; font-family: var(--mono); color: var(--ink); box-shadow: 0 30px 60px rgba(0, 0, 0, .3); }
-    .ide-title { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: #161b22; border-bottom: 1px solid var(--line); font-size: .78rem; color: var(--dim); }
+    /* ── projects: code editor (VS Code) ── */
+    #projects .ide { display: grid; grid-template-columns: 48px 230px minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; grid-template-areas: "title title title" "act side tabs" "act side main" "status status status"; max-width: 1120px; margin: 0 auto; background: #1e1e1e; border: 1px solid #3c3c3c; border-radius: 10px; overflow: hidden; text-align: left; font-family: var(--mono); color: #ccc; box-shadow: 0 30px 60px rgba(0, 0, 0, .35); }
+    #projects .ide.no-side { grid-template-columns: 48px 0 minmax(0, 1fr); }
+    .no-side .ide-side { visibility: hidden; }
+    .ide-title { grid-area: title; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; background: #323233; font: 400 .76rem system-ui, sans-serif; }
     .ide-title i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
     .ide-title i:nth-child(2) { background: #febc2e; }
-    .ide-title i:nth-child(3) { background: #28c840; margin-right: 10px; }
-    .ide-side { display: flex; flex-direction: column; padding: 10px 0; background: #11161e; border-right: 1px solid var(--line); }
-    .ide-side button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 9px 16px; font: 400 .82rem var(--mono); color: var(--dim); background: none; border: 0; border-left: 2px solid transparent; cursor: pointer; white-space: nowrap; text-align: left; }
-    .ide-side button::before { content: "TS"; font-size: .62rem; font-weight: 700; color: #58a6ff; }
-    .ide-side button[data-kind="mobile"]::before { content: "DT"; color: #39c5cf; }
-    .ide-side button:hover { color: var(--ink); }
-    .ide-side button[aria-selected="true"] { color: #fff; background: #1c2431; border-left-color: #58a6ff; }
-    .ide-side button:focus-visible, .ide-bar > *:focus-visible { outline: 2px solid #58a6ff; outline-offset: -2px; }
-    #projects .ide-main { display: block; margin: 0; min-width: 0; }
-    #projects .ide-main .project-card { display: none; margin: 0; padding: 0; height: 100%; min-height: 500px; background: none; border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none; transform: none !important; cursor: default; }
+    .ide-title i:nth-child(3) { background: #28c840; }
+    .ide-menu { display: flex; gap: 14px; margin-left: 10px; }
+    .ide-title b { flex: 1; text-align: center; font-weight: 400; color: #999; white-space: nowrap; overflow: hidden; }
+    .ide-act { grid-area: act; display: flex; flex-direction: column; align-items: stretch; background: #333; }
+    #projects .ide-act > * { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; color: #858585; background: none; border: 0; border-left: 2px solid transparent; cursor: pointer; }
+    #projects .ide-act > *:hover, #projects .ide-act [aria-pressed="true"] { color: #fff; }
+    #projects .ide-act [aria-pressed="true"] { border-left-color: #fff; }
+    .ide-act svg { width: 25px; height: 25px; }
+    .ide-side { grid-area: side; min-width: 0; overflow: hidden; background: #252526; }
+    .ide-side p { margin: 0; padding: 10px 18px; font: 400 .7rem system-ui, sans-serif; color: #bbb; }
+    .ide-folder { display: block; padding: 4px 8px; font: 700 .74rem system-ui, sans-serif; }
+    .ide-side button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 5px 8px 5px 24px; font: 400 .8rem system-ui, sans-serif; color: #ccc; background: none; border: 0; cursor: pointer; white-space: nowrap; text-align: left; }
+    .ide-side button:hover { background: #2a2d2e; }
+    .ide-side button[aria-selected="true"] { background: #37373d; color: #fff; }
+    .ide-side button::before, .ide-tab::before { content: "TSX"; font: 700 .56rem var(--mono); color: #519aba; }
+    .ide-side button[data-kind="mobile"]::before, .ide-tab[data-kind="mobile"]::before { content: "DART"; color: #3dc9b0; }
+    .ide-tabs { grid-area: tabs; display: flex; min-width: 0; overflow-x: auto; background: #252526; }
+    .ide-tab { flex: none; display: flex; align-items: center; gap: 6px; padding-left: 12px; background: #2d2d2d; border-top: 1px solid transparent; border-right: 1px solid #252526; }
+    .ide-tab.on { background: #1e1e1e; border-top-color: #007acc; }
+    #projects .ide-tab button { font: 400 .8rem system-ui, sans-serif; color: #999; background: none; border: 0; padding: 9px 4px; cursor: pointer; }
+    #projects .ide-tab.on button { color: #fff; }
+    #projects .ide-tab .x { padding: 9px 10px; }
+    .ide button:focus-visible, .ide a:focus-visible { outline: 1px solid #007fd4; outline-offset: -1px; }
+    #projects .ide-main { grid-area: main; display: block; margin: 0; min-width: 0; }
+    #projects .ide-main .project-card { display: none; margin: 0; padding: 0; height: 100%; background: none; border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none; transform: none !important; cursor: default; }
     #projects .ide-main .project-card.is-open { display: flex; flex-direction: column; }
     #projects .ide-main .pc-cover, #projects .ide-main .pc-body, #projects .ide-main .project-card::before, #projects .ide-main .project-card::after { display: none; }
-    .ide-code { flex: 1; padding: 18px 0; font-size: .86rem; line-height: 1.9; counter-reset: ln; }
-    .ide-line { display: flex; counter-increment: ln; padding-right: 18px; }
-    .ide-line::before { content: counter(ln); flex: none; width: 46px; padding-right: 16px; box-sizing: border-box; text-align: right; color: #4a5568; }
+    .ide-crumb { padding: 4px 16px; font: 400 .74rem system-ui, sans-serif; color: #999; }
+    .ide-editor { position: relative; flex: 1; min-height: 390px; }
+    .ide-code { padding: 6px 90px 16px 0; font-size: .82rem; line-height: 1.75; counter-reset: ln; color: #d4d4d4; }
+    .ide-line { display: flex; counter-increment: ln; }
+    .ide-line::before { content: counter(ln); flex: none; width: 48px; padding-right: 18px; box-sizing: border-box; text-align: right; color: #858585; }
     .ide-line > span { min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
-    .ide-code .k { color: #ff7b72; } .ide-code .p { color: #79c0ff; } .ide-code .v { color: #a5d6ff; } .ide-code .c { color: #8b949e; }
-    .ide-code a { color: #a5d6ff; text-decoration: underline; text-underline-offset: 3px; }
-    .is-open .ide-line { animation: idetype .35s steps(24) calc(var(--l) * .11s) backwards; }
-    .ide-caret { display: inline-block; width: 8px; height: 1.1em; vertical-align: -.2em; margin-left: 4px; background: #58a6ff; animation: ideblink 1s steps(1) infinite; }
+    .ide-line:hover { background: #2a2a2a; }
+    .ide-code .k { color: #569cd6; } .ide-code .p { color: #9cdcfe; } .ide-code .v { color: #ce9178; } .ide-code .c { color: #6a9955; } .ide-code .t { color: #4ec9b0; }
+    .ide-code a { color: #ce9178; text-decoration: underline; text-underline-offset: 3px; }
+    .ide-map { position: absolute; top: 8px; right: 12px; width: 60px; display: flex; flex-direction: column; gap: 3px; opacity: .45; }
+    .ide-map i { height: 2px; background: #9cdcfe; }
+    .is-open .ide-line { animation: idetype .3s steps(24) calc(var(--l) * .07s) backwards; }
+    .ide-caret { display: inline-block; width: 2px; height: 1.15em; vertical-align: -.2em; margin-left: 2px; background: #aeafad; animation: ideblink 1s steps(1) infinite; }
     @keyframes idetype { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
     @keyframes ideblink { 50% { opacity: 0; } }
-    #projects .ide-main .ide-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; padding: 14px 18px; background: #161b22; border: 0; border-top: 1px solid var(--line); }
-    .ide-bar::before { content: "$"; color: #3fb950; font-weight: 700; }
-    #projects .ide-main .ide-bar > * { flex: none; font: 500 .8rem var(--mono); color: #d6deeb; background: #21262d; border: 1px solid #30363d; border-radius: 6px; box-shadow: none; padding: .5rem .9rem; cursor: pointer; text-decoration: none; }
-    #projects .ide-main .ide-bar > *:hover { background: #30363d; border-color: #58a6ff; }
+    .ide-term { border-top: 1px solid #3c3c3c; padding: 8px 16px 14px; }
+    .ide-term-head { display: flex; gap: 18px; font: 400 .7rem system-ui, sans-serif; color: #888; margin-bottom: 8px; }
+    .ide-term-head b { font-weight: 400; color: #fff; border-bottom: 1px solid #e7e7e7; padding-bottom: 3px; }
+    .ide-prompt { font-size: .78rem; margin-bottom: 8px; } .ide-prompt em { font-style: normal; color: #23d18b; } .ide-prompt u { text-decoration: none; color: #3b8eea; }
+    #projects .ide-main .ide-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; }
+    #projects .ide-main .ide-bar > * { flex: none; font: 400 .8rem system-ui, sans-serif; color: #fff; background: #0e639c; border: 0; border-radius: 2px; box-shadow: none; padding: .45rem .9rem; cursor: pointer; text-decoration: none; }
+    #projects .ide-main .ide-bar > *:hover { background: #1177bb; }
+    .ide-status { grid-area: status; display: flex; gap: 16px; padding: 4px 12px; background: #007acc; color: #fff; font: 400 .72rem system-ui, sans-serif; white-space: nowrap; overflow: hidden; }
+    .ide-status .gap { flex: 1; }
     @media (max-width: 760px) {
-      #projects .ide { grid-template-columns: minmax(0, 1fr); }
-      .ide-side { flex-direction: row; overflow-x: auto; padding: 0; border-right: 0; border-bottom: 1px solid var(--line); }
-      .ide-side button { width: auto; flex: none; border-left: 0; border-bottom: 2px solid transparent; }
-      .ide-side button[aria-selected="true"] { border-bottom-color: #58a6ff; }
-      .ide-code { font-size: .76rem; }
+      #projects .ide, #projects .ide.no-side { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "side" "tabs" "main" "status"; grid-template-rows: auto; }
+      .ide-menu, .ide-act, .ide-map, .ide-side p, .ide-folder { display: none; }
+      #pjFiles, #pjFiles > div { display: flex; flex: none; }
+      #pjFiles { overflow-x: auto; }
+      .ide-side button { width: auto; padding: 9px 12px; }
+      .ide-code { padding-right: 10px; font-size: .74rem; }
       .ide-line::before { width: 32px; padding-right: 10px; }
+      .ide-editor { min-height: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
       .sk-stack, .sk-layer, .sk-slide, .sk-ft, .sk-fl, .sk-fr, .dl-rot, .dl-lbl { transition: none !important; } .dl-num.pop { animation: none; }
@@ -1968,8 +1997,13 @@
       <p class="section-sub">Selected work from my GitHub</p>
     </div>
     <div class="ide" id="pjIde">
-    <div class="ide-title"><i></i><i></i><i></i><span>tamim@portfolio: ~/projects</span></div>
-    <div class="ide-side" id="pjFiles" role="tablist" aria-label="Projects" aria-orientation="vertical"></div>
+    <div class="ide-title"><i></i><i></i><i></i><div class="ide-menu" aria-hidden="true"><span>File</span><span>Edit</span><span>Selection</span><span>View</span><span>Go</span><span>Run</span><span>Terminal</span><span>Help</span></div><b>portfolio - Visual Studio Code</b></div>
+    <div class="ide-act">
+      <button type="button" id="pjToggle" aria-label="Show or hide explorer" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h7l4 4v10H9z"/><path d="M9 7H4v14h11v-4"/></svg></button>
+      <a href="https://github.com/tamiie56" target="_blank" rel="noopener" aria-label="GitHub profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.2v9.6M18 10.2c0 4-6 3.8-12 6.3"/></svg></a>
+    </div>
+    <div class="ide-side"><p>EXPLORER</p><div id="pjFiles" role="tablist" aria-label="Projects" aria-orientation="vertical"></div></div>
+    <div class="ide-tabs" id="pjTabs"></div>
     <div class="projects-grid ide-main" id="pStack">
       <div class="project-card" style="--a:#06b6d4;--b:#0e7490">
         <div class="pc-cover"><span class="pc-type">Mobile App</span></div>
@@ -2114,6 +2148,7 @@
         </div>
       </div>
     </div>
+    <div class="ide-status" aria-hidden="true"><span>⎇ main</span><span>⊗ 0 ⚠ 0</span><span class="gap"></span><span id="pjPos"></span><span>UTF-8</span><span id="pjLang"></span></div>
     </div>
     <div class="gh reveal" id="ghStats">
       <div class="gh-head"><i class="fab fa-github"></i><span>GitHub · live</span><a href="https://github.com/tamiie56" target="_blank" rel="noopener">@tamiie56 ↗</a></div>
@@ -3681,77 +3716,121 @@
 /* Projects: code editor */
 (function () {
   function init() {
-    var main = document.getElementById('pStack'), side = document.getElementById('pjFiles');
-    if (!main || !side) return;
-    var cards = [].slice.call(main.querySelectorAll('.project-card')), tabs = [];
+    var main = document.getElementById('pStack'), side = document.getElementById('pjFiles'), bar = document.getElementById('pjTabs');
+    if (!main || !side || !bar) return;
+    var ide = document.getElementById('pjIde');
+    var cards = [].slice.call(main.querySelectorAll('.project-card')), files = [], opened = [], current = 0;
     function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+    function btn(cls, txt) { var b = el('button', cls, txt); b.type = 'button'; return b; }
     function text(card, sel) { return card.querySelector(sel).textContent.trim(); }
 
     function select(i) {
+      current = i;
+      if (opened.indexOf(i) < 0) opened.push(i);
       cards.forEach(function (c, j) {
         c.classList.toggle('is-open', i === j);
-        tabs[j].setAttribute('aria-selected', i === j ? 'true' : 'false');
-        tabs[j].tabIndex = i === j ? 0 : -1;
+        files[j].node.setAttribute('aria-selected', i === j ? 'true' : 'false');
+        files[j].node.tabIndex = i === j ? 0 : -1;
       });
+      bar.textContent = '';
+      opened.forEach(function (j) {
+        var tab = el('div', 'ide-tab' + (j === i ? ' on' : ''));
+        tab.setAttribute('data-kind', files[j].kind);
+        var name = btn('', files[j].name), x = btn('x', '\u00d7');
+        x.setAttribute('aria-label', 'Close ' + files[j].name);
+        name.addEventListener('click', function () { select(j); });
+        x.addEventListener('click', function () {
+          if (opened.length === 1) return;
+          var k = opened.indexOf(j);
+          opened.splice(k, 1);
+          select(current === j ? opened[Math.max(0, k - 1)] : current);
+        });
+        tab.appendChild(name); tab.appendChild(x); bar.appendChild(tab);
+        if (j === i) bar.scrollLeft = Math.max(0, tab.offsetLeft - bar.offsetLeft - 40);
+      });
+      document.getElementById('pjLang').textContent = files[i].kind === 'mobile' ? 'Dart' : 'TypeScript JSX';
+      document.getElementById('pjPos').textContent = 'Ln ' + files[i].lines + ', Col 1';
     }
+
+    var folders = {};
+    ['mobile', 'web'].forEach(function (k) {
+      side.appendChild(el('span', 'ide-folder', '\u2304 ' + k.toUpperCase()));
+      folders[k] = side.appendChild(el('div'));
+    });
 
     cards.forEach(function (card, i) {
       var name = text(card, '.project-name'), type = text(card, '.pc-type');
-      var mobile = /mobile/i.test(type);
-      var file = name.replace(/\s*\(.*\)/, '').replace('Personal ', '').replace(/\s+/g, '') + (mobile ? '.dart' : '.tsx');
+      var kind = /mobile/i.test(type) ? 'mobile' : 'web', dart = kind === 'mobile';
+      var base = name.replace(/\s*\(.*\)/, '').replace('Personal ', '').replace(/\s+/g, '');
+      var file = dart ? base.toLowerCase() + '.dart' : base + '.tsx';
 
-      var tab = el('button', '', file);
-      tab.type = 'button'; tab.setAttribute('role', 'tab'); tab.setAttribute('data-kind', mobile ? 'mobile' : 'web');
-      tab.addEventListener('click', function () { select(i); });
-      tab.addEventListener('keydown', function (e) {
+      var node = btn('', file);
+      node.setAttribute('role', 'tab'); node.setAttribute('data-kind', kind);
+      node.addEventListener('click', function () { select(i); });
+      node.addEventListener('keydown', function (e) {
         var step = /ArrowDown|ArrowRight/.test(e.key) ? 1 : /ArrowUp|ArrowLeft/.test(e.key) ? -1 : 0;
         if (!step) return;
         e.preventDefault();
-        var n = (i + step + cards.length) % cards.length;
-        select(n); tabs[n].focus();
+        var all = [].slice.call(side.querySelectorAll('button'));
+        var next = all[(all.indexOf(node) + step + all.length) % all.length];
+        next.click(); next.focus();
       });
-      tabs.push(tab); side.appendChild(tab);
+      folders[kind].appendChild(node);
 
-      var code = el('div', 'ide-code'), count = 0;
+      var code = el('div', 'ide-code'), map = el('div', 'ide-map'), count = 0;
+      map.setAttribute('aria-hidden', 'true');
       function line(parts) {
         var row = el('div', 'ide-line'), body = el('span');
         row.style.setProperty('--l', count++);
         parts.forEach(function (p) { body.appendChild(typeof p === 'string' ? document.createTextNode(p) : p); });
         row.appendChild(body); code.appendChild(row);
-        return body;
+        var mark = el('i'); mark.style.width = Math.min(100, body.textContent.length) + '%'; map.appendChild(mark);
       }
       function t(cls, s) { return el('span', cls, s); }
-      function field(key, parts) { line(['  ', t('p', key), ': '].concat(parts, [','])); }
       function str(s) { return t('v', JSON.stringify(s)); }
+      function field(key, parts) { line(['  ', t('p', key), ': '].concat(parts, [','])); }
 
-      line([t('c', '// ' + type)]);
-      line([t('k', 'const'), ' project = {']);
-      field('name', [str(name)]);
-      field('about', [str(text(card, '.project-desc'))]);
       var stack = [].map.call(card.querySelectorAll('.project-techs > *'), function (x) { return str(x.textContent.trim()); });
       var list = ['['];
       stack.forEach(function (x, k) { if (k) list.push(', '); list.push(x); });
-      field('stack', list.concat(']'));
+      list.push(']');
+
+      line([t('c', '// ' + type)]);
+      if (dart) { line([t('k', 'import'), ' ', str('package:portfolio/project.dart'), ';']); line([]); line([t('k', 'const'), ' project = ', t('t', 'Project'), '(']); }
+      else line([t('k', 'const'), ' project = {']);
+      field('name', [str(name)]);
+      field('about', [str(text(card, '.project-desc'))]);
+      field('stack', list);
       var live = card.querySelector('.pc-live');
       if (live && /^https?:/.test(live.href)) {
-        var a = el('a', '', JSON.stringify(new URL(live.href).host));
-        a.href = live.href; a.target = '_blank'; a.rel = 'noopener';
-        field('url', [a]);
+        var link = el('a', '', JSON.stringify(new URL(live.href).host));
+        link.href = live.href; link.target = '_blank'; link.rel = 'noopener';
+        field('url', [link]);
       }
-      line(['};']);
-      line([]);
-      line([t('k', 'export default'), ' project;', el('i', 'ide-caret')]);
-      card.appendChild(code);
+      line([dart ? ');' : '};']);
+      if (!dart) { line([]); line([t('k', 'export default'), ' project;']); }
+      code.lastChild.lastChild.appendChild(el('i', 'ide-caret'));
 
-      var bar = card.querySelector('.pc-actions');
-      bar.classList.add('ide-bar');
-      var more = el('button', 'pj-case', 'Case study'); more.type = 'button';
-      bar.appendChild(more);
-      card.appendChild(bar);
+      var editor = el('div', 'ide-editor'); editor.appendChild(code); editor.appendChild(map);
+      var term = el('div', 'ide-term'), head = el('div', 'ide-term-head'), prompt = el('div', 'ide-prompt');
+      head.innerHTML = '<span>PROBLEMS</span><span>OUTPUT</span><b>TERMINAL</b>';
+      prompt.innerHTML = '<em>tamim@portfolio</em>:<u>~/projects</u>$ open ';
+      prompt.appendChild(document.createTextNode(file));
+      var actions = card.querySelector('.pc-actions');
+      actions.classList.add('ide-bar');
+      actions.appendChild(btn('pj-case', 'Case study'));
+      term.appendChild(head); term.appendChild(prompt); term.appendChild(actions);
+
+      card.appendChild(el('div', 'ide-crumb', 'projects \u203a ' + kind + ' \u203a ' + file));
+      card.appendChild(editor); card.appendChild(term);
       card.removeAttribute('tabindex'); card.removeAttribute('role');
       card.setAttribute('aria-label', name);
+      files.push({ node: node, kind: kind, name: file, lines: count });
     });
 
+    document.getElementById('pjToggle').addEventListener('click', function () {
+      this.setAttribute('aria-pressed', ide.classList.toggle('no-side') ? 'false' : 'true');
+    });
     /* only links and the Case study button may reach the card's case-study handler */
     main.addEventListener('click', function (e) {
       if (!e.target.closest('a, .pj-case')) e.stopPropagation();
