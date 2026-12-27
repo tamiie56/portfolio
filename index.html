@@ -1623,77 +1623,45 @@
     }
 
 
-    /* ── projects: code editor (VS Code) ── */
-    #projects .ide { display: grid; grid-template-columns: 48px 230px minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; grid-template-areas: "title title title" "act side tabs" "act side main" "status status status"; max-width: 1120px; margin: 0 auto; background: #1e1e1e; border: 1px solid #3c3c3c; border-radius: 10px; overflow: hidden; text-align: left; font-family: var(--mono); color: #ccc; box-shadow: 0 30px 60px rgba(0, 0, 0, .35); }
-    #projects .ide.no-side { grid-template-columns: 48px 0 minmax(0, 1fr); }
-    .no-side .ide-side { visibility: hidden; }
-    .ide-title { grid-area: title; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; background: #323233; font: 400 .76rem system-ui, sans-serif; }
-    .ide-title i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; }
-    .ide-title i:nth-child(2) { background: #febc2e; }
-    .ide-title i:nth-child(3) { background: #28c840; }
-    .ide-menu { display: flex; gap: 14px; margin-left: 10px; }
-    .ide-title b { flex: 1; text-align: center; font-weight: 400; color: #999; white-space: nowrap; overflow: hidden; }
-    .ide-act { grid-area: act; display: flex; flex-direction: column; align-items: stretch; background: #333; }
-    #projects .ide-act > * { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; color: #858585; background: none; border: 0; border-left: 2px solid transparent; cursor: pointer; }
-    #projects .ide-act > *:hover, #projects .ide-act [aria-pressed="true"] { color: #fff; }
-    #projects .ide-act [aria-pressed="true"] { border-left-color: #fff; }
-    .ide-act svg { width: 25px; height: 25px; }
-    .ide-side { grid-area: side; min-width: 0; overflow: hidden; background: #252526; }
-    .ide-side p { margin: 0; padding: 10px 18px; font: 400 .7rem system-ui, sans-serif; color: #bbb; }
-    .ide-folder { display: block; padding: 4px 8px; font: 700 .74rem system-ui, sans-serif; }
-    .ide-side button { display: flex; align-items: center; gap: 8px; width: 100%; padding: 5px 8px 5px 24px; font: 400 .8rem system-ui, sans-serif; color: #ccc; background: none; border: 0; cursor: pointer; white-space: nowrap; text-align: left; }
-    .ide-side button:hover { background: #2a2d2e; }
-    .ide-side button[aria-selected="true"] { background: #37373d; color: #fff; }
-    .ide-side button::before, .ide-tab::before { content: "TSX"; font: 700 .56rem var(--mono); color: #519aba; }
-    .ide-side button[data-kind="mobile"]::before, .ide-tab[data-kind="mobile"]::before { content: "DART"; color: #3dc9b0; }
-    .ide-tabs { grid-area: tabs; display: flex; min-width: 0; overflow-x: auto; background: #252526; }
-    .ide-tab { flex: none; display: flex; align-items: center; gap: 6px; padding-left: 12px; background: #2d2d2d; border-top: 1px solid transparent; border-right: 1px solid #252526; }
-    .ide-tab.on { background: #1e1e1e; border-top-color: #007acc; }
-    #projects .ide-tab button { font: 400 .8rem system-ui, sans-serif; color: #999; background: none; border: 0; padding: 9px 4px; cursor: pointer; }
-    #projects .ide-tab.on button { color: #fff; }
-    #projects .ide-tab .x { padding: 9px 10px; }
-    .ide button:focus-visible, .ide a:focus-visible { outline: 1px solid #007fd4; outline-offset: -1px; }
-    #projects .ide-main { grid-area: main; display: block; margin: 0; min-width: 0; }
-    #projects .ide-main .project-card { display: none; margin: 0; padding: 0; height: 100%; background: none; border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none; transform: none !important; cursor: default; }
-    #projects .ide-main .project-card.is-open { display: flex; flex-direction: column; }
-    #projects .ide-main .pc-cover, #projects .ide-main .pc-body, #projects .ide-main .project-card::before, #projects .ide-main .project-card::after { display: none; }
-    .ide-crumb { padding: 4px 16px; font: 400 .74rem system-ui, sans-serif; color: #999; }
-    .ide-editor { position: relative; flex: 1; min-height: 390px; }
-    .ide-code { padding: 6px 90px 16px 0; font-size: .82rem; line-height: 1.75; counter-reset: ln; color: #d4d4d4; }
-    .ide-line { display: flex; counter-increment: ln; }
-    .ide-line::before { content: counter(ln); flex: none; width: 48px; padding-right: 18px; box-sizing: border-box; text-align: right; color: #858585; }
-    .ide-line > span { min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
-    .ide-line:hover { background: #2a2a2a; }
-    .ide-code .k { color: #569cd6; } .ide-code .p { color: #9cdcfe; } .ide-code .v { color: #ce9178; } .ide-code .c { color: #6a9955; } .ide-code .t { color: #4ec9b0; }
-    .ide-code a { color: #ce9178; text-decoration: underline; text-underline-offset: 3px; }
-    .ide-map { position: absolute; top: 8px; right: 12px; width: 60px; display: flex; flex-direction: column; gap: 3px; opacity: .45; }
-    .ide-map i { height: 2px; background: #9cdcfe; }
-    .is-open .ide-line { animation: idetype .3s steps(24) calc(var(--l) * .07s) backwards; }
-    .ide-caret { display: inline-block; width: 2px; height: 1.15em; vertical-align: -.2em; margin-left: 2px; background: #aeafad; animation: ideblink 1s steps(1) infinite; }
-    @keyframes idetype { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-    @keyframes ideblink { 50% { opacity: 0; } }
-    .ide-term { border-top: 1px solid #3c3c3c; padding: 8px 16px 14px; }
-    .ide-term-head { display: flex; gap: 18px; font: 400 .7rem system-ui, sans-serif; color: #888; margin-bottom: 8px; }
-    .ide-term-head b { font-weight: 400; color: #fff; border-bottom: 1px solid #e7e7e7; padding-bottom: 3px; }
-    .ide-prompt { font-size: .78rem; margin-bottom: 8px; } .ide-prompt em { font-style: normal; color: #23d18b; } .ide-prompt u { text-decoration: none; color: #3b8eea; }
-    #projects .ide-main .ide-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; border: 0; }
-    #projects .ide-main .ide-bar > * { flex: none; font: 400 .8rem system-ui, sans-serif; color: #fff; background: #0e639c; border: 0; border-radius: 2px; box-shadow: none; padding: .45rem .9rem; cursor: pointer; text-decoration: none; }
-    #projects .ide-main .ide-bar > *:hover { background: #1177bb; }
-    .ide-status { grid-area: status; display: flex; gap: 16px; padding: 4px 12px; background: #007acc; color: #fff; font: 400 .72rem system-ui, sans-serif; white-space: nowrap; overflow: hidden; }
-    .ide-status .gap { flex: 1; }
-    @media (max-width: 760px) {
-      #projects .ide, #projects .ide.no-side { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "side" "tabs" "main" "status"; grid-template-rows: auto; }
-      .ide-menu, .ide-act, .ide-map, .ide-side p, .ide-folder { display: none; }
-      #pjFiles, #pjFiles > div { display: flex; flex: none; }
-      #pjFiles { overflow-x: auto; }
-      .ide-side button { width: auto; padding: 9px 12px; }
-      .ide-code { padding-right: 10px; font-size: .74rem; }
-      .ide-line::before { width: 32px; padding-right: 10px; }
-      .ide-editor { min-height: 0; }
-    }
+    /* ── projects: 3D orbit ── */
+    #projects .orb { --cw: 240px; max-width: 1120px; margin: 0 auto; padding: 0 0 2.4rem; background: #0c0d14; color: #f4f5fb; border-radius: 28px; overflow: hidden; text-align: center; }
+    .orb-stage { position: relative; height: 440px; perspective: 1300px; perspective-origin: 50% 30%; touch-action: pan-y; cursor: grab; user-select: none; }
+    .orb-stage.dragging { cursor: grabbing; }
+    #projects .orb-ring { position: absolute; display: block; left: 50%; top: 60px; width: var(--cw); height: 310px; margin: 0 0 0 calc(var(--cw) / -2); transform-style: preserve-3d; transform: translateZ(calc(var(--r) * -1)) rotateY(var(--spin, 0deg)); transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
+    .dragging .orb-ring { transition: none !important; }
+    #projects .orb-ring .project-card { position: absolute; inset: 0; display: block; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; backdrop-filter: none; overflow: visible; transform-style: preserve-3d; transform: rotateY(var(--at)) translateZ(var(--r)) !important; opacity: var(--o, 1); transition: opacity .6s; cursor: pointer; }
+    #projects .orb-ring .pc-cover, #projects .orb-ring .pc-body, #projects .orb-ring .project-card::before, #projects .orb-ring .project-card::after { display: none; }
+    .orb-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; border-radius: 24px; background: var(--b); border: 1px solid rgba(255, 255, 255, .28); transform-style: preserve-3d; backface-visibility: hidden; transform: rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)); transition: transform .2s; }
+    .orb-face img { width: 112px; height: 112px; object-fit: cover; border-radius: 28px; background: #fff; transform: translateZ(70px); box-shadow: 0 18px 30px rgba(0, 0, 0, .4); }
+    .orb-face b { padding: 0 14px; font: 800 1.45rem/1.2 var(--display); color: #fff; transform: translateZ(42px); }
+    .orb-face small { font: 500 .78rem 'Inter', sans-serif; color: #fff; padding: .3rem .8rem; border: 1px solid rgba(255, 255, 255, .45); border-radius: 99px; transform: translateZ(24px); }
+    .orb-face em { position: absolute; width: 34px; height: 34px; right: -12px; top: 34px; border-radius: 10px; background: var(--a); transform: translateZ(95px); animation: orbcube 4s ease-in-out infinite; }
+    .orb-face em + em { width: 20px; height: 20px; left: -8px; right: auto; top: auto; bottom: 46px; animation-delay: -2s; }
+    .is-front .orb-face { animation: orbfloat 4s ease-in-out infinite; }
+    @keyframes orbfloat { 50% { translate: 0 -12px; } }
+    @keyframes orbcube { 50% { translate: 0 -16px; rotate: 90deg; } }
+    .orb-floor { pointer-events: none; position: absolute; left: 50%; bottom: -70px; translate: -50% 0; width: 720px; height: 200px; }
+    .orb-floor i { position: absolute; inset: 0; border: 1px solid #2b2e45; border-radius: 50%; }
+    .orb-floor i + i { inset: 34px 120px; animation: orbpulse 3s ease-out infinite; }
+    @keyframes orbpulse { from { scale: .6; opacity: 1; } to { scale: 1.5; opacity: 0; } }
+    .orb-nav { display: flex; justify-content: center; align-items: center; gap: 1.2rem; font: 500 .85rem var(--mono); color: #9aa0bd; }
+    #projects .orb-nav button { width: 44px; height: 44px; border-radius: 50%; font-size: 1.4rem; color: #f4f5fb; background: #191b28; border: 1px solid #2b2e45; cursor: pointer; }
+    #projects .orb-nav button:hover { background: #262a40; }
+    .orb-info { max-width: 620px; min-height: 270px; margin: 1.4rem auto 0; padding: 0 1.2rem; }
+    #projects .orb-info .project-icon { display: none; }
+    #projects .orb-info .project-name { margin: 0 0 .6rem; font: 800 1.7rem/1.2 var(--display); color: #f4f5fb; }
+    #projects .orb-info .project-desc { margin: 0 0 1rem; color: #b9bdd4; line-height: 1.7; }
+    #projects .orb-info .project-techs { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; margin: 0 0 1.2rem; }
+    #projects .orb-info .project-techs > * { color: #d9dcf0 !important; background: #191b28 !important; border: 1px solid #2b2e45 !important; }
+    #projects .orb-info .pc-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin: 0; border: 0; padding: 0; }
+    #projects .orb-info .pc-actions > * { flex: none !important; width: auto !important; height: auto !important; min-width: 0; white-space: nowrap; line-height: 1.3; font: 600 .88rem 'Inter', sans-serif; color: #f4f5fb; background: #191b28; border: 1px solid #2b2e45; border-radius: 12px; padding: .7rem 1.15rem !important; cursor: pointer; }
+    #projects .orb-info .pc-actions > :nth-child(2) { background: #f4f5fb; color: #0c0d14; }
+    .orb-info > * > * { animation: orbin .5s backwards; } .orb-info > * > :nth-child(2) { animation-delay: .07s; } .orb-info > * > :nth-child(3) { animation-delay: .14s; } .orb-info > * > :nth-child(4) { animation-delay: .21s; } .orb-info > * > :nth-child(5) { animation-delay: .28s; }
+    @keyframes orbin { from { opacity: 0; transform: translateY(20px) rotateX(-35deg); } }
+    @media (max-width: 640px) { #projects .orb { --cw: 180px; } .orb-stage { height: 380px; } #projects .orb-ring { height: 250px; } .orb-face img { width: 84px; height: 84px; } .orb-face b { font-size: 1.15rem; } .orb-info { min-height: 340px; } }
     @media (prefers-reduced-motion: reduce) {
       .sk-stack, .sk-layer, .sk-slide, .sk-ft, .sk-fl, .sk-fr, .dl-rot, .dl-lbl { transition: none !important; } .dl-num.pop { animation: none; }
-      .is-open .ide-line, .ide-caret { animation: none; }
+      #projects .orb-ring, .orb-face { transition: none; } .orb *, .is-front .orb-face { animation: none !important; }
     }
 
   </style>
@@ -1996,15 +1964,10 @@
       <h2 class="section-title">My <span>Projects</span></h2>
       <p class="section-sub">Selected work from my GitHub</p>
     </div>
-    <div class="ide" id="pjIde">
-    <div class="ide-title"><i></i><i></i><i></i><div class="ide-menu" aria-hidden="true"><span>File</span><span>Edit</span><span>Selection</span><span>View</span><span>Go</span><span>Run</span><span>Terminal</span><span>Help</span></div><b>portfolio - Visual Studio Code</b></div>
-    <div class="ide-act">
-      <button type="button" id="pjToggle" aria-label="Show or hide explorer" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h7l4 4v10H9z"/><path d="M9 7H4v14h11v-4"/></svg></button>
-      <a href="https://github.com/tamiie56" target="_blank" rel="noopener" aria-label="GitHub profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.2v9.6M18 10.2c0 4-6 3.8-12 6.3"/></svg></a>
-    </div>
-    <div class="ide-side"><p>EXPLORER</p><div id="pjFiles" role="tablist" aria-label="Projects" aria-orientation="vertical"></div></div>
-    <div class="ide-tabs" id="pjTabs"></div>
-    <div class="projects-grid ide-main" id="pStack">
+    <div class="orb" id="pjOrb">
+    <div class="orb-stage" id="pjStage">
+    <div class="orb-floor" aria-hidden="true"><i></i><i></i></div>
+    <div class="projects-grid orb-ring" id="pStack">
       <div class="project-card" style="--a:#06b6d4;--b:#0e7490">
         <div class="pc-cover"><span class="pc-type">Mobile App</span></div>
         <div class="pc-body">
@@ -2148,7 +2111,9 @@
         </div>
       </div>
     </div>
-    <div class="ide-status" aria-hidden="true"><span>⎇ main</span><span>⊗ 0 ⚠ 0</span><span class="gap"></span><span id="pjPos"></span><span>UTF-8</span><span id="pjLang"></span></div>
+    </div>
+    <div class="orb-nav"><button type="button" id="pjPrev" aria-label="Previous project">‹</button><span id="pjCount" aria-live="polite"></span><button type="button" id="pjNext" aria-label="Next project">›</button></div>
+    <div class="orb-info" id="pjInfo"></div>
     </div>
     <div class="gh reveal" id="ghStats">
       <div class="gh-head"><i class="fab fa-github"></i><span>GitHub · live</span><a href="https://github.com/tamiie56" target="_blank" rel="noopener">@tamiie56 ↗</a></div>
@@ -3713,138 +3678,107 @@
   update();
 })();
 
-/* Projects: code editor */
+/* Projects: 3D orbit */
 (function () {
   function init() {
-    var main = document.getElementById('pStack'), side = document.getElementById('pjFiles'), bar = document.getElementById('pjTabs');
-    if (!main || !side || !bar) return;
-    var ide = document.getElementById('pjIde');
-    var cards = [].slice.call(main.querySelectorAll('.project-card')), files = [], opened = [], current = 0;
-    function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
-    function btn(cls, txt) { var b = el('button', cls, txt); b.type = 'button'; return b; }
-    function text(card, sel) { return card.querySelector(sel).textContent.trim(); }
-
-    function select(i) {
-      current = i;
-      if (opened.indexOf(i) < 0) opened.push(i);
-      cards.forEach(function (c, j) {
-        c.classList.toggle('is-open', i === j);
-        files[j].node.setAttribute('aria-selected', i === j ? 'true' : 'false');
-        files[j].node.tabIndex = i === j ? 0 : -1;
-      });
-      bar.textContent = '';
-      opened.forEach(function (j) {
-        var tab = el('div', 'ide-tab' + (j === i ? ' on' : ''));
-        tab.setAttribute('data-kind', files[j].kind);
-        var name = btn('', files[j].name), x = btn('x', '\u00d7');
-        x.setAttribute('aria-label', 'Close ' + files[j].name);
-        name.addEventListener('click', function () { select(j); });
-        x.addEventListener('click', function () {
-          if (opened.length === 1) return;
-          var k = opened.indexOf(j);
-          opened.splice(k, 1);
-          select(current === j ? opened[Math.max(0, k - 1)] : current);
-        });
-        tab.appendChild(name); tab.appendChild(x); bar.appendChild(tab);
-        if (j === i) bar.scrollLeft = Math.max(0, tab.offsetLeft - bar.offsetLeft - 40);
-      });
-      document.getElementById('pjLang').textContent = files[i].kind === 'mobile' ? 'Dart' : 'TypeScript JSX';
-      document.getElementById('pjPos').textContent = 'Ln ' + files[i].lines + ', Col 1';
-    }
-
-    var folders = {};
-    ['mobile', 'web'].forEach(function (k) {
-      side.appendChild(el('span', 'ide-folder', '\u2304 ' + k.toUpperCase()));
-      folders[k] = side.appendChild(el('div'));
-    });
+    var ring = document.getElementById('pStack'), stage = document.getElementById('pjStage'), info = document.getElementById('pjInfo'), orb = document.getElementById('pjOrb');
+    if (!ring || !stage || !info) return;
+    var cards = [].slice.call(ring.querySelectorAll('.project-card')), n = cards.length, step = 360 / n;
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var pos = 0, front = -1, hover = false, seen = false, down = null, moved = false, allow = false;
+    function el(tag, cls, txt) { var x = document.createElement(tag); if (cls) x.className = cls; if (txt != null) x.textContent = txt; return x; }
 
     cards.forEach(function (card, i) {
-      var name = text(card, '.project-name'), type = text(card, '.pc-type');
-      var kind = /mobile/i.test(type) ? 'mobile' : 'web', dart = kind === 'mobile';
-      var base = name.replace(/\s*\(.*\)/, '').replace('Personal ', '').replace(/\s+/g, '');
-      var file = dart ? base.toLowerCase() + '.dart' : base + '.tsx';
+      var face = el('div', 'orb-face'), img = card.querySelector('.project-icon img').cloneNode();
+      img.alt = ''; img.draggable = false;
+      face.appendChild(img);
+      face.appendChild(el('b', '', card.querySelector('.project-name').textContent.trim().replace(/\s*\(.*\)/, '')));
+      face.appendChild(el('small', '', card.querySelector('.pc-type').textContent.trim()));
+      face.appendChild(el('em')); face.appendChild(el('em'));
+      card.appendChild(face);
+      card.style.setProperty('--at', i * step + 'deg');
+      card.addEventListener('focus', function () { if (card.matches(':focus-visible')) go(nearest(i)); });
+    });
 
-      var node = btn('', file);
-      node.setAttribute('role', 'tab'); node.setAttribute('data-kind', kind);
-      node.addEventListener('click', function () { select(i); });
-      node.addEventListener('keydown', function (e) {
-        var step = /ArrowDown|ArrowRight/.test(e.key) ? 1 : /ArrowUp|ArrowLeft/.test(e.key) ? -1 : 0;
-        if (!step) return;
-        e.preventDefault();
-        var all = [].slice.call(side.querySelectorAll('button'));
-        var next = all[(all.indexOf(node) + step + all.length) % all.length];
-        next.click(); next.focus();
+    function size() {
+      var w = cards[0].offsetWidth || 240;
+      orb.style.setProperty('--r', Math.round(w / 2 / Math.tan(Math.PI / n) + w * .22) + 'px');
+    }
+    function nearest(i) { var d = ((i - pos) % n + n) % n; return pos + (d > n / 2 ? d - n : d); }
+    function paint(p) {
+      ring.style.setProperty('--spin', -p * step + 'deg');
+      cards.forEach(function (c, i) {
+        var d = Math.abs((((i - p) % n) + n * 1.5) % n - n / 2);
+        c.style.setProperty('--o', d > 2.2 ? 0 : (1 - d * .34).toFixed(2));
       });
-      folders[kind].appendChild(node);
+    }
+    function go(p) {
+      pos = p; paint(p);
+      var i = ((Math.round(p) % n) + n) % n;
+      if (i === front) return;
+      front = i;
+      cards.forEach(function (c, j) { c.classList.toggle('is-front', j === i); });
+      document.getElementById('pjCount').textContent = (i + 1) + ' / ' + n;
+      var body = cards[i].querySelector('.pc-body').cloneNode(true);
+      body.removeAttribute('class');
+      var more = el('button', 'pj-case', 'Case study'); more.type = 'button';
+      more.addEventListener('click', function () { allow = true; cards[i].click(); allow = false; });
+      body.querySelector('.pc-actions').appendChild(more);
+      info.textContent = ''; info.appendChild(body);
+    }
 
-      var code = el('div', 'ide-code'), map = el('div', 'ide-map'), count = 0;
-      map.setAttribute('aria-hidden', 'true');
-      function line(parts) {
-        var row = el('div', 'ide-line'), body = el('span');
-        row.style.setProperty('--l', count++);
-        parts.forEach(function (p) { body.appendChild(typeof p === 'string' ? document.createTextNode(p) : p); });
-        row.appendChild(body); code.appendChild(row);
-        var mark = el('i'); mark.style.width = Math.min(100, body.textContent.length) + '%'; map.appendChild(mark);
-      }
-      function t(cls, s) { return el('span', cls, s); }
-      function str(s) { return t('v', JSON.stringify(s)); }
-      function field(key, parts) { line(['  ', t('p', key), ': '].concat(parts, [','])); }
-
-      var stack = [].map.call(card.querySelectorAll('.project-techs > *'), function (x) { return str(x.textContent.trim()); });
-      var list = ['['];
-      stack.forEach(function (x, k) { if (k) list.push(', '); list.push(x); });
-      list.push(']');
-
-      line([t('c', '// ' + type)]);
-      if (dart) { line([t('k', 'import'), ' ', str('package:portfolio/project.dart'), ';']); line([]); line([t('k', 'const'), ' project = ', t('t', 'Project'), '(']); }
-      else line([t('k', 'const'), ' project = {']);
-      field('name', [str(name)]);
-      field('about', [str(text(card, '.project-desc'))]);
-      field('stack', list);
-      var live = card.querySelector('.pc-live');
-      if (live && /^https?:/.test(live.href)) {
-        var link = el('a', '', JSON.stringify(new URL(live.href).host));
-        link.href = live.href; link.target = '_blank'; link.rel = 'noopener';
-        field('url', [link]);
-      }
-      line([dart ? ');' : '};']);
-      if (!dart) { line([]); line([t('k', 'export default'), ' project;']); }
-      code.lastChild.lastChild.appendChild(el('i', 'ide-caret'));
-
-      var editor = el('div', 'ide-editor'); editor.appendChild(code); editor.appendChild(map);
-      var term = el('div', 'ide-term'), head = el('div', 'ide-term-head'), prompt = el('div', 'ide-prompt');
-      head.innerHTML = '<span>PROBLEMS</span><span>OUTPUT</span><b>TERMINAL</b>';
-      prompt.innerHTML = '<em>tamim@portfolio</em>:<u>~/projects</u>$ open ';
-      prompt.appendChild(document.createTextNode(file));
-      var actions = card.querySelector('.pc-actions');
-      actions.classList.add('ide-bar');
-      actions.appendChild(btn('pj-case', 'Case study'));
-      term.appendChild(head); term.appendChild(prompt); term.appendChild(actions);
-
-      card.appendChild(el('div', 'ide-crumb', 'projects \u203a ' + kind + ' \u203a ' + file));
-      card.appendChild(editor); card.appendChild(term);
-      card.removeAttribute('tabindex'); card.removeAttribute('role');
-      card.setAttribute('aria-label', name);
-      files.push({ node: node, kind: kind, name: file, lines: count });
-    });
-
-    document.getElementById('pjToggle').addEventListener('click', function () {
-      this.setAttribute('aria-pressed', ide.classList.toggle('no-side') ? 'false' : 'true');
-    });
-    /* only links and the Case study button may reach the card's case-study handler */
-    main.addEventListener('click', function (e) {
-      if (!e.target.closest('a, .pj-case')) e.stopPropagation();
+    /* a side card turns to the front first; only the front one opens its case study */
+    ring.addEventListener('click', function (e) {
+      var card = e.target.closest('.project-card');
+      if (!card || allow) return;
+      var i = cards.indexOf(card);
+      if (moved || i !== front) { e.stopPropagation(); if (!moved) go(nearest(i)); }
     }, true);
-    select(0);
 
-    /* replay the typing when the editor first comes on screen */
-    var io = new IntersectionObserver(function (entries) {
-      if (!entries[0].isIntersecting) return;
-      io.disconnect();
-      var card = main.querySelector('.is-open');
-      card.classList.remove('is-open'); void card.offsetWidth; card.classList.add('is-open');
-    }, { threshold: .3 });
-    io.observe(main);
+    document.getElementById('pjPrev').addEventListener('click', function () { go(pos - 1); });
+    document.getElementById('pjNext').addEventListener('click', function () { go(pos + 1); });
+    orb.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') go(pos - 1);
+      if (e.key === 'ArrowRight') go(pos + 1);
+    });
+
+    function tilt(x, y) {
+      var face = cards[front].querySelector('.orb-face');
+      face.style.setProperty('--ty', x + 'deg'); face.style.setProperty('--tx', y + 'deg');
+    }
+    stage.addEventListener('pointerdown', function (e) { down = { x: e.clientX, p: pos, now: pos }; moved = false; });
+    stage.addEventListener('pointermove', function (e) {
+      if (down) {
+        var dx = e.clientX - down.x;
+        if (Math.abs(dx) > 6) { if (!moved) { moved = true; stage.setPointerCapture(e.pointerId); stage.classList.add('dragging'); } down.now = down.p - dx / 180; paint(down.now); }
+      } else if (!still && e.pointerType === 'mouse') {
+        var r = stage.getBoundingClientRect();
+        tilt(((e.clientX - r.left) / r.width - .5) * 24, (.5 - (e.clientY - r.top) / r.height) * 16);
+      }
+    });
+    function release() {
+      if (!down) return;
+      var p = down.now; down = null;
+      stage.classList.remove('dragging');
+      if (moved) { go(Math.round(p)); setTimeout(function () { moved = false; }, 0); }
+    }
+    stage.addEventListener('pointerup', release);
+    stage.addEventListener('pointercancel', release);
+    stage.addEventListener('pointerleave', function () { tilt(0, 0); });
+    orb.addEventListener('pointerenter', function () { hover = true; });
+    orb.addEventListener('pointerleave', function () { hover = false; });
+
+    if (!still) setInterval(function () {
+      if (seen && !hover && !down && !orb.contains(document.activeElement) && document.getElementById('csOverlay').hidden) go(pos + 1);
+    }, 4000);
+    var first = true;
+    new IntersectionObserver(function (entries) {
+      seen = entries[0].isIntersecting;
+      if (seen && first && !still) { first = false; paint(pos - 3); void ring.offsetWidth; setTimeout(function () { paint(pos); }, 60); }
+    }, { threshold: .3 }).observe(stage);
+
+    addEventListener('resize', size);
+    size(); go(0);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
