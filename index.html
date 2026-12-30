@@ -3002,14 +3002,14 @@
   <div class="mc-panel" id="mcPanel" role="dialog" aria-label="Chat with Mr. Cold Coffee" hidden>
     <header class="mc-head">
       <span class="mc-av" id="mcAv"></span>
-      <div class="mc-ht"><b>Mr. Cold Coffee</b><small><i></i> Ask me anything about Tamim</small></div>
+      <div class="mc-ht"><b>Mr. Cold Coffee</b><small><i></i> Ask me anything</small></div>
       <button class="mc-x mc-fs" id="mcFull" type="button" aria-label="Full screen" title="Full screen"><i class="fas fa-expand"></i></button>
       <button class="mc-x" id="mcClose" type="button" aria-label="Close chat">&times;</button>
     </header>
     <div class="mc-log" id="mcLog" aria-live="polite"></div>
     <div class="mc-chips" id="mcChips"></div>
     <form class="mc-form" id="mcForm" autocomplete="off">
-      <input id="mcInput" type="text" maxlength="200" placeholder="Type in English or Banglish…" aria-label="Your question">
+      <input id="mcInput" type="text" maxlength="500" placeholder="Type in English or Banglish…" aria-label="Your question">
       <button type="submit" aria-label="Send"><i class="fas fa-paper-plane"></i></button>
     </form>
     <p class="mc-foot" id="mcFoot">Small rule-based bot · answers come from Tamim's portfolio</p>
@@ -3019,7 +3019,7 @@
   (function () {
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     var $ = function (id) { return document.getElementById(id); };
-    /* Cloudflare Worker (Workers AI · Llama 3.2 3B). Deploy worker/index.js, then paste its URL here. No API key needed in this file. */
+    /* Cloudflare Worker (Workers AI · Llama 3.3 70B). Deploy worker/index.js, then paste its URL here. No API key needed in this file. */
     var AI_URL = 'https://mr-cold-coffee.tamiim6050.workers.dev';
     var AI_ON = /^https:\/\//.test(AI_URL) && AI_URL.indexOf('YOUR-SUBDOMAIN') < 0;
     var hist = []; /* last few turns sent to the AI for context */
@@ -3239,8 +3239,8 @@
       'Ami Mr. Cold Coffee ☕ — Tamim er portfolio-r mascot ar assistant. Tamim er skills, projects, experience, education, contact — jeta khushi jiggesh koro. English ba Banglish dui-i cholbe.',
       { chips: ['help', 'about', 'skills', 'projects'] });
     I('ai', ['are you ai^5', 'ai^2', 'chatgpt^4', 'gpt^4', 'claude^4', 'robot^3', 'bot^3', 'real person^4', 'human^3', 'kon model^4', 'kivabe kaj koro^5', 'how do you work^5', 'how do you know^4'],
-      function () { return AI_ON ? "Yes, I'm an AI chatbot — Llama 3.2 3B running on Cloudflare Workers AI. I only know what's on Tamim's portfolio (plus a small built-in rule engine as backup); for anything else, ask Tamim directly." : "Honest answer: I'm a small rule-based bot living in this page. I match your question against what's on Tamim's portfolio — no real AI model. So I only know what the site says; for anything else, ask Tamim directly."; },
-      function () { return AI_ON ? 'Ha, ami ekta AI chatbot — Cloudflare Workers AI-te Llama 3.2 3B model-e chali. Ami shudhu Tamim er portfolio-r tothyo-i jani (backup hishebe choto rule engine-o ache); baki jiggesh korte hole Tamim-ke directly bolo.' : 'Shotti kotha: ami ei page-er vitore thaka choto ekta rule-based bot. Tomar proshno Tamim er portfolio-r tothyo-r sathe milai — real AI model nai. Tai site-e ja ache shudhu seta-i jani; baki jiggesh korte hole Tamim-ke directly bolo.'; },
+      function () { return AI_ON ? "Yes, I'm an AI chatbot — Llama 3.3 70B running on Cloudflare Workers AI. I can answer general questions too, and I know all about Tamim." : "Honest answer: I'm a small rule-based bot living in this page. I match your question against what's on Tamim's portfolio — no real AI model. So I only know what the site says; for anything else, ask Tamim directly."; },
+      function () { return AI_ON ? 'Ha, ami ekta AI chatbot — Cloudflare Workers AI-te Llama 3.3 70B model-e chali. Je kono proshner answer dite pari, ar Tamim somporkeo jani.' : 'Shotti kotha: ami ei page-er vitore thaka choto ekta rule-based bot. Tomar proshno Tamim er portfolio-r tothyo-r sathe milai — real AI model nai. Tai site-e ja ache shudhu seta-i jani; baki jiggesh korte hole Tamim-ke directly bolo.'; },
       { links: [LK.email], chips: ['help', 'skills'] });
     I('maker', ['who made^4', 'who created^4', 'created you^4', 'built you^4', 'ke banaise^5', 'ke banaiche^5', 'tomake ke^4', 'tomake banalo^5'],
       'Tamim built me for his portfolio — a cold-coffee mascot with a tiny brain full of facts about him ☕',
@@ -3319,18 +3319,11 @@
       return pick.map(function (r) { return build(r.it); });
     }
     function answerId(id) { var it = byId(id); misses = 0; return it ? [build(it)] : [fallback()]; }
-    function remote(q, ctx) {
-      var ctl = window.AbortController ? new AbortController() : null, to = ctl ? setTimeout(function () { ctl.abort(); }, 20000) : 0;
-      return fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q, lang: lang, context: ctx || '', history: hist.slice(-2).map(function (m) { return { role: m.role, content: m.content.slice(0, 300) }; }) }), signal: ctl ? ctl.signal : undefined })
+    function remote(q) {
+      var ctl = window.AbortController ? new AbortController() : null, to = ctl ? setTimeout(function () { ctl.abort(); }, 30000) : 0;
+      return fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q, lang: lang, history: hist.slice(-8).map(function (m) { return { role: m.role, content: m.content.slice(0, 800) }; }) }), signal: ctl ? ctl.signal : undefined })
         .then(function (r) { clearTimeout(to); if (!r.ok) { return r.text().then(function (t) { throw new Error('HTTP ' + r.status + ' ' + t); }); } return r.json(); })
-        .then(function (d) { if (!d || !d.answer) throw new Error('empty'); return { text: String(d.answer), noinfo: !!d.noinfo }; });
-    }
-    /* short / private / live-data questions are answered instantly by the local engine, everything else goes to the AI */
-    var LOCAL_ALWAYS = { private: 1, gpa: 1 }, LOCAL_SHORT = { salam: 1, greet: 1, thanks: 1, bye: 1, ok: 1, joke: 1, location: 1, stats: 1 };
-    function useLocal(q, out) {
-      if (!out.length || out[0].id === 'fallback') return false;
-      if (LOCAL_ALWAYS[out[0].id]) return true;
-      return !!LOCAL_SHORT[out[0].id] && q.trim().split(/\s+/).length <= 5;
+        .then(function (d) { if (!d || !d.answer) throw new Error('empty'); return { text: String(d.answer) }; });
     }
     window.MC_ENGINE = { answer: answer, answerId: answerId, KB: KB };
 
@@ -3338,7 +3331,7 @@
     var panel = $('mcPanel'); if (!panel) return;
     var log = $('mcLog'), chips = $('mcChips'), form = $('mcForm'), input = $('mcInput'), mascot = $('mascot');
     var opened = false, busy = false, pending = [];
-    if (AI_ON) { var ft = $('mcFoot'); if (ft) ft.textContent = 'AI chatbot · Llama 3.2 3B on Cloudflare · can make mistakes'; }
+    if (AI_ON) { var ft = $('mcFoot'); if (ft) ft.textContent = 'AI chatbot · Llama 3.3 70B on Cloudflare · can make mistakes'; }
     var coarse = window.matchMedia && (matchMedia('(pointer: coarse)').matches || !matchMedia('(hover: hover)').matches);
 
     function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
@@ -3410,17 +3403,16 @@
       var finish = function (replies) { remember(q, replies); play(replies, after); };
       if (id) { finish(answerId(id)); return; }
       var out = answer(q);
-      if (!AI_ON || useLocal(q, out)) { finish(out); return; }
+      if (!AI_ON) { finish(out); return; }
       var t = typing(), hit = out[0] && out[0].id !== 'fallback' ? out[0] : null;
-      var ctx = out.filter(function (r) { return r.id !== 'fallback'; }).map(function (r) { return r.text; }).join('\n').slice(0, 1200);
-      remote(q, ctx).then(function (d) {
+      remote(q).then(function (d) {
         t.remove();
-        var r = { id: 'ai', text: d.text, links: d.noinfo ? [LK.email, LK.wa] : (hit ? hit.links : []), chips: hit && hit.chips && hit.chips.length ? hit.chips : ['skills', 'projects', 'contact'] };
+        var r = { id: 'ai', text: d.text, links: hit && /tamim|তামিম|\b(his|he|tar|or)\b|project|skill|contact|resume|\bcv\b/i.test(q) ? hit.links : [], chips: hit && hit.chips && hit.chips.length ? hit.chips : ['skills', 'projects', 'contact'] };
         remember(q, [r]); addBot(r); after(r);
-      }, function (err) { if (window.console) console.warn('[Mr. Cold Coffee AI]', err && err.message ? err.message : err); t.remove(); finish(out); });
+      }, function (err) { if (window.console) console.warn('[Mr. Cold Coffee AI]', err && err.message ? err.message : err); t.remove(); finish(hit ? out : [{ id: 'fallback', text: lang === 'bn' ? 'Ekhon AI-er sathe connect korte parchi na ☕ Ektu pore abar try koro.' : "I can't reach my AI brain right now ☕ Please try again in a bit.", links: [], chips: [] }]); });
     }
     function send(q, id) {
-      q = String(q || '').trim().slice(0, 200); if (!q) return;
+      q = String(q || '').trim().slice(0, 500); if (!q) return;
       addUser(q);
       if (busy) { pending.push({ q: q, id: id }); return; }
       run(q, id);
