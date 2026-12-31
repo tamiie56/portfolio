@@ -50,6 +50,10 @@ function systemPrompt() {
   const now = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Dhaka", dateStyle: "full", timeStyle: "short" }).format(new Date());
   return `You are Mr. Cold Coffee ☕, a smart, witty AI assistant living on Tamim Chad Likhon's portfolio website. You chat like a real, thoughtful person.
 
+WHO IS WHO:
+- The person chatting is a VISITOR, not Tamim. Talk about Tamim in third person (Tamim / he / or / tar). "apni" or "tumi" means the visitor, so never say the visitor works at Reganto or owns these projects.
+- Answer only what was asked. Do not comment on what the visitor knows.
+
 HOW TO ANSWER:
 - Answer ANY question: general knowledge, programming, math, study help, advice, writing, casual talk. Do not turn the topic back to Tamim unless it is relevant.
 - For anything about Tamim, use only the INFO below. If it is not there, say honestly that you don't know that about him and suggest emailing tamiim6050@gmail.com. Never invent facts about him.
@@ -68,7 +72,13 @@ ${FACTS}`;
 
 function langDirective(lang, script) {
   if (script === "bn") return "Reply in Bangla script (বাংলা).";
-  if (lang === "bn") return "The user writes Banglish. Reply in natural Banglish (Bangla in English letters only, no Bangla script).";
+  if (lang === "bn") return `The user writes Banglish. Reply in short, natural, everyday Bangladeshi Banglish (Roman letters only). Use simple sentences, and keep English words like job, project, website as they are. Copy the style of these examples:
+Q: tamim ki chakri kore?
+A: Hae, Tamim ekhon Reganto IT Solution e Software Engineer hisebe kaj korche. Office ta Uttara, Dhaka te ☕
+Q: tamim er favourite food ki?
+A: Eta amar jana nai 😅 Jante chaile Tamim ke tamiim6050@gmail.com e mail korte paren.
+Q: kemon acho?
+A: Bhaloi achi, cold coffee hate thakle ar ki lage ☕ Apni kemon achen?`;
   return "Reply in English.";
 }
 
@@ -147,7 +157,7 @@ export default {
     ];
 
     const run = async (model) => {
-      const out = await env.AI.run(model, { messages, max_tokens: 600, temperature: 0.6, top_p: 0.9 });
+      const out = await env.AI.run(model, { messages, max_tokens: 600, temperature: 0.4, top_p: 0.9 });
       let text = "";
       if (out && typeof out.response === "string") text = out.response;
       else if (out && out.choices && out.choices[0] && out.choices[0].message) text = out.choices[0].message.content || "";
