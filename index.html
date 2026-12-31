@@ -3362,8 +3362,8 @@
         var row = el('div', 'mc-links');
         r.links.forEach(function (l) {
           var a;
-          if (l.go) { a = el('button', 'mc-lk', l.l); a.type = 'button'; a.addEventListener('click', function () { goTo(l.go); }); }
-          else { a = el('a', 'mc-lk', l.l); a.href = l.h; if (/^https?:/.test(l.h) || /\.pdf$/i.test(l.h)) { a.target = '_blank'; a.rel = 'noopener'; } if (l.dl) a.setAttribute('download', 'Tamim_Resume'); }
+          if (l.go || l.fn) { a = el('button', 'mc-lk', l.l); a.type = 'button'; a.addEventListener('click', l.fn || function () { goTo(l.go); }); }
+          else { a = el('a', 'mc-lk', l.l); a.href = l.h; if (/^https?:/.test(l.h) || /\.pdf$/i.test(l.h)) { a.target = '_blank'; a.rel = 'noopener'; } if (l.dl) a.setAttribute('download', 'Tamim_Resume'); if (l.copy) a.addEventListener('click', function () { copy(l.copy); }); }
           row.appendChild(a);
         });
         m.appendChild(row);
@@ -3394,6 +3394,52 @@
       hist.push({ role: 'assistant', content: replies.map(function (r) { return r.text; }).join('\n').slice(0, 500) });
       if (hist.length > 8) hist = hist.slice(-8);
     }
+    /* ───────── send a message to Tamim from the chat ───────── */
+    var draft = null; /* { step: 'text' | 'from', text } */
+    function msgIntent(q) {
+      return /(pathao|pathiye|pathate|পাঠা|^\s*send\b|\bsend (a )?(message|msg|mail|email|text)|\bsend\b.*\b(tamim|him)\b|^\s*(message|msg|text|mail|email) (tamim|him)\b|(tamim|তামিম)\s*(ke|কে).*(bolo|bolen|bole (dao|den|diyen)|janao|janiye|message|msg|mail|text|বলো|বলেন|জানা|মেসেজ))/i.test(q);
+    }
+    function msgBody(q) {
+      var m = q.match(/(?::|\bje\b|\bthat\b|\bsaying\b|যে)\s*([\s\S]+)/i);
+      return m ? m[1].replace(/^["'“]+|["'”]+$/g, '').trim() : '';
+    }
+    function say(text, links) { addBot({ text: text, links: links || [] }); }
+    function copy(t) { try { navigator.clipboard.writeText(t).catch(function () {}); } catch (e) {} }
+    function channels(text) {
+      var enc = encodeURIComponent(text);
+      say((lang === 'bn' ? 'Apnar message:\n"' + text + '"\n\nKothay pathaben? WhatsApp e likha thakbe, shudhu Send chapben. Messenger/Instagram e message copy hoye jabe, paste kore Send din.'
+        : 'Your message:\n"' + text + '"\n\nWhere should it go? WhatsApp opens with it filled in, just press Send. For Messenger/Instagram it is copied, so paste and send.'), [
+        { l: 'Email (send now)', fn: function () { draft = { step: 'from', text: text }; say(lang === 'bn' ? 'Tamim jeno reply dite pare, apnar email ba phone number likhun. (Bad dite "cancel")' : 'Type your email or phone number so Tamim can reply. (Or type "cancel")'); } },
+        { l: 'WhatsApp', h: 'https://wa.me/8801791136081?text=' + enc },
+        { l: 'Messenger', h: 'https://m.me/likhon.hassan.319', copy: text },
+        { l: 'Instagram', h: 'https://ig.me/m/tamimkhan2455', copy: text }
+      ]);
+    }
+    function sendMail(text, from) {
+      var data = new FormData(), mail = /^\S+@\S+\.\S+$/.test(from);
+      data.append(mail ? 'email' : 'phone', from);
+      data.append('subject', 'Message from Mr. Cold Coffee chat');
+      data.append('message', text);
+      var fail = function () { say(lang === 'bn' ? 'Email pathano gelo na. WhatsApp ba onno option try korun.' : "The email didn't go through. Try WhatsApp or another option."); channels(text); };
+      fetch('https://formspree.io/f/meenywyw', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+        .then(function (r) { if (!r.ok) return fail(); say(lang === 'bn' ? 'Message Tamim er email e chole geche ✅' : 'Your message has been emailed to Tamim ✅'); }, fail);
+    }
+    function msgFlow(q) {
+      var d = draft;
+      if (d && /^\s*(cancel|bad dao|na|thak|বাদ)\s*$/i.test(q)) { draft = null; say(lang === 'bn' ? 'Thik ache, bad dilam.' : 'Okay, cancelled.'); return true; }
+      if (d && d.step === 'text') { draft = null; channels(q); return true; }
+      if (d && d.step === 'from') {
+        if (!/^\S+@\S+\.\S+$|^\+?[\d\s-]{7,}$/.test(q)) { say(lang === 'bn' ? 'Ekta shothik email ba phone number din, ba "cancel" likhun.' : 'Please enter a valid email or phone number, or type "cancel".'); return true; }
+        draft = null; sendMail(d.text, q); return true;
+      }
+      if (!msgIntent(q)) return false;
+      lang = detectLang(q);
+      var body = msgBody(q);
+      if (body) channels(body);
+      else { draft = { step: 'text' }; say(lang === 'bn' ? 'Tamim ke ki likhbo? Message ta likhun.' : 'What should I tell Tamim? Type your message.'); }
+      return true;
+    }
+
     function run(q, id) {
       busy = true;
       var after = function (last) {
@@ -3401,7 +3447,8 @@
         if (pending.length) { var p = pending.shift(); run(p.q, p.id); }
       };
       var finish = function (replies) { remember(q, replies); play(replies, after); };
-      if (id) { finish(answerId(id)); return; }
+      if (id) { draft = null; finish(answerId(id)); return; }
+      if (msgFlow(q)) { after(); return; }
       var out = answer(q);
       if (!AI_ON) { finish(out); return; }
       var t = typing(), hit = out[0] && out[0].id !== 'fallback' ? out[0] : null;
