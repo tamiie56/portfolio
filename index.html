@@ -3397,15 +3397,17 @@
     /* ───────── send a message to Tamim from the chat ───────── */
     var draft = null; /* { step: 'text' | 'from', text } */
     function msgIntent(q) {
-      return /(pathao|pathiye|pathate|পাঠা|^\s*send\b|\bsend (a )?(message|msg|mail|email|text)|\bsend\b.*\b(tamim|him)\b|^\s*(message|msg|text|mail|email) (tamim|him)\b|(tamim|তামিম)\s*(ke|কে).*(bolo|bolen|bole (dao|den|diyen)|janao|janiye|message|msg|mail|text|বলো|বলেন|জানা|মেসেজ))/i.test(q);
+      return /(pathao|pathiye|pathate|পাঠা|^\s*send\b|\bsend (a )?(message|msg|mail|email|text)|\bsend\b.*\b(tamim|him)\b|^\s*(message|msg|text|mail|email|ask|tell) (tamim|him)\b|(tamim|তামিম)\s*(ke|কে).*(bolo\b|bolen\b|bole (dao|den|diyen)|janao|janiye|jigges|jiggesh|jiggas|jiggaes|(message|msg|mail|email|text)\s*(koro|koren|korun|kor\b|kore (dao|den|din)|dao|den|din)|বলো|বলেন|জানা|জিজ্ঞেস|জিজ্ঞাসা|মেসেজ))/i.test(q);
     }
+    function cleanMsg(t) { return t.replace(/^[\s,"'“”]+|[\s,"'“”]+$/g, ''); }
     function msgBody(q) {
-      var m = q.match(/(?::|\bje\b|\bthat\b|\bsaying\b|যে)\s*([\s\S]+)/i);
-      return m ? m[1].replace(/^["'“]+|["'”]+$/g, '').trim() : '';
+      var m = q.match(/(?::|,,|\bje\b|\bthat\b|\bsaying\b|যে)([\s\S]+)/i);
+      return m ? cleanMsg(m[1]) : '';
     }
     function say(text, links) { addBot({ text: text, links: links || [] }); }
     function copy(t) { try { navigator.clipboard.writeText(t).catch(function () {}); } catch (e) {} }
     function channels(text) {
+      text = cleanMsg(text);
       var enc = encodeURIComponent(text);
       say((lang === 'bn' ? 'Apnar message:\n"' + text + '"\n\nKothay pathaben? WhatsApp e likha thakbe, shudhu Send chapben. Messenger/Instagram e message copy hoye jabe, paste kore Send din.'
         : 'Your message:\n"' + text + '"\n\nWhere should it go? WhatsApp opens with it filled in, just press Send. For Messenger/Instagram it is copied, so paste and send.'), [
