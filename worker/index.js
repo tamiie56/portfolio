@@ -12,6 +12,7 @@ const BACKUP_MODEL = "@cf/meta/llama-3.1-8b-instruct-fp8-fast"; // used if the m
 // Only these websites may call the worker (origin = scheme + host, no path)
 const ALLOWED_ORIGINS = [
   "https://tamiie56.github.io",
+  "https://tamim.is-a.dev",
 ];
 // local testing: any port on localhost / 127.0.0.1 (Live Server, Vite, etc.)
 const LOCAL_RE = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
